@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لين — أتيليه عبايات</title>
+<meta name="description" content="نموذج تصميم لمتجر عبايات: مجموعات، ألوان ومقاسات، دليل المقاسات، تفصيل حسب الطلب، وسلة. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1e7e3">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/markazi-text.css">
+<link rel="stylesheet" href="../_fonts/almarai.css">
+<link rel="stylesheet" href="../_fonts/bodoni-moda.css">
+<style>
+:root{--blush:#f1e7e3;--blush2:#e7d8d2;--char:#2b2628;--mute:#7a6f6c;--champ:#b8956a;--line:rgba(43,38,40,.14);--w:#fbf8f6;
+  --kit-bg:#fbf8f6;--kit-fg:#2b2628;--kit-accent:#2b2628;--kit-accent-fg:#fbf8f6;--kit-line:rgba(43,38,40,.12);--kit-font:"Almarai",sans-serif;--kit-radius:2px}
+body{background:var(--w);color:var(--char);font:300 16.5px/1.85 "Almarai",sans-serif}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Markazi Text",serif;font-weight:500;line-height:1.2}
+p{margin:0}
+.lt{font-family:"Bodoni Moda",serif;letter-spacing:.3em;font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--char);color:var(--w);font-weight:400;font-size:15px;transition:background .3s}
+.btn:hover{background:#4a3f42}
+.btn.l{background:transparent;color:var(--char);box-shadow:inset 0 0 0 1px var(--char)}
+.u{border-bottom:1px solid;padding-bottom:2px}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(251,248,246,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.top nav{display:flex;gap:28px;font-size:14.5px}
+.top nav a[aria-current]{color:var(--champ)}
+.logo{text-align:center}
+.logo b{display:block;font:500 38px/1 "Markazi Text"}
+.logo small{display:block;margin-top:3px}
+.tl{display:flex;justify-content:flex-end;gap:4px}
+.tl button,.tl a{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.tl [data-cart-count]{position:absolute;top:5px;inset-inline-end:3px;min-width:18px;height:18px;border-radius:9px;background:var(--champ);color:#fff;font:400 11px/18px Almarai;text-align:center}
+.mb{display:none}
+.top .dr{display:none}
+@media (max-width:860px){.top nav{display:none}.top .wrap{grid-template-columns:auto 1fr auto}.mb{display:grid}
+ .top .dr.on{display:grid;position:fixed;inset:76px 0 auto;z-index:49;background:var(--w);padding:10px 20px 24px;border-bottom:1px solid var(--line)}
+ .dr a{padding:14px 0;border-bottom:1px solid var(--line);font:500 26px "Markazi Text"}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr 1fr;min-height:calc(100svh - 76px - 34px);border-bottom:1px solid var(--line)}
+.hero>div{position:relative;overflow:hidden}
+.hero .c1{background:var(--blush);display:grid;place-items:center}
+.hero .c2{display:grid;align-content:center;justify-items:center;text-align:center;gap:22px;padding:40px 30px}
+.hero .c3{background:#d9cfc6}
+.hero .c3 img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(52px,6vw,94px);line-height:1.1}
+.hero p{color:var(--mute);max-width:34ch}
+.hang{height:82%;max-height:620px;aspect-ratio:200/330}.hang svg,#besArt svg{width:100%;height:100%}
+@media (max-width:960px){.hero{grid-template-columns:1fr 1fr;min-height:0}.hero .c2{grid-column:1/-1;order:-1;padding:50px 20px}.hero .c1,.hero .c3{aspect-ratio:3/4}}
+.sec{padding-block:clamp(70px,9vw,130px)}
+.sh{text-align:center;display:grid;gap:10px;margin-bottom:50px}
+.sh h2{font-size:clamp(40px,5vw,64px)}
+.sh p{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col{position:relative;display:grid;gap:14px}
+.col .im{aspect-ratio:3/4;display:grid;place-items:center;transition:background .4s}
+.col .im svg{height:86%;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.col:hover .im svg{transform:translateY(-6px)}
+.col h3{font-size:30px}
+.col p{color:var(--mute);font-size:14.5px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.col .im{aspect-ratio:4/3}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+.pc{display:grid;gap:10px}
+.pc .im{aspect-ratio:3/4;display:grid;place-items:center;position:relative}
+.pc .im svg{height:88%}
+.pc .new{position:absolute;top:12px;inset-inline-start:12px;font-size:12px;background:var(--w);padding:2px 10px}
+.pc h3{font-size:24px;line-height:1.3}
+.pc .m{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+.craft{display:grid;grid-template-columns:1fr 1fr;background:var(--blush)}
+.craft img{width:100%;height:100%;object-fit:cover;min-height:460px}
+.craft .t{padding:clamp(30px,6vw,90px);display:grid;align-content:center;gap:20px}
+.craft h2{font-size:clamp(38px,4.6vw,60px)}
+.craft p{color:var(--mute)}
+@media (max-width:860px){.craft{grid-template-columns:1fr}.craft img{min-height:300px}}
+/* shop */
+.ph1{text-align:center;padding-block:clamp(40px,6vw,80px) 30px}
+.ph1 h1{font-size:clamp(50px,7vw,96px)}
+.ph1 p{color:var(--mute)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--line);margin-bottom:34px}
+.fbar .g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fbar button{min-height:40px;padding:0 14px;font-size:14px;color:var(--mute)}
+.fbar button[aria-pressed=true]{color:var(--char);box-shadow:inset 0 -1px 0 var(--char)}
+.sw{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px var(--line);padding:0!important;min-height:0!important}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--w),0 0 0 3px var(--char)!important}
+.fbar select{border:0;background:none;min-height:40px;font-size:14px}
+/* product */
+.pd{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border-bottom:1px solid var(--line)}
+.pd .gal{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pd .gal div{aspect-ratio:3/4;display:grid;place-items:center}
+.pd .gal div:first-child{grid-column:1/-1;aspect-ratio:4/4.4}
+.pd .gal svg{height:88%}
+.pd .gal .det svg{height:auto;width:80%}
+.pd .t{padding:clamp(24px,4vw,64px);display:grid;gap:20px;align-content:start;position:sticky;top:76px}
+.pd h1{font-size:clamp(42px,4.6vw,64px)}
+.pd .pr{font-size:20px}
+.opt{display:grid;gap:10px}
+.opt .lb{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:grid;place-items:center;min-width:56px;min-height:48px;padding:0 12px;border:1px solid var(--line);font-size:14.5px;cursor:pointer}
+.chips input:checked+span{border-color:var(--char);box-shadow:inset 0 0 0 1px var(--char)}
+.chips input:focus-visible+span{outline:2px solid var(--champ)}
+.chips.c span{width:40px;height:40px;min-width:0;min-height:0;border-radius:50%;padding:0;border:0;box-shadow:0 0 0 1px var(--line)}
+.chips.c input:checked+span{box-shadow:0 0 0 2px var(--w),0 0 0 3px var(--char)}
+.chips input:disabled+span{opacity:.35;text-decoration:line-through}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:400}
+.acc summary::after{content:"+";font-size:20px}
+.acc details[open] summary::after{content:"−"}
+.acc .in{padding-bottom:16px;color:var(--mute);font-size:15px}
+@media (max-width:860px){.pd{grid-template-columns:1fr}.pd .t{position:static}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{font-weight:400;color:var(--mute)}
+/* bespoke */
+.bes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);padding-block:20px 110px;align-items:start}
+.bes form{display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f span{font-size:14px;color:var(--mute)}
+.f input,.f select,.f textarea{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:48px;font-size:16px;padding:6px 0;border-radius:0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--char)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:50px 1fr;padding:18px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s,arabic-indic);font:500 30px/1 "Markazi Text";color:var(--champ)}
+.steps b{font-weight:400;display:block}
+.steps small{color:var(--mute)}
+@media (max-width:860px){.bes{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:60px 0 90px;background:var(--blush)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 10px;font-weight:400;font-size:14px;color:var(--mute)}
+footer a{display:block;padding:3px 0;font-size:15px}
+footer .logo{text-align:start}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <button class="mb" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="dr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+  <nav aria-label="القائمة"><a href="#/shop">المتجر</a><a href="#/shop/دار">مجموعة دار</a><a href="#/bespoke">تفصيل خاص</a></nav>
+  <a class="logo" href="#/" aria-label="لين، الرئيسية"><b>لين</b><small class="lt">LEEN ATELIER</small></a>
+  <div class="tl"><a href="#/bespoke" aria-label="تفصيل خاص"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></a><button type="button" data-cart-open aria-label="الحقيبة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span data-cart-count hidden>0</span></button></div>
+</div>
+<nav class="dr" id="dr" aria-label="قائمة الجوال"><a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/shop/دار">مجموعة دار</a><a href="#/bespoke">تفصيل خاص</a></nav>
+</header>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2800">
+    <div class="c1" id="h1a"></div>
+    <div class="c2">
+      <span class="lt" data-k>COLLECTION · WINTER</span>
+      <h1 data-k style="--d:.08s">مجموعة دار</h1>
+      <p data-k style="--d:.16s">عبايات بقصات واسعة وأقمشة يابانية ثقيلة، بألوان الرمل والفحم. تُخاط في مشغلنا بالرياض.</p>
+      <div data-k style="--d:.24s;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#/shop/دار">تسوّقي المجموعة</a><a class="btn l" href="#/bespoke">تفصيل على مقاسك</a></div>
+    </div>
+    <div class="c3"><img src="img/pampas-s.webp" alt="ملابس معلقة بألوان هادئة بجانب نبات البامباس" width="760" height="1140"></div>
+  </div>
+
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><span class="lt">THE CUTS</span><h2>ثلاث قصات، لكل يوم</h2><p>اختاري القصة أولًا، وبعدها اللون والقماش.</p></div>
+    <div class="cols" id="cuts"></div>
+  </div>
+
+  <div class="craft" data-shot>
+    <img src="img/rack-s.webp" alt="ملابس معلقة على علاقات خشبية" loading="lazy" width="760" height="507" data-k>
+    <div class="t" data-k>
+      <span class="lt">BESPOKE</span>
+      <h2>مقاسك بالضبط</h2>
+      <p>أرسلي طولك وعرض الكتف، أو احجزي موعد قياس في المشغل. التفصيل يأخذ ١٠ أيام عمل، ومعه تعديل مجاني بعد الاستلام.</p>
+      <div><a class="btn" href="#/bespoke">اطلبي تفصيلًا</a></div>
+    </div>
+  </div>
+
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><span class="lt">NEW IN</span><h2>وصل حديثًا</h2></div>
+    <div class="grid" id="newIn"></div>
+    <p style="text-align:center;margin-top:40px"><a class="u" href="#/shop">عرض كل العبايات</a></p>
+  </div>
+</section>
+
+<section data-view="shop" data-title="المتجر">
+  <div class="wrap ph1"><h1>المتجر</h1><p>كل العبايات تُشحن خلال يومين، والتبديل مجاني خلال ١٤ يومًا.</p></div>
+  <div class="wrap">
+    <div class="fbar"><div class="g" id="fcol" role="group" aria-label="المجموعة"></div><div class="g" id="fcolor" role="group" aria-label="اللون"></div>
+      <label><span class="sr">ترتيب</span><select id="sort"><option value="">الأحدث</option><option value="a">السعر: الأقل</option><option value="d">السعر: الأعلى</option></select></label></div>
+    <div class="grid" id="shop" data-shot="3000"></div>
+  </div>
+  <div style="height:110px"></div>
+</section>
+
+<section data-view="p" data-title="عباية"><div id="pd"></div></section>
+
+<section data-view="bespoke" data-title="تفصيل خاص">
+  <div class="wrap ph1"><h1>تفصيل خاص</h1><p>عباية على مقاسك وبالقماش اللي تختارينه.</p></div>
+  <div class="wrap bes">
+    <div data-k>
+      <div style="aspect-ratio:4/5;background:var(--blush);display:grid;place-items:center" id="besArt"></div>
+      <ol class="steps"><li><span><b>اختاري القصة والقماش</b><small>من المجموعة أو من عينات المشغل</small></span></li><li><span><b>المقاسات</b><small>أرسليها هنا أو احجزي قياسًا في المشغل</small></span></li><li><span><b>القياس الأول</b><small>بعد ٧ أيام، للتأكد من الطول والوسع</small></span></li><li><span><b>الاستلام</b><small>خلال ١٠ أيام عمل، مع تعديل مجاني</small></span></li></ol>
+    </div>
+    <form data-demo="bespoke" data-k style="--d:.1s">
+      <div class="g2">
+        <label class="f"><span>القصة</span><select name="cut" required><option value="">اختاري</option><option>كلاسيك مفتوحة</option><option>فراشة</option><option>كيمونو بحزام</option></select></label>
+        <label class="f"><span>القماش</span><select name="fab"><option>كريب ياباني</option><option>حرير مطفي</option><option>لينن</option></select></label>
+        <label class="f"><span>الطول (سم)</span><input name="len" type="number" min="120" max="170" placeholder="مثال: ١٤٥" required></label>
+        <label class="f"><span>عرض الكتف (سم)</span><input name="sh" type="number" min="30" max="60" placeholder="مثال: ٣٩"></label>
+        <label class="f"><span>طول الكم (سم)</span><input name="sl" type="number" min="40" max="80" placeholder="مثال: ٥٨"></label>
+        <label class="f"><span>التطريز</span><select name="emb"><option>بدون</option><option>حواف ذهبية</option><option>تطريز الأكمام</option></select></label>
+      </div>
+      <label class="f"><span>ملاحظات</span><textarea name="notes" rows="2" placeholder="مثلًا: أفضّل الأكمام أوسع"></textarea></label>
+      <div class="g2"><label class="f"><span>الاسم</span><input name="n" required autocomplete="off"></label><label class="f"><span>الجوال</span><input name="p" required inputmode="tel" pattern="05[0-9]{8}" placeholder="05xxxxxxxx" autocomplete="off"></label></div>
+      <p style="font-size:14px;color:var(--mute)">سعر التفصيل يبدأ من ٨٩٠ ر.س حسب القماش والتطريز.</p>
+      <div><button class="btn" type="submit">أرسلي الطلب</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#/"><b>لين</b><small class="lt">LEEN ATELIER</small></a><p style="margin-top:14px;color:var(--mute)">أتيليه خيالي ضمن نماذج تصميم elyaweb.</p></div>
+  <div><h4>تسوّقي</h4><a href="#/shop">كل العبايات</a><a href="#/shop/دار">مجموعة دار</a><a href="#/shop/يومي">اليومي</a></div>
+  <div><h4>الأتيليه</h4><a href="#/bespoke">تفصيل خاص</a><a href="#/bespoke">موعد قياس</a></div>
+</div></footer>
+
+<script>window.KIT={id:'abaya',name:'لين',tag:'متجر عبايات: مجموعات، مقاسات، تفصيل خاص',cartTitle:'الحقيبة',checkout:'إتمام الشراء',tour:['#/','#/shop','#/p/sand','#/bespoke']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const COLORS = {'فحمي':'#26221f','رملي':'#c8b39a','كحلي':'#1f2a3d','زيتي':'#4c4f3a','عنابي':'#5a1f27','رمادي':'#8a8582'};
+let N = 0;
+/* garment on hanger — cut: classic | farasha | kimono; trim: gold edges */
+function abaya(c, cut = 'classic', trim = false){
+  const u = 'a' + (++N);
+  const hang = `<path d="M100 8a9 9 0 11 6 15c-3 1-6 3-6 7v6" fill="none" stroke="#8a7a6a" stroke-width="2.4" stroke-linecap="round"/><path d="M40 52l60-18 60 18" fill="none" stroke="#8a7a6a" stroke-width="3" stroke-linecap="round"/>`;
+  let body, sleeves, det = '';
+  if (cut === 'farasha'){
+    body = `M70 44 Q100 36 130 44 L192 150 Q196 160 186 162 L150 158 L162 312 Q100 322 38 312 L50 158 L14 162 Q4 160 8 150 Z`;
+    sleeves = '';
+    det = `<path d="M100 46 L100 314" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>`;
+  } else if (cut === 'kimono'){
+    body = `M68 44 Q100 36 132 44 L184 66 L196 140 L150 142 L156 312 Q100 320 44 312 L50 142 L4 140 L16 66 Z`;
+    det = `<rect x="52" y="150" width="96" height="12" fill="rgba(0,0,0,.25)"/><path d="M100 162 l-10 60 M100 162 l12 58" stroke="rgba(0,0,0,.25)" stroke-width="7" stroke-linecap="round"/>`;
+  } else {
+    body = `M70 44 Q100 36 130 44 L150 52 L178 214 L162 218 L148 116 L160 312 Q100 320 40 312 L52 116 L38 218 L22 214 L50 52 Z`;
+    det = `<path d="M100 46 L96 314" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>`;
+  }
+  const edge = trim ? `<path d="${body}" fill="none" stroke="#c8a46a" stroke-width="2.2" stroke-dasharray="0" opacity=".9"/>` : '';
+  return `<svg viewBox="0 0 200 330" role="img" aria-label="عباية"><defs><linearGradient id="${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+    <ellipse cx="100" cy="322" rx="70" ry="5" fill="#000" opacity=".08"/>${hang}
+    <path d="${body}" fill="${c}"/><path d="${body}" fill="url(#${u})"/>
+    <path d="M70 44 Q100 58 130 44" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>${det}${edge}
+    ${[90,140,190,240,290].map(y => `<path d="M${60+y/12} ${y} Q100 ${y+6} ${140-y/12} ${y}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>`).join('')}</svg>`;
+}
+const P = [
+ {id:'sand',n:'عباية الرمل',col:'دار',cut:'kimono',c:'رملي',cs:['رملي','فحمي','رمادي'],p:690,bg:'#efe5dc',fab:'كريب ياباني ثقيل',isNew:1},
+ {id:'coal',n:'الفحمية',col:'دار',cut:'classic',c:'فحمي',cs:['فحمي','كحلي'],p:620,bg:'#e9e4e1',fab:'كريب ياباني',trim:1,isNew:1},
+ {id:'wing',n:'فراشة الليل',col:'مناسبات',cut:'farasha',c:'كحلي',cs:['كحلي','فحمي','عنابي'],p:840,bg:'#e3e6ec',fab:'حرير مطفي',trim:1,isNew:1},
+ {id:'olive',n:'زيتونة',col:'يومي',cut:'kimono',c:'زيتي',cs:['زيتي','رملي'],p:540,bg:'#e8e8df',fab:'لينن مخلوط',isNew:1},
+ {id:'ruby',n:'عنّاب',col:'مناسبات',cut:'classic',c:'عنابي',cs:['عنابي','فحمي'],p:780,bg:'#efe1e1',fab:'كريب ثقيل',trim:1},
+ {id:'mist',n:'غيمة',col:'يومي',cut:'classic',c:'رمادي',cs:['رمادي','رملي','فحمي'],p:480,bg:'#eceae8',fab:'نيدا خفيف'},
+ {id:'dune',n:'كثيب',col:'دار',cut:'farasha',c:'رملي',cs:['رملي','زيتي'],p:720,bg:'#f0e6db',fab:'كريب ياباني'},
+ {id:'night',n:'ليلة',col:'يومي',cut:'kimono',c:'فحمي',cs:['فحمي','كحلي','رمادي'],p:520,bg:'#e6e3e1',fab:'نيدا'}
+];
+const cutName = {classic:'كلاسيك مفتوحة', farasha:'فراشة', kimono:'كيمونو بحزام'};
+const card = x => `<a class="pc" href="#/p/${x.id}" data-k><div class="im" style="background:${x.bg}">${abaya(COLORS[x.c], x.cut, x.trim)}${x.isNew?'<span class="new">جديد</span>':''}</div><h3>${x.n}</h3><div class="m"><span>${ar(x.p)} ر.س</span><span class="dots">${x.cs.map(c => `<i style="background:${COLORS[c]}" title="${c}"></i>`).join('')}</span></div></a>`;
+$('#h1a').innerHTML = `<div class="hang">${abaya(COLORS['رملي'],'kimono')}</div>`;
+$('#besArt').innerHTML = `<div class="hang" style="height:80%">${abaya(COLORS['كحلي'],'farasha',1)}</div>`;
+$('#cuts').innerHTML = [['classic','كلاسيك مفتوحة','القصة المعروفة، بأكمام مستقيمة وفتحة أمامية.','فحمي','#ebe5e1'],['farasha','فراشة','أكمام واسعة متصلة بالجسم، حركتها ناعمة.','كحلي','#e3e6ec'],['kimono','كيمونو بحزام','أكمام عريضة وحزام بنفس القماش.','رملي','#efe5dc']].map((k,i) => `<a class="col" href="#/shop" data-k style="--d:${i*.08}s"><div class="im" style="background:${k[4]}">${abaya(COLORS[k[3]],k[0])}</div><h3>${k[1]}</h3><p>${k[2]}</p></a>`).join('');
+$('#newIn').innerHTML = P.filter(x => x.isNew).map(card).join('');
+let fc = 'الكل', fk = '';
+function shop(c){
+  if (c) fc = c;
+  $('#fcol').innerHTML = ['الكل','دار','يومي','مناسبات'].map(x => `<button type="button" aria-pressed="${x===fc}">${x}</button>`).join('');
+  $('#fcolor').innerHTML = Object.entries(COLORS).map(([k,v]) => `<button type="button" class="sw" style="background:${v}" data-c="${k}" aria-label="${k}" aria-pressed="${k===fk}"></button>`).join('');
+  let L = P.filter(x => (fc === 'الكل' || x.col === fc) && (!fk || x.cs.includes(fk)));
+  const s = $('#sort').value; if (s) L = [...L].sort((a,b) => s === 'a' ? a.p-b.p : b.p-a.p);
+  $('#shop').innerHTML = L.length ? L.map(x => card(fk ? {...x, c:fk} : x)).join('') : `<p style="grid-column:1/-1;text-align:center;color:var(--mute)">ما فيه عبايات بهذا اللون في المجموعة المختارة.</p>`; Kit.reveal();
+}
+$('#fcol').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ fc = b.textContent; shop(); } });
+$('#fcolor').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ fk = fk === b.dataset.c ? '' : b.dataset.c; shop(); } });
+$('#sort').addEventListener('change', () => shop());
+function product(id){
+  const x = P.find(y => y.id === id) || P[0];
+  const draw = c => { $('#g1').innerHTML = abaya(COLORS[c], x.cut, x.trim); $('#g2').innerHTML = abaya(COLORS[c], x.cut, x.trim); $('#g3').innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="تفاصيل القماش"><rect width="200" height="200" fill="${COLORS[c]}"/>${Array.from({length:14},(_,i) => `<path d="M0 ${i*15+5} Q100 ${i*15+12} 200 ${i*15+3}" stroke="rgba(255,255,255,.07)" fill="none"/>`).join('')}${x.trim ? '<path d="M150 0 V200" stroke="#c8a46a" stroke-width="4"/>' : ''}</svg>`; };
+  $('#pd').innerHTML = `<div class="pd"><div class="gal"><div id="g1" style="background:${x.bg}"></div><div id="g2" style="background:var(--blush)"></div><div id="g3" class="det" style="background:${x.bg}"></div></div><div class="t">
+    <span class="lt">${x.col === 'دار' ? 'DAR COLLECTION' : x.col === 'يومي' ? 'EVERYDAY' : 'OCCASION'}</span><h1>${x.n}</h1><span class="pr">${ar(x.p)} ر.س</span>
+    <p style="color:var(--mute)">قصة ${cutName[x.cut]}، من ${x.fab}. ${x.trim ? 'بحواف مطرزة بخيط ذهبي مطفي.' : 'بدون تطريز، لمظهر هادئ.'}</p>
+    <form id="pf" style="display:grid;gap:20px">
+      <div class="opt"><div class="lb"><span>اللون: <b id="cn" style="font-weight:400;color:var(--char)">${x.c}</b></span></div><div class="chips c">${x.cs.map((c,i) => `<label><input type="radio" name="c" value="${c}" ${i===0?'checked':''}><span style="background:${COLORS[c]}" aria-label="${c}"></span></label>`).join('')}</div></div>
+      <div class="opt"><div class="lb"><span>المقاس (الطول)</span><button type="button" class="u" id="sg">دليل المقاسات</button></div><div class="chips">${[52,54,56,58,60].map((s,i) => `<label><input type="radio" name="s" value="${s}" ${i===2?'checked':''} ${s===60&&x.p<600?'disabled':''}><span>${ar(s)}</span></label>`).join('')}</div></div>
+      <button class="btn" type="submit">أضيفي للحقيبة</button>
+    </form>
+    <div class="acc"><details open><summary>القماش والعناية</summary><div class="in">${x.fab}. غسيل جاف أو يدوي بماء بارد. لا تُعصر.</div></details><details><summary>الشحن والتبديل</summary><div class="in">شحن خلال يومين داخل المملكة. تبديل مجاني خلال ١٤ يومًا.</div></details><details><summary>تبين مقاس خاص؟</summary><div class="in">نقدر نفصلها على مقاسك خلال ١٠ أيام. <a class="u" href="#/bespoke">اطلبي تفصيلًا</a></div></details></div>
+  </div></div>
+  <div class="wrap sec"><div class="sh"><h2>قد يعجبك</h2></div><div class="grid">${P.filter(y => y.id !== x.id).slice(0,4).map(card).join('')}</div></div>`;
+  draw(x.c);
+  $('#pf').addEventListener('change', e => { if (e.target.name === 'c'){ draw(e.target.value); $('#cn').textContent = e.target.value; } });
+  $('#pf').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); Kit.cart.add({n:x.n, v:`${f.get('c')} · مقاس ${ar(+f.get('s'))}`, p:x.p, c:COLORS[f.get('c')]}); });
+  $('#sg').addEventListener('click', () => Kit.modal(`<h3>دليل المقاسات</h3><p>المقاس هو طول العباية من الكتف للأرض بالإنش. اختاري المقاس حسب طولك.</p><table><thead><tr><th>المقاس</th><th>طولك (سم)</th><th>عرض الكتف</th></tr></thead><tbody>${[[52,'١٤٥–١٥٢','٣٧'],[54,'١٥٢–١٥٨','٣٨'],[56,'١٥٨–١٦٤','٣٩'],[58,'١٦٤–١٧٠','٤٠'],[60,'١٧٠–١٧٦','٤١']].map(r => `<tr><td>${ar(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table><button class="kit-btn" type="button" data-close>فهمت</button>`, {label:'دليل المقاسات'}));
+}
+KIT.forms = { bespoke(f, fd){ Kit.modal(`<h3>وصلنا طلب التفصيل</h3><p>${fd.get('cut')}، ${fd.get('fab')}، بطول ${ar(+fd.get('len'))} سم. في الموقع الحقيقي تتواصل معك المصممة خلال يوم عمل. (نموذج تصميم، لم يُرسل شيء)</p><button class="kit-btn" type="button" data-close>تمام</button>`); f.reset(); } };
+const mb = $('.mb'), dr = $('#dr');
+mb.addEventListener('click', () => { const o = !dr.classList.contains('on'); dr.classList.toggle('on', o); mb.setAttribute('aria-expanded', o); });
+Kit.on('route', (v, p) => { dr.classList.remove('on'); mb.setAttribute('aria-expanded', false); if (v === 'shop') shop(p[0]); if (v === 'p') product(p[0]); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{"brand": "elya", "name": "elya-pocket", "look": "warm",
+ "idea": "Your shop lives in your customer's pocket: a photoreal phone (Blender + Natron) opens the film, then the real pages on the laptop, then the end card.",
+ "narration": {"voice": null},
+ "beats": [
+  {"scene": "hero", "plate": "phone-sofa", "speak": "محلّك، في جيب زبونك.", "say": "محلّك<br><b>في جيب زبونك</b>", "dur": 3.45},
+  {"scene": "orbit", "laptop": "sofa-d@tap1", "speak": "يتفرّج، ويجرّب، ويختار وهو مرتاح.", "say": "يجرّب ويختار <b>وهو مرتاح</b>", "type": "line"},
+  {"scene": "macro", "laptop": "perfume-d@tap1", "speak": "وكل تفصيلة، كأنها قدّامه.", "say": "كل تفصيلة <b>كأنها قدّامه</b>", "type": "line", "pos": "b0"},
+  {"scene": "end", "phone": "sofa-p@1.0", "speak": "مشروعك يستاهل موقع يليق فيه. إيليا."}
+ ]}

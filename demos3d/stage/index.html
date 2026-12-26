@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya film stage</title>
+<style>
+@font-face{font-family:"Alexandria";src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format("woff2");font-weight:300;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Alexandria";src:url(/site/assets/fonts/alexandria-latin-300-normal.woff2) format("woff2");font-weight:300;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Alexandria";src:url(/site/assets/fonts/alexandria-arabic-500-normal.woff2) format("woff2");font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Alexandria";src:url(/site/assets/fonts/alexandria-latin-500-normal.woff2) format("woff2");font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Alexandria";src:url(/site/assets/fonts/alexandria-arabic-700-normal.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Amiri";src:url(/site/assets/fonts/amiri-arabic-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Cormorant";src:url(/site/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--grain:.07;--gx:0px;--gy:0px;--ac:#d6c4e5}
+html,body{margin:0;height:100%;background:#040305;overflow:hidden}
+#gl{position:fixed;inset:0}
+#gl canvas{display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 78% at 50% 52%,transparent 52%,rgba(0,0,0,.62) 100%)}
+#grain{position:fixed;inset:-100px;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;transform:translate(var(--gx),var(--gy));
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#fl{position:fixed;inset:0;pointer-events:none;background:#f1e9ff;opacity:0;mix-blend-mode:screen}
+#bk{position:fixed;inset:0;pointer-events:none;background:#040305;opacity:0}
+#oc{position:fixed;left:0;top:0;width:calc(64 * 100vw / 1080);height:calc(64 * 100vw / 1080);opacity:0;pointer-events:none;transform-origin:20% 9%;filter:drop-shadow(0 calc(3 * 100vw / 1080) calc(5 * 100vw / 1080) rgba(0,0,0,.5))}
+#ov{position:fixed;inset:0;pointer-events:none;font-family:"Alexandria",sans-serif;color:#f8f6f1;--u:calc(100vw / 1080)}
+.tx{position:absolute;inset-inline:calc(70 * var(--u));text-align:center;opacity:0;will-change:transform,opacity;text-shadow:0 calc(4 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.75)}
+.tx.top{top:calc(250 * var(--u))}.tx.mid{top:50%;margin-top:calc(-90 * var(--u))}.tx.low{bottom:calc(470 * var(--u))}.tx.end{top:calc(700 * var(--u))}
+.tx.hook{font-weight:700;font-size:calc(92 * var(--u));line-height:1.28}
+.tx.hook small{display:block;font-weight:300;font-size:calc(46 * var(--u));margin-top:calc(14 * var(--u));color:rgba(248,246,241,.82)}
+.tx.line{font-weight:300;font-size:calc(58 * var(--u));line-height:1.4}
+.tx.line b{font-weight:500;color:var(--ac)}
+.tx.cap{font-weight:500;font-size:calc(40 * var(--u));line-height:1.5}
+.tx.cap span{display:inline-block;padding:calc(12 * var(--u)) calc(30 * var(--u));border-radius:calc(60 * var(--u));background:rgba(12,9,16,.62);border:1px solid rgba(214,196,229,.28);-webkit-backdrop-filter:blur(calc(14 * var(--u)));backdrop-filter:blur(calc(14 * var(--u)))}
+.tx.tag{font-weight:500;font-size:calc(34 * var(--u));letter-spacing:.02em}
+.tx.tag span{display:inline-block;padding:calc(8 * var(--u)) calc(26 * var(--u));border-radius:calc(40 * var(--u));border:1px solid rgba(248,246,241,.5);color:rgba(248,246,241,.9)}
+.tx.tag.on span{background:#d6c4e5;border-color:#d6c4e5;color:#16101d}
+.tx.up{top:calc(150 * var(--u))}
+.tx.brand{font-family:"Cormorant",serif;font-weight:500;font-size:calc(150 * var(--u));line-height:1;direction:ltr;letter-spacing:-.01em}
+.tx.brand small{display:block;font-family:"Alexandria",sans-serif;direction:rtl;font-weight:300;font-size:calc(44 * var(--u));margin-top:calc(34 * var(--u));letter-spacing:0;color:rgba(248,246,241,.86)}
+.tx.brand i{display:block;font-style:normal;font-family:"Alexandria",sans-serif;direction:rtl;font-weight:500;font-size:calc(36 * var(--u));margin-top:calc(44 * var(--u));color:var(--ac)}
+/* second generation: more layouts, so two clips never share one template */
+.tx .w{display:inline-block;opacity:0;will-change:transform,opacity}
+.tx b{font-weight:inherit;color:var(--ac)}
+.tx.line b,.tx.cap b{font-weight:500}
+.tx.t0{top:calc(150 * var(--u))}.tx.t1{top:calc(330 * var(--u))}.tx.t2{top:calc(470 * var(--u))}.tx.c0{top:calc(820 * var(--u))}.tx.b0{bottom:calc(360 * var(--u))}.tx.b1{bottom:calc(520 * var(--u))}.tx.b2{bottom:calc(700 * var(--u))}
+.tx.rt{text-align:right}.tx.lt{text-align:left}
+.tx.kin{font-weight:700;font-size:calc(150 * var(--u));line-height:1.22;letter-spacing:-.01em}
+.tx.kin.s{font-size:calc(112 * var(--u))}
+.tx.kin small{display:block;font-weight:300;font-size:calc(50 * var(--u));margin-top:calc(22 * var(--u));color:rgba(248,246,241,.8);letter-spacing:0}
+.tx.head{font-weight:700;font-size:calc(78 * var(--u));line-height:1.32}
+.tx.head small{display:block;font-weight:300;font-size:calc(42 * var(--u));margin-top:calc(12 * var(--u));color:rgba(248,246,241,.82)}
+.tx.sub{font-weight:300;font-size:calc(46 * var(--u));line-height:1.5;color:rgba(248,246,241,.9)}
+.tx.eye{font-weight:500;font-size:calc(28 * var(--u));letter-spacing:.22em;direction:ltr;color:var(--ac);text-shadow:none}
+.tx.eye.ar{direction:rtl;letter-spacing:.04em;font-size:calc(32 * var(--u))}
+.tx.num{font-weight:700;font-size:calc(380 * var(--u));line-height:1;color:transparent;-webkit-text-stroke:calc(3 * var(--u)) rgba(248,246,241,.85);text-shadow:none;font-feature-settings:"tnum"}
+.tx.num.fill{color:var(--ac);-webkit-text-stroke:0}
+.tx.cta span{display:inline-flex;align-items:center;gap:calc(18 * var(--u));padding:calc(26 * var(--u)) calc(58 * var(--u));border-radius:calc(80 * var(--u));background:var(--ac);color:#16101d;font-weight:700;font-size:calc(46 * var(--u));box-shadow:0 calc(14 * var(--u)) calc(50 * var(--u)) rgba(0,0,0,.5);text-shadow:none}
+.tx.cta{text-shadow:none}
+.tx.cta small{display:block;margin-top:calc(26 * var(--u));font-weight:300;font-size:calc(34 * var(--u));color:rgba(248,246,241,.8)}
+.tx.mark{font-family:"Cormorant",serif;font-weight:500;font-size:calc(118 * var(--u));line-height:1;direction:ltr;letter-spacing:-.01em}
+.tx.mark small{display:block;font-family:"Alexandria",sans-serif;direction:rtl;font-weight:300;font-size:calc(40 * var(--u));margin-top:calc(26 * var(--u));letter-spacing:0;color:rgba(248,246,241,.86)}
+.tx.rule{height:calc(2 * var(--u));background:var(--ac);inset-inline:calc(420 * var(--u));text-shadow:none}
+.tx.vs{font-weight:700;font-size:calc(54 * var(--u))}
+.tx.vs span{display:inline-block;padding:calc(10 * var(--u)) calc(34 * var(--u));border-radius:calc(14 * var(--u));background:rgba(248,246,241,.94);color:#16101d;text-shadow:none}
+.tx.vs.dark span{background:rgba(12,9,16,.72);color:#f8f6f1;border:1px solid rgba(248,246,241,.35)}
+.tx.serif{font-family:"Amiri",serif;font-weight:400;font-size:calc(136 * var(--u));line-height:1.25}
+.tx.serif.s{font-size:calc(96 * var(--u))}
+.tx.serif small{display:block;font-family:"Alexandria",sans-serif;font-weight:300;font-size:calc(40 * var(--u));margin-top:calc(10 * var(--u));color:rgba(248,246,241,.82)}
+.tx.step{display:flex;align-items:center;justify-content:center;gap:calc(26 * var(--u));font-weight:700;font-size:calc(62 * var(--u))}
+.tx.step i{font-style:normal;font-size:calc(150 * var(--u));line-height:1;color:transparent;-webkit-text-stroke:calc(2.5 * var(--u)) var(--ac);direction:ltr;text-shadow:none}
+</style>
+</head>
+<body>
+<div id="gl"></div>
+<div id="vig"></div>
+<div id="grain"></div>
+<div id="fl"></div>
+<div id="bk"></div>
+<div id="ov"></div>
+<svg id="oc" viewBox="0 0 24 24"><path d="M5 2.2v17.6l4.5-4 2.9 6.6 3-1.3-2.9-6.5h6.1z" fill="#0b0b0d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<script type="module" src="./main.jsx"></script>
+</body>
+</html>

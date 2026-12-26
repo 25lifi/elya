@@ -1,0 +1,18 @@
+# «آلة المواقع»: a real machine: coin, relays, heavy keys, a coil motor, a fall, a flap; the sign's clack is the signature
+DUR = 14.6
+T_COIN, T_ON, T_SIGN1, T_PRESS, T_COIL, T_DROP, T_TRAY, T_OUT, T_HERO, T_AWAY, T_SIGN2, T_NAME = 1.22, (1.52, 1.66, 1.80, 1.94), 2.50, (3.80, 4.22, 4.66), 5.30, 6.10, 6.52, 6.98, 7.90, 11.55, 12.42, 12.95
+C = CUES = [[0.0, 'coin/flip', -2, -.2, dict(verb=.4, rate=.92)], [0.0, 'boom/wide', -12, 0, dict(cut=1.2, fade=.8)], [.55, 'whoosh/airy', -14, .2, dict(at='peak', pan2=.4)]]
+C += [[T_COIN, 'tick/metal', 0, .35, dict(rate=.85)], [T_COIN + .02, 'lock/latch', -3, .35], [T_COIN + .16, 'coin/cup', -5, .3, dict(cut=.8, fade=.3, verb=.3)], [T_COIN + .04, 'boom/deep', -7, .2, dict(at='peak')]]
+for k, t in enumerate(T_ON): C += [[t, 'switch/industrial', -6 - k, (-.3, .3, -.2, 0)[k], dict(cut=.28, fade=.15, rate=1 + .12 * k, verb=.3)], [t + .07, 'switch/small', -12, .2, dict(rate=1.3)]]
+C += [[1.95, 'kick/deep', -4, 0], [1.98, 'whoosh/deep', -6, 0, dict(at='peak')], [1.9, 'heal/glow', -15, 0, dict(verb=.4)]]
+C += [[T_SIGN1 + .10, 'slide/panel', -7, 0, dict(at='peak', cut=.2, rate=.9)], [T_SIGN1 + .30, 'boom/door', -2, 0, dict(rate=.9)], [T_SIGN1 + .30, 'toggle/key_down', -1, 0, dict(rate=.62)]]
+C += [[2.8 + .15 * k, 'tick/switch', -20, (-.6, -.2, .2, .6)[k % 4]] for k in range(6)] + [[3.55, 'whoosh/fast', -6, -.5, dict(at='peak', pan2=.5, rate=.85)]]
+for k, t in enumerate(T_PRESS): C += [[t, 'switch/push', 0, .3, dict(rate=.78 + .05 * k)], [t, 'drop/sack', -8, .3, dict(rate=1.4, cut=.1)], [t + .04, 'coin/soft', -14, .1, dict(rate=(.8, .9, 1.07)[k], verb=.3)]]
+C += [[5.05, 'whoosh/soft', -10, .4, dict(at='peak', pan2=-.3)], [T_COIL, 'switch/heater', -6, 0], [T_COIL + .03, 'ratchet/wrench', -9, 0, dict(cut=.78, fade=.1, rate=.8, lp=5200)], [T_COIL + .02, 'drawer/slide', -11, 0, dict(cut=.7, rate=.7)]]
+C += [[T_DROP + .02, 'toggle/key_up', -8, 0, dict(rate=.7)], [T_DROP + .30, 'swoosh/in', -5, 0, dict(at='peak', cut=.12)], [T_TRAY, 'title/bag', 0, 0, dict(at='peak')], [T_TRAY, 'boom/deep', 0, 0, dict(at='peak')], [T_TRAY + .02, 'cupboard/shut', -5, 0, dict(rate=.9)], [T_TRAY + .24, 'drop/sack', -13, 0, dict(rate=1.3)]]
+C += [[T_OUT - .02, 'pot_lid/set', -13, 0, dict(cut=.3, rate=1.2)], [T_OUT + .02, 'hit/drop', -5, 0], [T_OUT + .28, 'whoosh/heavy', -3, -.4, dict(at='peak', pan2=.4)], [T_OUT + .1, 'whoosh/spin', -10, -.7, dict(cut=.9, fade=.5, pan2=.7, rate=1.2)], [T_HERO - .08, 'sparkle/burst', -10, .2, dict(verb=.5)], [T_HERO, 'kick/deep', -7, 0]]
+C += [[8.27 + .05 * k, 'hit/drop', -8, .4 - .1 * k, dict(rate=1.25 + .04 * k, cut=.15)] for k in range(8)]
+C += [[8.50, 'tap/fingertip', -4, .1, dict(cut=.2)], [8.85, 'whoosh/soft', -12, .1, dict(at='peak')], [9.25, 'click/trackpad', -11, .1], [9.80, 'tap/fingertip', -4, .1, dict(cut=.2)], [10.15, 'whoosh/soft', -12, .1, dict(at='peak', rate=1.08)], [10.55, 'click/trackpad', -11, .1]]
+C += [[T_AWAY + .27, 'whoosh/pass', -2, .3, dict(at='peak', pan2=-.9)], [T_AWAY + .02, 'swoosh/out', -8, 0], [T_AWAY + .55, 'whoosh/deep', -8, 0, dict(at='peak')], [T_SIGN2, 'rise/breath', -8, 0, dict(at='end')]]
+C += [[T_SIGN2 + .12, 'slide/panel', -6, 0, dict(at='peak', cut=.2, rate=.85)], [T_SIGN2 + .36, 'boom/door', 0, 0, dict(rate=.8)], [T_SIGN2 + .36, 'toggle/key_down', 0, 0, dict(rate=.55)], [T_SIGN2 + .36, 'boom/wide', -1, 0, dict(cut=2.0, fade=1.4)], [T_SIGN2 + .42, 'shine/sweep', -11, -.7, dict(pan2=.7, verb=.5)]]
+C += [[T_NAME + .22 + .05 * k, 'hit/drop', -7, .5 - .14 * k, dict(rate=1.2 + .04 * k, cut=.15)] for k in range(8)] + [[T_NAME + .22 + .05 * k, 'tock/glass', -13, .5 - .14 * k, dict(rate=.9 + .05 * k, verb=.4)] for k in range(8)] + [[13.75, 'heal/chime', -17, 0, dict(verb=.5, cut=.8, fade=.6)]]

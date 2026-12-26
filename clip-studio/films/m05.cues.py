@@ -1,0 +1,20 @@
+# «نفس العطر»: a cheap flash and a buzz of tubes; the lights go out; glass sings as light walks round it; a line of light slides over the bottle;
+# five places with five skins: sand, water, petals, paper pop, embers; all of them at once; then quiet, and the logo
+import random
+LUFS = -14.5; CEIL = .70; R = random.Random(5); ASK, DARK, SWEEP, ASK2, WIPE, SAME, ONLY, W, RINGS, SAY, CLOSE, LOGO = .10, 1.20, 1.30, 1.86, 3.16, 3.62, 4.56, [5.72, 6.62, 7.40, 8.18, 8.90], 9.86, 10.62, 12.16, 12.42; DUR = 14.6
+C = CUES = [[-.01, 'camera/shutter', -3, 0, {}], [0, 'cap_gun/shot', -13, 0, dict(lp=6000)], [.02, 'own/hum', -14, 0, dict(cut=1.16, fade=.02, rate=1.6)], [ASK + .08, 'pop/mouth', -8, 0, {}], [ASK + .10, 'land/wood', -9, 0, {}], [.50, 'bubblewrap/pop', -15, .5, {}], [.78, 'click/mouse', -13, -.4, {}], [.94, 'click/mouse', -14, -.4, {}]]
+# lights out, then light walks round the glass
+C += [[DARK, 'switch/industrial', -3, 0, {}], [DARK + .01, 'boom/door', -6, 0, {}], [DARK + .02, 'power_down/fall', -13, 0, {}], [SWEEP + .10, 'own/glint', -9, -.6, {}], [SWEEP + .62, 'whoosh_big/swell', -7, -.7, dict(at='peak', rate=.8, pan2=.7)], [SWEEP + .30, 'own/swell', -11, 0, dict(at='start')], [SWEEP + .55, 'glass/tap', -9, -.2, dict(rate=.7)], [SWEEP + .95, 'own/glint', -9, .6, dict(rate=.85)], [SWEEP + .36, 'cut_hit/sub', -8, 0, {}], [ASK2 + .06, 'bass_drum/orchestral', -7, 0, dict(cut=1.5, fade=1.1)], [ASK2 + .10, 'own/shimmer', -15, 0, {}]]
+# the line slides across and back
+C += [[WIPE + .30, 'whoosh/heavy', -5, .7, dict(at='peak', pan2=-.4)], [WIPE + .31, 'own/zip', -11, .6, dict(at='peak', pan2=-.4)], [WIPE + .92, 'whoosh/long', -9, -.4, dict(at='peak', pan2=.3)], [WIPE + 1.52, 'whoosh/soft', -13, .3, dict(at='peak', pan2=0)], [SAME + .03, 'kick/punch', -5, 0, {}], [SAME + .02, 'cut_hit/punch', -6, 0, {}], [ONLY + .02, 'tick/glass', -9, 0, {}], [ONLY + .04, 'kick/deep', -8, 0, dict(cut=.5, fade=.35)]]
+# five places
+C += [[W[0] - .04, 'riser/snatch', -9, 0, dict(at='end', cut=.5, fade=.02)]] + [[w + .02, 'cut_hit/sub', -7, 0, {}] for w in W]
+C += [[W[0] + .24, 'whoosh_big/gust', -4, -.5, dict(at='peak', rate=.9, pan2=.5)], [W[0] + .10, 'broom/sweep', -13, .3, dict(cut=.8, fade=.4)], [W[0] + .20, 'kick/deep', -7, 0, dict(cut=.4, fade=.3)]]
+C += [[W[1] + .06, 'splash/big', -5, 0, dict(cut=.8, fade=.4)], [W[1] + .24, 'whoosh/deep', -7, 0, dict(at='peak')], [W[1] + .26, 'bubble/rise', -9, .2, {}], [W[1] + .24, 'ice/cubes', -8, -.3, {}]]
+C += [[W[2] + .22, 'swell/air', -8, .6, dict(at='peak', pan2=-.6)], [W[2] + .10, 'cloth/flag', -12, .4, dict(cut=.5, fade=.3)], [W[2] + .16, 'gem/sparkle', -14, 0, {}], [W[2] + .20, 'paper/page', -15, -.4, {}]]
+C += [[W[3] + .045 * k + .10, 'slide/panel', -9, -.6 + .3 * k, dict(rate=1.1 + .08 * k, cut=.2, fade=.1)] for k in range(5)] + [[W[3] + .13, 'party_popper/pop', -4, 0, {}], [W[3] + .14, 'kick/punch', -4, 0, {}], [W[3] + .30, 'jump/spring', -15, 0, {}]]
+C += [[W[4] - .02, 'match/strike', -7, 0, dict(cut=.5, fade=.2)], [W[4] + .22, 'fire/whoosh', -4, 0, dict(at='peak')], [W[4] + .36, 'boom/deep', -7, 0, {}], [W[4] + .5, 'twigs/snap', -14, .4, dict(cut=.3, fade=.1)]]
+# all of them at once, then quiet
+C += [[RINGS + (k / 5) ** .85 * .56 + .1, 'swish/fast', -7 - k * .3, (-.6, .6)[k % 2], dict(at='start', rate=.85 + .09 * k, cut=.3, fade=.15)] for k in range(5)] + [[RINGS + .40, 'whoosh_big/jet', -4, 0, dict(at='peak')], [RINGS + .10, 'riser/rush', -9, 0, dict(at='start', cut=.62, fade=.05)]]
+C += [[SAY + .02, 'boom/short', -3, 0, {}], [SAY + .02, 'bass_drum/orchestral', -5, 0, dict(cut=1.6, fade=1.2)], [SAY + .05, 'own/shimmer', -13, 0, {}], [SAY + .44, 'whoosh/soft', -15, 0, dict(at='peak')], [SAY + .60, 'glass/tap', -11, .1, dict(rate=.7)]]
+C += [[CLOSE + .16, 'whoosh/heavy', -8, 0, dict(at='peak')], [LOGO - .01, 'riser/snatch', -10, 0, dict(at='end', cut=.4, fade=.02)], [LOGO + .02, 'bass_drum/orchestral', -4, 0, dict(cut=1.8, fade=1.4)], [LOGO + .04, 'own/shimmer', -14, 0, {}], [LOGO + .02, 'cut_hit/sub', -7, 0, {}]] + [[LOGO + .36 + .13 * k, 'tick/wood', -19, .3 - .15 * k, {}] for k in range(4)]

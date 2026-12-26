@@ -1,0 +1,108 @@
+:root{--bg:#f2f6f4;--ink:#10353b;--mute:#5b7a7d;--mint:#19b394;--coral:#ef8d92;--line:rgba(16,53,59,.14);--card:#fff}
+html.dark{--ink:#eefaf6;--mute:#9cc4bf;--line:rgba(238,250,246,.2)}
+html{background:#f2f6f4}
+body{font:400 17px/1.85 "Tajawal",sans-serif;color:var(--ink);transition:color .45s}
+.exp::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-2;background:var(--bg)}
+.exp::after{content:"";position:fixed;z-index:-1;inset:auto auto -30vmax -22vmax;width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(25,179,148,.2),transparent);pointer-events:none}
+h1,h2,h3,.brand,.btn,.pill{font-family:"Noto Kufi Arabic","Tajawal",sans-serif}
+
+.nav{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,56px)}
+.brand{font-weight:800;font-size:26px;line-height:1.3;position:relative}
+.brand i{position:absolute;inset:auto 8% -5px 8%;height:9px;border:3px solid var(--mint);border-top:0;border-radius:0 0 99px 99px}
+.nav nav{display:flex;gap:30px;font-size:15.5px}.nav nav a{opacity:.72;transition:opacity .25s}.nav nav a:hover{opacity:1}
+.pill{padding:9px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;transition:transform .25s,background .45s,color .45s}
+.pill:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;padding:15px 34px;border-radius:99px;background:var(--mint);color:#fff;font-weight:600;font-size:18px;box-shadow:0 14px 30px -12px rgba(25,179,148,.7);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.link{font-size:15.5px;color:var(--mute);border-bottom:1.5px solid var(--line);padding-bottom:2px}
+.eyebrow{font:600 14px/1.4 "Noto Kufi Arabic",sans-serif;color:var(--mint);margin-bottom:12px}
+
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px clamp(18px,5vw,84px) 60px}
+.hero-in{width:min(46vw,620px);margin-inline-end:auto}
+.hero h1{font-weight:800;font-size:clamp(46px,5.6vw,92px);line-height:1.32;margin-bottom:6px}
+.hero h1 p{display:flex;flex-wrap:nowrap;white-space:nowrap;margin:0}
+.hero h1 .l2{color:var(--mint)}
+.lede{font-size:clamp(16.5px,1.35vw,20px);color:var(--mute);max-width:27em;margin:14px 0 30px}
+.cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+
+.align{height:100svh}
+.align-in{height:100%;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(18px,5vw,84px) 40px}
+.align-in>*{width:min(42vw,520px);margin-inline-end:auto}
+.steps{display:grid}
+.st{grid-area:1/1;opacity:0;will-change:opacity,transform}
+.st span{font:600 13px "Tajawal";color:var(--mute);letter-spacing:.06em}
+.st h2{font-weight:800;font-size:clamp(34px,4vw,62px);line-height:1.35;margin:4px 0 10px}
+.st p{color:var(--mute);max-width:25em;font-size:clamp(16.5px,1.25vw,19px)}
+.month{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 14px;margin-top:34px;color:var(--mint);font-family:"Noto Kufi Arabic",sans-serif}
+.month small{font:600 14px "Noto Kufi Arabic";color:var(--mute);padding-bottom:16px}
+.month .counter{direction:ltr;justify-self:start}
+.month i{grid-column:1/3;height:6px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.month u{position:absolute;inset:0;background:var(--mint);border-radius:9px;transform-origin:right;transform:scaleX(0)}
+
+.white{min-height:130svh;display:flex;align-items:center;padding:0 clamp(18px,5vw,84px)}
+.white-in{width:min(44vw,540px);margin-inline-end:auto}
+.white h2,.services h2,.book h2{font-weight:800;font-size:clamp(32px,3.7vw,58px);line-height:1.4}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:26px 0 18px}
+.scale button{display:grid;justify-items:center;gap:8px;padding:10px 0 8px;border-radius:16px;border:1.5px solid var(--line);transition:transform .25s,border-color .25s,background .25s}
+.scale button i{width:26px;height:36px;border-radius:9px 9px 13px 13px;box-shadow:inset 0 -6px 8px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.08)}
+.scale button b{font:500 12px/1 ui-monospace,Menlo,monospace;color:var(--mute)}
+.scale button:hover{transform:translateY(-3px)}
+.scale button.on{border-color:var(--mint);background:rgba(25,179,148,.16)}.scale button.on b{color:var(--ink)}
+.gain{display:flex;align-items:center;gap:14px;min-height:62px;color:var(--mint);font-family:"Noto Kufi Arabic",sans-serif}
+.gain .counter{direction:ltr}.gain p{color:var(--ink);font:600 16px "Noto Kufi Arabic"}
+.fine{font-size:15px;color:var(--mute);margin-top:14px;max-width:30em}
+
+.services{position:relative;background:#fff;color:#10353b;border-radius:44px;padding:clamp(56px,8vw,110px) clamp(18px,5vw,84px) 40px}
+.sv-h{margin-bottom:34px}.sv-h h2{max-width:13em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#f2f6f4!important;border:0!important;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card>div{padding:18px 20px 22px;position:relative}
+.card h3{font-weight:800;font-size:19px;line-height:1.5}.card p{font-size:15px;color:#5b7a7d;line-height:1.7;margin:4px 0 12px}
+.card b{font:600 14px "Noto Kufi Arabic";color:#19b394}
+.clinic{display:grid;justify-items:center;margin-top:50px}.clinic p{color:#5b7a7d;font-size:15px}
+
+.book{min-height:100svh;display:flex;flex-direction:column;padding:120px clamp(18px,5vw,84px) 0}
+.book-in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(44vw,540px);margin-inline-end:auto}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.days button{padding:8px 20px;border-radius:99px;border:1.5px solid var(--line);font-size:15.5px;transition:background .25s,color .25s,border-color .25s}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-bottom:26px}
+.slots button{padding:13px 0;border-radius:16px;background:#fff;border:1.5px solid transparent;font-weight:500;display:grid;line-height:1.3;transition:transform .2s,border-color .2s}
+.slots button small{font-size:11.5px;color:var(--mute);font-weight:400}
+.slots button:disabled{opacity:.5;cursor:not-allowed;background:transparent;border-color:var(--line)}
+.slots button:not(:disabled):hover{transform:translateY(-2px)}.slots button.on{border-color:var(--mint);box-shadow:0 8px 20px -10px rgba(25,179,148,.8)}
+.slots.nudge{animation:nd .5s}@keyframes nd{25%{transform:translateX(6px)}60%{transform:translateX(-5px)}}
+.go{font:600 17px "Noto Kufi Arabic",sans-serif}.go>*{padding-inline:30px}
+.book footer{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;padding:20px 0 64px;margin-top:34px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);width:100%}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  .nav{padding:12px 18px}.nav nav{display:none}.brand{font-size:21px}.pill{font-size:13px;padding:7px 16px}
+  .hero{align-items:flex-end;padding:0 20px 62px}
+  .hero-in{width:100%}
+  .eyebrow{font-size:12.5px;margin-bottom:6px}
+  .hero h1{font-size:10.6vw;line-height:1.38}
+  .lede{font-size:15.5px;line-height:1.7;margin:6px 0 16px}
+  .btn{font-size:16px;padding:11px 26px}.cta{gap:18px}.link{font-size:14.5px}
+  .align-in{justify-content:flex-end;padding:0 20px 62px}
+  .align-in>*{width:100%}
+  .st h2{font-size:30px;margin:2px 0 4px}.st p{font-size:15.5px;line-height:1.7}
+  .month{margin-top:12px}.month small{padding-bottom:9px;font-size:13px}
+  .white{min-height:150svh;align-items:flex-end;padding:0 20px 20svh}
+  .white-in{width:100%}
+  .white h2,.services h2,.book h2{font-size:28px}
+  .scale{gap:5px;margin:14px 0 10px}.scale button{padding:7px 0 6px;border-radius:12px;gap:5px}.scale button i{width:20px;height:28px}.scale button b{font-size:10px}
+  .gain p{font-size:14.5px}.fine{font-size:14px;margin-top:8px}
+  .services{border-radius:28px;padding:44px 16px 30px}
+  .sv-h{margin-bottom:20px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card>div{padding:12px 13px 16px}.card h3{font-size:15.5px}.card p{font-size:13.5px;margin:2px 0 8px}.card b{font-size:12.5px}
+  .clinic{margin-top:26px}
+  .book{padding:44svh 20px 0}
+  .book-in{width:100%;justify-content:flex-start}
+  .days{margin:12px 0 10px;gap:6px}.days button{padding:6px 13px;font-size:14px}
+  .slots{margin-bottom:16px}.slots button{padding:9px 0;font-size:14.5px;border-radius:13px}
+  .go{font-size:15.5px}
+  .book footer{padding:14px 0 62px;gap:4px 18px;font-size:12.5px;margin-top:22px}
+}

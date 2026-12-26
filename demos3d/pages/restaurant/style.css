@@ -1,0 +1,95 @@
+:root{--bg:#120d0b;--ink:#f2e6d8;--mute:#a8998c;--em:#ff6a1f;--line:rgba(242,230,216,.16)}
+html{background:var(--bg)}
+body{font:400 18px/1.9 "Noto Naskh Arabic","Tajawal",serif;color:var(--ink)}
+.exp::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(60% 70% at 26% 62%,#2d1309 0,#1a0e0a 45%,#0d0908 100%)}
+h1,h2,.brand,.btn,.pill,.n,.chips button{font-family:"Aref Ruqaa","Noto Naskh Arabic",serif}
+
+.nav{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px)}
+.brand{font-weight:700;font-size:36px;line-height:1;color:var(--em);text-shadow:0 0 26px rgba(255,90,20,.55)}
+.nav nav{display:flex;gap:32px;font-size:17px}
+.nav nav a{opacity:.7;transition:opacity .3s,color .3s}.nav nav a:hover{opacity:1;color:var(--em)}
+.pill{padding:8px 22px 10px;border:1px solid var(--line);border-radius:3px;font-size:17px;font-weight:700;transition:border-color .3s,color .3s,box-shadow .3s}
+.pill:hover{border-color:var(--em);color:var(--em);box-shadow:0 0 24px -6px var(--em)}
+.btn{display:inline-flex;align-items:center;padding:12px 34px 15px;border-radius:3px;background:linear-gradient(180deg,#ff7a2e,#d9430c);color:#1a0b05;font-weight:700;font-size:22px;box-shadow:0 0 0 1px rgba(255,200,150,.25),0 16px 44px -12px rgba(255,90,20,.75);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,200,150,.4),0 20px 60px -10px rgba(255,90,20,.95)}
+.btn.big{font-size:27px;padding:15px 46px 19px}
+.link{font:700 20px "Aref Ruqaa",serif;border-bottom:1px solid var(--em);line-height:1.5}
+.eyebrow{font:700 19px/1 "Aref Ruqaa",serif;color:var(--em);margin-bottom:10px}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px clamp(18px,5vw,84px) 60px}
+.heat{position:absolute;inset:0;opacity:.8;mask-image:linear-gradient(transparent 20%,#000);-webkit-mask-image:linear-gradient(transparent 20%,#000);pointer-events:none}
+.heat>*{width:100%;height:100%}
+.hero-in{position:relative;width:min(45vw,620px);margin-inline-end:auto}
+.kicker{font-size:17px;margin-bottom:10px}
+.hero h1{font-weight:700;font-size:clamp(56px,7.6vw,128px);line-height:1.18;display:grid;white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .e{color:var(--em);text-shadow:0 0 60px rgba(255,90,20,.55)}
+.lede{font-size:clamp(18px,1.45vw,22px);color:var(--mute);max-width:26em;margin:16px 0 30px}
+.cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.hint{position:absolute;inset:auto auto 6vh 34vw;font:400 20px "Aref Ruqaa",serif;color:var(--mute);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.fire{height:100svh;position:relative}
+.fire-in{height:100%;display:flex;align-items:center;padding:90px clamp(18px,5vw,84px) 50px}
+.steps{display:grid;width:min(42vw,520px);margin-inline-end:auto}
+.st{grid-area:1/1;align-self:center;opacity:0;will-change:opacity,transform}
+.n{display:inline-block;font-size:22px;font-weight:700;color:var(--em);border:1px solid rgba(255,106,31,.4);padding:0 16px 4px;border-radius:99px}
+.st h2{font-weight:700;font-size:clamp(48px,5.6vw,92px);line-height:1.3;margin:6px 0 4px}
+.st>p{font-size:clamp(18px,1.45vw,22px);color:var(--mute);max-width:23em}
+.st .btn{margin-top:22px}
+.done{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.done small{font-size:15px;color:var(--mute)}
+.chips{display:flex;gap:10px;margin:8px 0 12px;flex-wrap:wrap}
+.chips button{display:flex;align-items:center;gap:9px;padding:5px 18px 8px;border:1px solid var(--line);border-radius:99px;font-size:19px;font-weight:700;transition:border-color .25s,background .25s}
+.chips button i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.chips button.on{border-color:var(--em);background:rgba(255,106,31,.14)}
+.core{display:flex;align-items:baseline;gap:9px;color:#ffb35c;font-family:"Aref Ruqaa",serif}
+.core b{font-size:19px}.core>.m{font:400 15px "Noto Naskh Arabic",serif;color:var(--mute);margin-inline-start:12px}
+.core .counter{direction:ltr}
+.bar{position:absolute;inset:auto clamp(18px,5vw,84px) 34px;height:2px;background:var(--line)}
+.bar i{position:absolute;inset:0;background:linear-gradient(90deg,#ffb35c,var(--em));transform-origin:right;transform:scaleX(0);box-shadow:0 0 14px var(--em)}
+
+.menu{position:relative;background:#1b130f;border-block:1px solid rgba(255,106,31,.18);padding:clamp(60px,9vw,130px) clamp(18px,5vw,84px)}
+.menu-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,100px);align-items:center}
+.list h2,.book h2{font-weight:700;font-size:clamp(38px,4.4vw,72px);line-height:1.3}
+.list ul{margin-top:24px}
+.list li{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(19px,1.7vw,25px);font-family:"Aref Ruqaa",serif;transition:color .3s,padding .35s}
+.list li:hover{color:var(--em);padding-inline-start:12px}
+.list li i{flex:1;border-bottom:1px dotted rgba(242,230,216,.3);transform:translateY(-6px)}
+.list li b{font-weight:700;white-space:nowrap}.list li em{font:400 14px "Noto Naskh Arabic",serif;font-style:normal;color:var(--mute)}
+.note{margin-top:18px;font-size:15px;color:var(--mute)}
+.pile{height:clamp(340px,36vw,520px);padding:20px 40px}
+.dish{position:relative;width:100%;height:100%;margin:0;border-radius:18px;overflow:hidden;background:#000}
+.dish img{width:100%;height:100%;object-fit:cover}
+.dish figcaption{position:absolute;inset:auto 0 0;padding:50px 20px 14px;font:700 22px "Aref Ruqaa",serif;background:linear-gradient(transparent,rgba(10,6,4,.9))}
+
+.book{min-height:100svh;display:flex;flex-direction:column;padding:120px clamp(18px,5vw,84px) 0}
+.book-in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(44vw,560px);margin-inline-end:auto}
+.book-in>p:not(.eyebrow){color:var(--mute);margin:10px 0 30px;max-width:26em}
+.book footer{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;padding:20px 0 64px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+
+@media (max-width:820px){
+  .nav{padding:10px 18px}.nav nav{display:none}.brand{font-size:30px}.pill{font-size:15px;padding:5px 16px 8px}
+  .hero{align-items:flex-end;padding:0 20px 64px}
+  .hero-in{width:100%}
+  .kicker{font-size:15px;margin-bottom:2px}
+  .hero h1{font-size:15.5vw;line-height:1.2}
+  .lede{font-size:16.5px;line-height:1.75;margin:8px 0 18px}
+  .btn{font-size:19px;padding:9px 26px 12px}.cta{gap:22px}.link{font-size:18px}
+  .fire-in{align-items:flex-end;padding:0 20px 62px}
+  .steps{width:100%}.st{align-self:end}
+  .n{font-size:17px}.st h2{font-size:42px;margin:2px 0 0}
+  .st>p{font-size:16.5px;line-height:1.75}
+  .done{margin-top:10px;padding-top:10px}.chips{gap:7px;margin:4px 0 6px}.chips button{font-size:16px;padding:3px 13px 6px}
+  .core b{font-size:16px}.core>.m{font-size:13.5px;margin-inline-start:6px}
+  .st .btn{margin-top:12px}
+  .bar{inset:auto 20px 50px}
+  .menu{padding:56px 20px}
+  .menu-in{grid-template-columns:1fr;gap:26px}
+  .pile{order:-1;height:74vw;padding:14px 34px}
+  .list h2,.book h2{font-size:32px}.list li{font-size:19px;padding:11px 0}
+  .book{padding:0 20px;justify-content:flex-end}
+  .book-in{width:100%;justify-content:flex-end;padding-bottom:26px}
+  .book-in>p:not(.eyebrow){font-size:16.5px;margin:6px 0 18px}
+  .book footer{padding:14px 0 62px;gap:6px 18px;font-size:13.5px}
+}

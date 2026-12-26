@@ -1,0 +1,2 @@
+// the pages' own words and buttons as see-through pictures. usage: node films/m05/prep.cjs
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});for(const n of ['cheap','lux','dune','rose','water','pop','oud']){await p.goto('about:blank');await p.goto('file://'+__dirname+'/ui.html#'+n);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(120);await p.screenshot({path:__dirname+'/img/ui-'+n+'.png',omitBackground:true})}await b.close()})();

@@ -1,0 +1,29 @@
+<!--
+title: اطلب موقعك — احسب التكلفة وأرسل طلبك واتساب | elyaweb
+title_en: Order your site — price it and send on WhatsApp | elyaweb
+desc: اختر نشاطك ونوع الموقع والصفحات واللغة والألوان والإضافات، وشوف التكلفة التقديرية فورًا، ثم أرسل طلبك برسالة واتساب جاهزة.
+scripts: data.js order.js
+-->
+<section class="phead" style="padding-bottom:20px"><div class="wrap">
+  <span class="eyebrow" data-en="Order your site">اطلب موقعك</span>
+  <h1 class="d1" data-en="Price your site in a minute.">احسب تكلفة موقعك بدقيقة.</h1>
+  <p class="lead" data-en="Answer a few quick choices. The total updates as you go, then send everything on WhatsApp in one message.">جاوب على كم اختيار سريع، والتكلفة تتحدث قدامك، وبعدها أرسل كل شي واتساب برسالة وحدة.</p>
+  <div class="presets"><span class="mut small" data-en="Quick start:">ابدأ بسرعة:</span><div class="filters" id="order-presets" style="margin:0"></div></div>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap order">
+  <form id="order-form" class="card" novalidate aria-label="نموذج الطلب" data-en-label="Order form"></form>
+  <div class="order-side">
+  <div class="sum-3d" data-3d="build" aria-hidden="true"><span class="cap" data-en="Your site takes shape as you choose">موقعك يتكوّن مع اختياراتك</span></div>
+  <aside class="card sum" aria-live="polite" id="sum">
+    <span class="mut small" data-en="Estimated cost">التكلفة التقديرية</span>
+    <div><span class="faint small" id="sum-from"></span> <span class="total" id="sum-total">—</span> <span class="mut" data-en="SAR">ريال</span></div>
+    <ul class="rows" id="sum-rows"></ul>
+    <p class="note" style="margin:0" data-en="An estimate from fixed listed prices. We confirm the final price in writing before starting.">تقدير مبني على أسعار ثابتة ومكتوبة. نأكد السعر النهائي كتابيًا قبل البدء.</p>
+    <a class="btn wa block" data-order-wa href="https://wa.me/966558821176" target="_blank" rel="noopener"><span data-icon="wa"></span><span data-en="Send my order on WhatsApp">أرسل طلبي واتساب</span></a>
+    <details><summary class="small mut" style="cursor:pointer" data-en="Preview the message">شوف نص الرسالة</summary><label class="sr" for="sum-msg" data-en="Message">الرسالة</label><textarea id="sum-msg" readonly style="margin-top:10px;min-height:200px;font-size:14px"></textarea></details>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" id="sum-copy" data-en="Copy message">نسخ الرسالة</button><button class="btn ghost sm" type="button" id="sum-reset" data-en="Start over">ابدأ من جديد</button></div>
+    <p class="note" style="margin:0" data-en="Nothing is saved or sent from this page. WhatsApp opens only when you tap the button.">ما نحفظ أو نرسل شي من هذي الصفحة. واتساب ينفتح بس لما تضغط الزر.</p>
+  </aside>
+  </div>
+</div></section>
+<div class="mbar"><div><span class="faint small" data-en="Estimate">التقدير</span><br><b id="mbar-total">—</b></div><a class="btn wa sm" data-order-wa href="https://wa.me/966558821176" target="_blank" rel="noopener"><span data-icon="wa"></span><span data-en="Send on WhatsApp">أرسل واتساب</span></a></div>

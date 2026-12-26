@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أثر — دار عطور</title>
+<meta name="description" content="نموذج تصميم لمتجر عطور فاخر: مجموعة بالفلاتر، صفحة منتج بهرم النوتات، اختبار يقترح لك عطرًا، وسلة. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e2dc">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/hero-s.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/amiri.css">
+<link rel="stylesheet" href="../_fonts/italiana.css">
+<link rel="stylesheet" href="../_fonts/tajawal.css">
+<style>
+:root{--sand:#e9e2dc;--sand2:#ded5cd;--ink:#231f1d;--mute:#6f6660;--ox:#6e1f2b;--gold:#a8865a;--line:rgba(35,31,29,.16);
+  --kit-bg:#f1ece7;--kit-fg:#231f1d;--kit-accent:#231f1d;--kit-accent-fg:#f1ece7;--kit-line:rgba(35,31,29,.14);--kit-font:"Tajawal",sans-serif;--kit-radius:0px}
+body{background:var(--sand);color:var(--ink);font:300 17px/1.8 "Tajawal",sans-serif}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Amiri",serif;font-weight:400;line-height:1.3}
+p{margin:0}
+.lat{font-family:"Italiana",serif;letter-spacing:.18em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--ink);color:var(--sand);font-weight:500;font-size:15.5px;letter-spacing:.02em;transition:background .3s}
+.btn:hover{background:var(--ox)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--sand)}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(233,226,220,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:74px}
+.top nav{display:flex;gap:26px;font-size:15px}
+.top nav a[aria-current]{color:var(--ox);font-weight:500}
+.logo{text-align:center;line-height:1}
+.logo b{display:block;font:400 34px/1 "Amiri",serif}
+.logo small{font:400 10px/1 "Italiana",serif;letter-spacing:.42em;display:block;margin-top:2px}
+.tools{display:flex;justify-content:flex-end;gap:6px}
+.tools button,.tools a{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.tools [data-cart-count]{position:absolute;top:4px;inset-inline-end:2px;min-width:18px;height:18px;border-radius:9px;background:var(--ox);color:#fff;font:500 11px/18px Tajawal;text-align:center}
+.mnav{display:none}
+@media (max-width:860px){.top nav{display:none}.top .wrap{grid-template-columns:auto 1fr auto}.mnav{display:grid}.logo{text-align:center}
+  .drawer{position:fixed;inset:74px 0 auto 0;background:var(--sand);border-bottom:1px solid var(--line);padding:10px 20px 20px;display:none;z-index:49}
+  .drawer.on{display:grid}.drawer a{padding:14px 0;border-bottom:1px solid var(--line);font:400 24px "Amiri"}}
+@media (min-width:861px){.drawer{display:none!important}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100svh - 74px - 34px);border-bottom:1px solid var(--line)}
+.hero figure{margin:0;position:relative;overflow:hidden;background:#cdb9a6}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .t{display:grid;align-content:center;gap:26px;padding:clamp(30px,6vw,90px)}
+.hero .lat{font-size:13px;color:var(--mute)}
+.hero h1{font-size:clamp(46px,6vw,92px);line-height:1.2}
+.hero p{max-width:38ch;color:var(--mute);font-size:18px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero figure{aspect-ratio:4/5}}
+.sec{padding-block:clamp(70px,10vw,140px)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:50px}
+.sh h2{font-size:clamp(38px,5vw,66px)}
+.sh p{color:var(--mute);max-width:44ch}
+@media (max-width:760px){.sh{grid-template-columns:1fr}}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--sand);display:flex;flex-direction:column;position:relative}
+.card .im{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;transition:background .4s}
+.card .im svg{height:78%;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.card:hover .im svg{transform:translateY(-8px) scale(1.03)}
+.card .b{padding:18px 20px 22px;display:grid;gap:2px}
+.card h3{font-size:26px}
+.card .fam{font-size:13.5px;color:var(--mute)}
+.card .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500}
+.card .pr{flex-wrap:wrap;gap:6px}.card .pr button{font-size:14px;border-bottom:1px solid;padding-bottom:1px;white-space:nowrap}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+/* split feature */
+.feature{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}
+.feature .ph{background:#2c1f22;display:grid;place-items:center;min-height:560px;position:relative;overflow:hidden}
+.feature .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.feature .t{padding:clamp(30px,6vw,90px);display:grid;align-content:center;gap:22px}
+.feature h2{font-size:clamp(36px,4.6vw,60px)}
+.pyr{display:grid;gap:0;border-top:1px solid var(--line)}
+.pyr div{display:grid;grid-template-columns:110px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.pyr span{color:var(--mute);font-size:14.5px}
+@media (max-width:860px){.feature{grid-template-columns:1fr}.feature .ph{min-height:380px}}
+.quote{text-align:center;max-width:820px;margin-inline:auto}
+.quote h2{font-size:clamp(30px,4vw,48px);line-height:1.6}
+.quote p{margin-top:24px;color:var(--mute)}
+/* collection page */
+.ph1{padding-block:clamp(40px,6vw,80px) 30px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ph1 h1{font-size:clamp(46px,7vw,96px);line-height:1.1}
+.ph1 p{color:var(--mute);max-width:40ch}
+.bar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;border-block:1px solid var(--line);padding:10px 0;margin-bottom:-1px}
+.fams{display:flex;gap:4px;flex-wrap:wrap}
+.fams button{min-height:42px;padding:0 16px;font-size:15px;color:var(--mute)}
+.fams button[aria-pressed=true]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--ox)}
+.bar select{background:transparent;border:0;min-height:42px;font-size:15px}
+/* product page */
+.pd{display:grid;grid-template-columns:1.1fr 1fr;border-bottom:1px solid var(--line)}
+.pd .im{min-height:calc(100svh - 74px);display:grid;place-items:center;position:sticky;top:74px}
+.pd .im svg{height:70%;max-height:640px}
+.pd .t{padding:clamp(28px,5vw,80px);display:grid;gap:22px;align-content:start}
+.pd h1{font-size:clamp(48px,6vw,84px);line-height:1.1}
+.pd .fam{color:var(--mute)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0}
+.sizes span{display:grid;place-items:center;min-height:64px;border:1px solid var(--line);font-size:14px;line-height:1.4;text-align:center;cursor:pointer}
+.sizes b{font-weight:500;font-size:15.5px}
+.sizes input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sizes input:focus-visible+span{outline:2px solid var(--ox)}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;list-style:none}
+.acc summary::after{content:"+";font-size:22px;font-weight:300}
+.acc details[open] summary::after{content:"−"}
+.acc .in{padding-bottom:18px;color:var(--mute)}
+.crumb{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.pd{grid-template-columns:1fr}.pd .im{position:static;min-height:0;aspect-ratio:1/1}}
+/* quiz */
+.quiz{max-width:760px;margin-inline:auto;padding-block:clamp(50px,7vw,100px);text-align:center;display:grid;gap:30px}
+.quiz .q{font-size:clamp(32px,4.6vw,54px);line-height:1.4}
+.prog{display:flex;gap:6px;justify-content:center}
+.prog i{width:40px;height:2px;background:var(--line)}.prog i.on{background:var(--ox)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{min-height:86px;border:1px solid var(--line);font-size:17px;padding:14px;transition:all .25s;display:grid;gap:2px}
+.ans button small{color:var(--mute);font-size:13.5px}
+.ans button:hover{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.ans button:hover small{color:inherit;opacity:.7}
+.res{display:grid;grid-template-columns:240px 1fr;gap:30px;text-align:start;align-items:center;border:1px solid var(--line);padding:24px}
+.res svg{height:300px;margin:auto}
+@media (max-width:600px){.ans{grid-template-columns:1fr}.res{grid-template-columns:1fr}.res svg{height:220px}}
+.atelier{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;padding-block:40px 100px}
+.atelier img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.atelier p+p{margin-top:16px}
+.atelier p{color:var(--mute)}
+.atelier ol{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.atelier li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr}
+.atelier li b{font:400 22px "Italiana"}
+@media (max-width:860px){.atelier{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:60px 0 90px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 10px;font-weight:500;font-size:15px}
+footer a{display:block;color:var(--mute);padding:3px 0}
+footer .big{font:400 64px/1 "Amiri"}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <button class="mnav" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+  <nav aria-label="القائمة"><a href="#/shop">المجموعة</a><a href="#/finder">اكتشف عطرك</a><a href="#/atelier">الدار</a></nav>
+  <a class="logo" href="#/" aria-label="أثر، الرئيسية"><b>أثر</b><small>ATHAR</small></a>
+  <div class="tools"><a href="#/finder" aria-label="اختبار العطر"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a><button type="button" data-cart-open aria-label="الحقيبة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span data-cart-count hidden>0</span></button></div>
+</div>
+<nav class="drawer" id="drawer" aria-label="قائمة الجوال"><a href="#/">الرئيسية</a><a href="#/shop">المجموعة</a><a href="#/finder">اكتشف عطرك</a><a href="#/atelier">الدار</a></nav>
+</header>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2800">
+    <figure data-k><picture><source media="(max-width:760px)" srcset="img/hero-s.webp"><img src="img/hero.webp" alt="زجاجة عطر كهرماني على قماش أبيض" width="1600" height="2400" fetchpriority="high"></picture></figure>
+    <div class="t">
+      <span class="lat" data-k>MAISON DE PARFUM · RIYADH</span>
+      <h1 data-k style="--d:.1s">عطور تُصنع<br>بكميات صغيرة</h1>
+      <p data-k style="--d:.2s">ثمانية عطور فقط، كل واحد منها يأخذ قرابة سنة من التجارب. زيوت عود من آسام وكمبوديا، وورد طائفي نقطفه في أبريل.</p>
+      <div class="row" data-k style="--d:.3s"><a class="btn" href="#/shop">تسوّق المجموعة</a><a class="btn ghost" href="#/finder">ساعدني أختار</a></div>
+    </div>
+  </div>
+
+  <div class="sec wrap" data-shot>
+    <div class="sh" data-k><h2>المجموعة</h2><p>كل العطور بتركيز أو دو بارفان، تدوم ٨ ساعات تقريبًا. تقدر تطلب عينة ٣ مل قبل الحجم الكامل.</p></div>
+    <div class="grid" id="homeGrid"></div>
+    <p style="margin-top:30px;text-align:center"><a class="link" href="#/shop">عرض كل العطور</a></p>
+  </div>
+
+  <div class="feature" data-shot>
+    <div class="ph" id="trio" style="background:radial-gradient(70% 60% at 50% 60%,#6e2a36,#2c1418)"></div>
+    <div class="t" data-k>
+      <span class="lat" style="font-size:13px;color:var(--mute)">SIGNATURE</span>
+      <h2>ليل الطائف</h2>
+      <p style="color:var(--mute)">الورد الطائفي مثل ما تعرفه بعد المغرب: دافئ وثقيل ومعه شيء من العود.</p>
+      <div class="pyr"><div><span>المقدمة</span>زعفران، فلفل وردي</div><div><span>القلب</span>ورد طائفي، ياسمين</div><div><span>القاعدة</span>عود كمبودي، عنبر، مسك</div></div>
+      <div><a class="btn" href="#/p/taif">اكتشف العطر</a></div>
+    </div>
+  </div>
+
+  <div class="sec wrap" data-shot><div class="quote" data-k>
+    <h2>«ما نصنع عطرًا يشبه غيره. إذا ما كان له أثر واضح بعد ساعة، نرجع للمختبر.»</h2>
+    <p>من فلسفة الدار</p>
+  </div></div>
+</section>
+
+<section data-view="shop" data-title="المجموعة">
+  <div class="wrap ph1"><h1>المجموعة</h1><p>ثمانية عطور. اختر العائلة اللي تميل لها، أو جرّب <a class="link" href="#/finder">اختبار العطر</a>.</p></div>
+  <div class="wrap">
+    <div class="bar"><div class="fams" id="fams" role="group" aria-label="العائلة العطرية"></div>
+      <label><span class="sr">ترتيب</span><select id="sort"><option value="">الترتيب: المقترح</option><option value="asc">السعر: من الأقل</option><option value="desc">السعر: من الأعلى</option></select></label></div>
+    <div class="grid" id="shopGrid" data-shot="3000"></div>
+  </div>
+  <div style="height:100px"></div>
+</section>
+
+<section data-view="p" data-title="عطر"><div id="pd"></div></section>
+
+<section data-view="finder" data-title="اكتشف عطرك"><div class="wrap"><div class="quiz" id="quiz" data-shot="3000"></div></div></section>
+
+<section data-view="atelier" data-title="الدار">
+  <div class="wrap ph1"><h1>الدار</h1></div>
+  <div class="wrap atelier">
+    <img src="img/hero.webp" alt="زجاجة عطر كهرماني على قماش" loading="lazy" width="1600" height="2400" data-k>
+    <div data-k style="--d:.1s">
+      <p>بدأت أثر في مختبر صغير بالرياض، بفكرة أن العطر الشرقي ممكن يكون خفيف وقريب من الجلد، بدون ما يفقد هويته.</p>
+      <p>نشتغل مع مزارع ورد في الطائف ومقطّرين عود في آسام، ونعتّق الزيوت ستة أشهر على الأقل قبل التعبئة.</p>
+      <ol><li><b>01</b>نختار المادة الخام من مصدرها</li><li><b>02</b>نجرب التركيبة على مدى أشهر</li><li><b>03</b>نعتّق الخليط ونعبّئه يدويًا</li><li><b>04</b>نرقّم كل زجاجة بدفعتها</li></ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="big">أثر</div><p style="color:var(--mute);margin-top:10px">دار عطور خيالية ضمن نماذج تصميم elyaweb.</p></div>
+  <div><h4>تسوّق</h4><a href="#/shop">كل العطور</a><a href="#/finder">اختبار العطر</a><a href="#/p/taif">ليل الطائف</a></div>
+  <div><h4>الدار</h4><a href="#/atelier">قصتنا</a><a href="#/atelier">طريقة الصنع</a></div>
+</div></footer>
+
+<script>window.KIT={id:'perfume',name:'أثر',tag:'متجر عطور فاخر: مجموعة، منتج، اختبار عطر',cartTitle:'الحقيبة',checkout:'إتمام الشراء',tour:['#/','#/shop','#/p/taif','#/finder']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const P = [
+ {id:'taif',n:'ليل الطائف',l:'NUIT DE TAIF',f:'زهري',p:720,c1:'#8a2a3a',c2:'#3a0f18',bg:'#e3d2cc',top:'زعفران، فلفل وردي',mid:'ورد طائفي، ياسمين',base:'عود كمبودي، عنبر، مسك',d:'ورد الطائف بعد المغرب: دافئ وثقيل ومعه لمسة عود.',w:'المساء والمناسبات',s:'قوي'},
+ {id:'oud',n:'عود أسود',l:'OUD NOIR',f:'عود',p:890,c1:'#3b2a22',c2:'#120b08',bg:'#d6cbc2',top:'هيل، بخور',mid:'عود آسام، جلد',base:'صندل، فانيلا مدخنة',d:'عود آسام الخام، ملفوف بدخان البخور وحلاوة خفيفة.',w:'الشتاء والمساء',s:'قوي جدًا'},
+ {id:'mist',n:'ضباب',l:'BRUME',f:'منعش',p:540,c1:'#9fb3b8',c2:'#4e6a72',bg:'#dfe3e1',top:'برغموت، ليمون أسود',mid:'شاي أبيض، نعناع',base:'مسك أبيض، أرز',d:'صباح بارد في أبها. خفيف ونظيف ويناسب الدوام.',w:'النهار والعمل',s:'خفيف'},
+ {id:'amber',n:'كهرمان',l:'AMBRE',f:'خشبي',p:650,c1:'#c98a3b',c2:'#6b3a12',bg:'#e6d6c3',top:'يوسفي، قرفة',mid:'لبان، باتشولي',base:'عنبر، تونكا، صندل',d:'دفء العنبر مع حلاوة التونكا. ريحة تتذكرها الناس.',w:'كل الأوقات',s:'متوسط'},
+ {id:'musk',n:'مسك الحرير',l:'MUSC SOIE',f:'زهري',p:480,c1:'#e7c9c6',c2:'#b88a86',bg:'#ece1de',top:'كمثرى، ورد أبيض',mid:'زهر البرتقال، سوسن',base:'مسك أبيض، كشمير',d:'مسك ناعم قريب من الجلد، مثل قماش نظيف.',w:'النهار',s:'خفيف'},
+ {id:'cedar',n:'أرز وجلد',l:'CÈDRE CUIR',f:'خشبي',p:690,c1:'#6b5a3c',c2:'#2c2416',bg:'#dbd3c4',top:'فلفل أسود، عرعر',mid:'جلد، سوسن',base:'أرز أطلسي، فيتيفر',d:'خشب جاف وجلد ناعم. واثق بدون مبالغة.',w:'العمل والمساء',s:'متوسط'},
+ {id:'sea',n:'ملح البحر',l:'SEL MARIN',f:'منعش',p:520,c1:'#6fa3b5',c2:'#1f4f63',bg:'#d9e2e4',top:'ملح بحري، جريب فروت',mid:'أعشاب بحرية، مريمية',base:'خشب طافي، عنبر',d:'كورنيش جدة في أول الصباح.',w:'الصيف والنهار',s:'خفيف'},
+ {id:'saffron',n:'زعفران ملكي',l:'SAFRAN ROYAL',f:'عود',p:950,c1:'#b0452b',c2:'#4d140b',bg:'#e5d0c5',top:'زعفران، قرنفل',mid:'ورد، عود',base:'عنبر، بخور، مسك',d:'زعفران كثيف وعود ناعم. عطر الدار الأغلى.',w:'المناسبات',s:'قوي جدًا'},
+];
+let BN = 0;
+const bottle = (x, h) => { const u = x.id + (++BN); return `<svg viewBox="0 0 200 300" role="img" aria-label="زجاجة ${x.n}" ${h?`style="height:${h}"`:''}><defs><linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${x.c1}"/><stop offset="1" stop-color="${x.c2}"/></linearGradient><linearGradient id="s${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>
+  <ellipse cx="100" cy="288" rx="64" ry="7" fill="#000" opacity=".12"/>
+  <rect x="72" y="20" width="56" height="56" rx="3" fill="#2a2420"/><rect x="72" y="20" width="56" height="56" rx="3" fill="url(#s${u})"/>
+  <rect x="84" y="76" width="32" height="18" fill="#c9b79e"/>
+  <path d="M40 104q0-10 10-10h100q10 0 10 10v170q0 10-10 10H50q-10 0-10-10z" fill="url(#g${u})"/>
+  <path d="M40 104q0-10 10-10h100q10 0 10 10v170q0 10-10 10H50q-10 0-10-10z" fill="url(#s${u})"/>
+  <rect x="62" y="160" width="76" height="64" fill="#f3ede6" opacity=".94"/>
+  <text x="100" y="190" text-anchor="middle" font-family="Amiri" font-size="22" fill="#231f1d">أثر</text>
+  <text x="100" y="210" text-anchor="middle" font-family="Italiana" font-size="8.5" letter-spacing="2" fill="#231f1d">${x.l}</text></svg>`; };
+const card = x => `<article class="card" data-k><a class="im" href="#/p/${x.id}" style="background:${x.bg}" aria-label="${x.n}">${bottle(x)}</a><div class="b"><h3><a href="#/p/${x.id}">${x.n}</a></h3><span class="fam">${x.f} · ${x.s}</span><div class="pr"><span>${ar(x.p)} ر.س</span><button type="button" data-add='${JSON.stringify({n:x.n,v:'١٠٠ مل',p:x.p,c:x.c1})}'>أضف للحقيبة</button></div></div></article>`;
+$('#homeGrid').innerHTML = P.slice(0,4).map(card).join('');
+$('#trio').innerHTML = `<div style="display:flex;align-items:flex-end;gap:0;height:72%"><div style="height:70%;margin-inline-end:-30px;opacity:.85">${bottle(P[1],'100%')}</div><div style="height:100%;position:relative;z-index:2">${bottle(P[0],'100%')}</div><div style="height:70%;margin-inline-start:-30px;opacity:.85">${bottle(P[7],'100%')}</div></div>`;
+let fam = 'الكل';
+function shop(){
+  $('#fams').innerHTML = ['الكل','عود','زهري','خشبي','منعش'].map(f => `<button type="button" aria-pressed="${f===fam}">${f}</button>`).join('');
+  let L = P.filter(x => fam === 'الكل' || x.f === fam); const s = $('#sort').value;
+  if (s) L = [...L].sort((a,b) => s === 'asc' ? a.p-b.p : b.p-a.p);
+  $('#shopGrid').innerHTML = L.map(card).join(''); Kit.reveal();
+}
+$('#fams').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ fam = b.textContent; shop(); } });
+$('#sort').addEventListener('change', shop);
+function product(id){
+  const x = P.find(y => y.id === id) || P[0];
+  $('#pd').innerHTML = `<div class="pd"><div class="im" style="background:${x.bg}">${bottle(x,'70%')}</div><div class="t">
+    <p class="crumb"><a href="#/shop">المجموعة</a> / ${x.f}</p>
+    <div><span class="lat" style="font-size:13px;color:var(--mute)">${x.l}</span><h1>${x.n}</h1></div>
+    <p>${x.d}</p>
+    <form id="pf"><div class="sizes" role="radiogroup" aria-label="الحجم">
+      <label><input type="radio" name="s" value="3" checked><span><b>عينة ٣ مل</b>٣٥ ر.س</span></label>
+      <label><input type="radio" name="s" value="50"><span><b>٥٠ مل</b>${ar(Math.round(x.p*.62/5)*5)} ر.س</span></label>
+      <label><input type="radio" name="s" value="100"><span><b>١٠٠ مل</b>${ar(x.p)} ر.س</span></label></div>
+      <button class="btn" type="submit" style="width:100%;margin-top:12px">أضف للحقيبة</button></form>
+    <p style="font-size:14.5px;color:var(--mute)">سعر العينة يُخصم من أول زجاجة تطلبها خلال ٣٠ يومًا.</p>
+    <div class="acc">
+      <details open><summary>النوتات العطرية</summary><div class="in pyr" style="border:0"><div><span>المقدمة</span>${x.top}</div><div><span>القلب</span>${x.mid}</div><div style="border:0"><span>القاعدة</span>${x.base}</div></div></details>
+      <details><summary>متى ألبسه؟</summary><div class="in">${x.w}. الثبات: ${x.s}. رشتين على الرقبة ورشة على المعصم تكفي.</div></details>
+      <details><summary>الشحن والاسترجاع</summary><div class="in">شحن مجاني داخل المملكة للطلبات فوق ٣٠٠ ر.س، ويصل خلال ٢–٤ أيام عمل. الاسترجاع خلال ١٤ يومًا للعبوات المغلقة.</div></details>
+    </div></div></div>
+    <div class="wrap sec"><div class="sh"><h2>قد يعجبك أيضًا</h2></div><div class="grid">${P.filter(y => y.id !== x.id && y.f === x.f).concat(P.filter(y => y.f !== x.f)).slice(0,4).map(card).join('')}</div></div>`;
+  $('#pf').addEventListener('submit', e => { e.preventDefault(); const s = new FormData(e.target).get('s'); const pr = s === '3' ? 35 : s === '50' ? Math.round(x.p*.62/5)*5 : x.p; Kit.cart.add({n:x.n, v:s==='3'?'عينة ٣ مل':`${ar(+s)} مل`, p:pr, c:x.c1}); });
+}
+/* finder */
+const QS = [
+  ['متى تلبس العطر غالبًا؟',[['النهار والدوام','خفيف وما يزعج اللي حولك','day'],['المساء والطلعات','حضور واضح','night'],['المناسبات','أقوى ما عندك','event'],['كل يوم وأي وقت','عطر واحد لكل شي','any']]],
+  ['أي ريحة تشدك أكثر؟',[['الورد والزهور','ناعم وأنثوي أو كلاسيكي','floral'],['العود والبخور','شرقي وكثيف','oud'],['الخشب والجلد','جاف ودافئ','wood'],['الحمضيات والبحر','منعش ونظيف','fresh']]],
+  ['كم تبي يثبت العطر؟',[['قريب من الجلد','يلاحظه اللي جنبك بس','soft'],['متوسط','يملأ المكان شوي','mid'],['قوي','يبقى أثره بعدك','strong'],['ما يهمني','المهم الريحة','x']]]
+];
+let qi = 0, picks = [];
+function quiz(){
+  if (qi >= QS.length) return result();
+  const [q, a] = QS[qi];
+  $('#quiz').innerHTML = `<div class="prog" aria-label="السؤال ${qi+1} من ${QS.length}">${QS.map((_,i) => `<i class="${i<=qi?'on':''}"></i>`).join('')}</div><span class="lat" style="font-size:13px;color:var(--mute)">QUESTION ${qi+1}</span><h1 class="q">${q}</h1><div class="ans">${a.map(x => `<button type="button" data-a="${x[2]}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>${qi ? '<button type="button" class="link" data-back style="justify-self:center">السؤال السابق</button>' : ''}`;
+}
+function result(){
+  const [w, f, s] = picks;
+  const fm = {floral:'زهري', oud:'عود', wood:'خشبي', fresh:'منعش'}[f];
+  let L = P.filter(x => x.f === fm);
+  if (s === 'soft' || w === 'day') L.sort((a,b) => a.p - b.p); else L.sort((a,b) => b.p - a.p);
+  const x = L[0];
+  $('#quiz').innerHTML = `<span class="lat" style="font-size:13px;color:var(--mute)">YOUR MATCH</span><h1 class="q">عطرك المقترح</h1><div class="res" style="background:${x.bg}">${bottle(x)}<div><h2 style="font-size:44px">${x.n}</h2><p style="color:var(--mute);margin:6px 0 16px">${x.d}</p><p style="font-size:15px">${x.top} · ${x.mid} · ${x.base}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn" href="#/p/${x.id}">صفحة العطر</a><button class="btn ghost" type="button" data-add='${JSON.stringify({n:x.n,v:'عينة ٣ مل',p:35,c:x.c1})}'>اطلب عينة ٣٥ ر.س</button></div></div></div><button type="button" class="link" data-restart style="justify-self:center">أعد الاختبار</button>`;
+}
+$('#quiz').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]'); if (a){ picks[qi] = a.dataset.a; qi++; quiz(); }
+  if (e.target.closest('[data-back]')){ qi--; quiz(); }
+  if (e.target.closest('[data-restart]')){ qi = 0; picks = []; quiz(); }
+});
+/* mobile drawer */
+const mb = $('.mnav'), dr = $('#drawer');
+mb.addEventListener('click', () => { const o = !dr.classList.contains('on'); dr.classList.toggle('on', o); mb.setAttribute('aria-expanded', o); });
+Kit.on('route', (v, p) => { dr.classList.remove('on'); mb.setAttribute('aria-expanded', false); if (v === 'shop') shop(); if (v === 'p') product(p[0]); if (v === 'finder'){ qi = 0; picks = []; quiz(); } });
+})();
+</script>
+</body>
+</html>

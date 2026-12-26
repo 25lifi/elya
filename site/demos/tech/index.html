@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نَسَق — حلول تقنية للأعمال</title>
+<meta name="description" content="نموذج تصميم لشركة تقنية: الحلول، دراسات الحالة، الوظائف، ونموذج موجز مشروع. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d17">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/reem-kufi.css">
+<link rel="stylesheet" href="../_fonts/vazirmatn.css">
+<style>
+:root{--bg:#0b0d17;--bg2:#12152a;--fg:#e9ecff;--mute:#8d93b8;--cy:#5ef0ff;--vi:#7b5cff;--line:rgba(233,236,255,.1);
+  --kit-bg:#12152a;--kit-fg:#e9ecff;--kit-accent:#5ef0ff;--kit-accent-fg:#0b0d17;--kit-line:rgba(233,236,255,.12);--kit-font:"Vazirmatn",sans-serif;--kit-radius:14px}
+body{background:var(--bg);color:var(--fg);font:400 16.5px/1.85 "Vazirmatn",sans-serif}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Reem Kufi",sans-serif;font-weight:600;line-height:1.25}
+p{margin:0}
+h3{font-family:"Vazirmatn",sans-serif;font-weight:700}
+.grad{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--cy);color:var(--bg);font-weight:700;transition:box-shadow .3s}
+.btn:hover{box-shadow:0 0 0 4px rgba(94,240,255,.18)}
+.btn.o{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:50;background:rgba(11,13,23,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px "Reem Kufi"}
+.logo svg{width:30px}
+.top nav{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--fg)}
+.top .btn{margin-inline-start:auto;min-height:44px}
+@media (max-width:900px){.top nav{display:none}}
+.mnav{display:none}
+@media (max-width:900px){.mnav{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:70px;z-index:49;background:var(--bg)}.mnav a{flex:none;padding:5px 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--mute)}.mnav a[aria-current]{color:var(--bg);background:var(--cy);border-color:var(--cy)}}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 20% 20%,rgba(123,92,255,.28),transparent 70%),radial-gradient(40% 50% at 90% 80%,rgba(94,240,255,.14),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:clamp(50px,8vw,110px)}
+.hero h1{font-size:clamp(38px,5vw,70px)}
+.hero p{font-size:18.5px;color:var(--mute);margin:18px 0 28px;max-width:42ch}
+.term{background:#070912;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(123,92,255,.5);direction:ltr;text-align:left}
+.term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a2e4a}
+.term pre{margin:0;padding:20px;font:13.5px/1.9 ui-monospace,Menlo,monospace;color:#b9c0ee;min-height:250px;white-space:pre-wrap}
+.term .k{color:var(--vi)}.term .s{color:var(--cy)}.term .ok{color:#7dffb0}
+.cursor{display:inline-block;width:8px;height:1.1em;background:var(--cy);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.logos{display:flex;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:30px;align-items:center}
+.logos span{padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+.sec{padding-block:clamp(60px,8vw,110px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.sh h2{font-size:clamp(30px,3.8vw,50px)}
+.sh p{color:var(--mute);max-width:46ch}
+.sols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sol{position:relative;display:grid;gap:10px;padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;align-content:start;min-height:260px;transition:border-color .3s,transform .3s}
+.sol:hover{border-color:rgba(94,240,255,.4);transform:translateY(-3px)}
+.sol svg{width:42px;height:42px;color:var(--cy)}
+.sol h3{font-size:22px}
+.sol p{color:var(--mute);font-size:15px}
+.sol .go{margin-top:auto;color:var(--cy);font-size:14.5px;font-weight:600}
+@media (max-width:1000px){.sols{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sols{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.proc{display:grid;gap:4px;counter-reset:p}
+.proc div{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);counter-increment:p}
+.proc div::before{content:"0" counter(p);font:600 22px "Reem Kufi";color:var(--cy)}
+.proc h3{font-size:19px}
+.proc p{color:var(--mute);font-size:15px}
+@media (max-width:860px){.feat{grid-template-columns:1fr}}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{display:grid;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);text-align:start}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s}
+.case:hover img{transform:scale(1.04)}
+.case .b{padding:20px;display:grid;gap:6px}
+.case small{color:var(--cy)}
+.case h3{font-size:20px}
+.case p{color:var(--mute);font-size:15px}
+@media (max-width:900px){.cases{grid-template-columns:1fr}}
+.cta{border-radius:28px;padding:clamp(28px,5vw,60px);background:linear-gradient(120deg,#1a1640,#0f2a3a);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3vw,40px)}
+/* solution */
+.ph{padding-block:50px 30px;border-bottom:1px solid var(--line)}
+.ph h1{font-size:clamp(34px,4.6vw,62px)}
+.ph p{color:var(--mute);margin-top:10px;max-width:56ch;font-size:18px}
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.stabs a{padding:8px 18px;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.stabs a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding-block:50px 100px;align-items:start}
+.sl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+.sl ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.sl li{display:flex;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.sl li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-radius:2px;background:var(--cy)}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{direction:ltr;font:500 13.5px ui-monospace,Menlo,monospace;padding:4px 12px;border-radius:8px;background:rgba(123,92,255,.16);color:#cfc5ff}
+@media (max-width:860px){.sl{grid-template-columns:1fr}}
+/* careers */
+.jobs{display:grid;gap:10px;padding-block:30px 100px}
+.job{display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:20px 22px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.job h3{font-size:19px}
+.job .m{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.job .m span{padding:2px 10px;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:700px){.job{grid-template-columns:1fr}.job .btn{width:100%}}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.fl button{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.fl button[aria-pressed=true]{background:var(--cy);color:var(--bg);border-color:var(--cy)}
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,70px);padding-block:50px 100px;align-items:start}
+.ct form{display:grid;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.ct label{display:grid;gap:6px;font-size:14.5px;color:var(--mute)}
+.fi{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0b0d17;color:var(--fg);padding:0 14px;font:400 16px Vazirmatn}
+textarea.fi{padding:12px 14px;min-height:110px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:8px 16px;border-radius:10px;border:1px solid var(--line);color:var(--fg);cursor:pointer}
+.chips input:checked+span{background:var(--vi);border-color:var(--vi)}
+.chips input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
+input[type=range]{accent-color:var(--cy);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.ct{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:50px 0;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:var(--fg)}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="نسق، الرئيسية"><svg viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#5ef0ff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient></defs><rect x="2" y="2" width="11" height="11" rx="3" fill="url(#lg)"/><rect x="17" y="2" width="11" height="11" rx="5.5" fill="#7b5cff"/><rect x="2" y="17" width="11" height="11" rx="5.5" fill="#5ef0ff"/><rect x="17" y="17" width="11" height="11" rx="3" fill="url(#lg)"/></svg>نَسَق</a>
+  <nav aria-label="القائمة"><a href="#/solutions/apps">الحلول</a><a href="#/work">أعمالنا</a><a href="#/careers">الوظائف</a><a href="#/contact">تواصل</a></nav>
+  <a class="btn" href="#/contact">ابدأ مشروعك</a>
+</div></header>
+<nav class="mnav" aria-label="تنقل الجوال" data-kit-hide><a href="#/">الرئيسية</a><a href="#/solutions/apps">الحلول</a><a href="#/work">أعمالنا</a><a href="#/careers">الوظائف</a><a href="#/contact">تواصل</a></nav>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2600"><div class="wrap">
+    <div>
+      <h1 data-k>نبني الأنظمة اللي <span class="grad">يعتمد عليها شغلك</span></h1>
+      <p data-k style="--d:.08s">تطبيقات، أنظمة داخلية، وبنية سحابية للشركات السعودية. نشتغل معك من الفكرة لين التشغيل والدعم.</p>
+      <div data-k style="--d:.14s;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/contact">احجز جلسة استشارة</a><a class="btn o" href="#/work">شوف أعمالنا</a></div>
+      <div class="logos" data-k style="--d:.2s">نشتغل مع:<span>التجزئة</span><span>اللوجستيات</span><span>الصحة</span><span>التعليم</span></div>
+    </div>
+    <div class="term" data-k style="--d:.1s" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
+  </div></div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><div><h2>وش نسوي</h2><p>أربع خدمات أساسية، وكل مشروع له فريق مخصص.</p></div></div>
+    <div class="sols" id="sols"></div>
+  </div>
+  <div class="wrap" data-shot><div class="feat">
+    <img src="img/team.webp" alt="فريق مطورين يعملون على أجهزتهم" loading="lazy" width="1600" height="1067" data-k>
+    <div><div class="sh" style="margin-bottom:10px" data-k><h2>كيف نشتغل</h2></div>
+      <div class="proc"><div data-k><span><h3>اكتشاف</h3><p>ورشة عمل نفهم فيها المشكلة والمستخدمين.</p></span></div><div data-k><span><h3>تصميم</h3><p>نماذج تفاعلية تجربها قبل أي سطر برمجة.</p></span></div><div data-k><span><h3>بناء</h3><p>دورات أسبوعين، وكل دورة تنتهي بنسخة تجربها.</p></span></div><div data-k><span><h3>تشغيل</h3><p>إطلاق، مراقبة، ودعم بعقد واضح.</p></span></div></div></div>
+  </div></div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><h2>من أعمالنا</h2><a class="btn o" href="#/work">كل الأعمال</a></div>
+    <div class="cases" id="cases1"></div>
+  </div>
+  <div class="wrap" style="padding-bottom:90px" data-shot><div class="cta" data-k><div><h2>عندك فكرة أو نظام يحتاج تطوير؟</h2><p style="color:var(--mute)">جلسة استشارة أولى مجانية، ٤٥ دقيقة.</p></div><a class="btn" href="#/contact">احجز الجلسة</a></div></div>
+</section>
+
+<section data-view="solutions" data-title="الحلول"><div id="sol"></div></section>
+
+<section data-view="work" data-title="أعمالنا">
+  <div class="wrap ph"><h1>أعمالنا</h1><p>دراسات حالة لمشاريع خيالية توضح طريقة شغلنا.</p></div>
+  <div class="wrap sec" style="padding-top:40px" data-shot="2400"><div class="cases" id="cases2"></div></div>
+</section>
+
+<section data-view="careers" data-title="الوظائف">
+  <div class="wrap ph"><h1>اشتغل معنا</h1><p>فريق صغير، مشاريع حقيقية، ودوام مرن في الرياض أو عن بعد.</p><div class="fl" id="jf" role="group" aria-label="القسم"></div></div>
+  <div class="wrap jobs" id="jobs" data-shot="2000"></div>
+</section>
+
+<section data-view="contact" data-title="تواصل">
+  <div class="wrap ct" data-shot="2800">
+    <div><h1 style="font-size:clamp(34px,4.4vw,58px)">خلنا نسمع <span class="grad">عن مشروعك</span></h1><p style="color:var(--mute);margin:16px 0 26px;font-size:18px">عبّ الموجز، ونرد عليك خلال يوم عمل بأسئلة أو موعد جلسة.</p><img src="img/laptop-s.webp" alt="لابتوب مضاء في غرفة مظلمة" loading="lazy" width="760" height="507" style="border-radius:20px;width:100%"></div>
+    <form id="cf" data-demo="brief">
+      <div><span style="font-size:14.5px;color:var(--mute)">وش تحتاج؟</span><div class="chips" style="margin-top:8px"><label><input type="checkbox" name="s" value="تطبيق" checked><span>تطبيق جوال</span></label><label><input type="checkbox" name="s" value="منصة"><span>منصة ويب</span></label><label><input type="checkbox" name="s" value="ERP"><span>نظام داخلي</span></label><label><input type="checkbox" name="s" value="سحابة"><span>سحابة</span></label><label><input type="checkbox" name="s" value="بيانات"><span>بيانات وذكاء اصطناعي</span></label></div></div>
+      <label>الميزانية التقريبية: <b id="bud" style="color:var(--fg)"></b><input type="range" name="b" id="b" min="1" max="6" value="3" aria-label="الميزانية"></label>
+      <label>متى تبي تبدأ؟<select class="fi" name="w"><option>خلال شهر</option><option>خلال ٣ أشهر</option><option>بس أستكشف</option></select></label>
+      <label>وصف مختصر<textarea class="fi" name="d" placeholder="وش المشكلة اللي تبي تحلها؟"></textarea></label>
+      <div class="two"><input class="fi" name="n" required placeholder="الاسم" aria-label="الاسم" autocomplete="name"><input class="fi" name="e" required type="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" autocomplete="email" dir="ltr"></div>
+      <button class="btn" type="submit">أرسل الموجز</button>
+      <small style="color:var(--mute)">نموذج عرض: ما يتم إرسال أي بيانات.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">نَسَق</span><p style="margin-top:8px">شركة تقنية خيالية ضمن نماذج تصميم elyaweb.</p></div><nav style="display:flex;gap:20px;flex-wrap:wrap" aria-label="روابط"><a href="#/solutions/apps">الحلول</a><a href="#/work">أعمالنا</a><a href="#/careers">الوظائف</a></nav></div></footer>
+
+<script>window.KIT={id:'tech',name:'نَسَق',tag:'شركة تقنية: حلول، دراسات حالة، وظائف، وموجز مشروع',cart:false,tour:['#/','#/solutions/apps','#/contact'],forms:{brief:()=>Kit.toast('وصل الموجز (نموذج). في الموقع الحقيقي يرد عليك الفريق خلال يوم عمل.')}};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const ic = p => `<svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SOL = [
+ {id:'apps',n:'تطبيقات الجوال',img:'laptop',ic:ic('<rect x="12" y="4" width="18" height="34" rx="4"/><path d="M19 32h4"/>'),s:'تطبيقات iOS وAndroid بتجربة سلسة وأداء عالي.',f:['تصميم واجهات بالعربي أولًا','ربط مع أنظمة الدفع المحلية','لوحة تحكم للإدارة','نشر على المتاجر ومتابعة التقييمات'],st:['Swift','Kotlin','Flutter','Firebase']},
+ {id:'erp',n:'الأنظمة الداخلية',img:'office',ic:ic('<rect x="4" y="6" width="34" height="24" rx="3"/><path d="M4 14h34M14 36h14M21 30v6"/>'),s:'أنظمة مخصصة للمخزون، الموارد البشرية، والعمليات.',f:['أتمتة الإجراءات اليدوية','صلاحيات حسب الدور','تقارير لحظية','ربط مع الأنظمة الحكومية عند الحاجة'],st:['Next.js','Node.js','PostgreSQL','Redis']},
+ {id:'cloud',n:'السحابة والبنية',img:'earth',ic:ic('<path d="M12 30a8 8 0 010-16 11 11 0 0121 3 6.5 6.5 0 01-1 13z"/>'),s:'نقل وتشغيل أنظمتك على سحابة داخل المملكة.',f:['استضافة متوافقة مع متطلبات البيانات المحلية','نسخ احتياطي تلقائي','مراقبة وتنبيهات','خفض تكاليف التشغيل'],st:['Kubernetes','Terraform','Docker','Grafana']},
+ {id:'data',n:'البيانات والذكاء الاصطناعي',img:'chip',ic:ic('<rect x="10" y="10" width="22" height="22" rx="3"/><path d="M16 4v6M26 4v6M16 32v6M26 32v6M4 16h6M4 26h6M32 16h6M32 26h6"/>'),s:'لوحات بيانات ونماذج تساعدك تاخذ قرارات أوضح.',f:['تجميع البيانات من مصادر مختلفة','لوحات مؤشرات تفاعلية','توقع الطلب والمخزون','مساعدات ذكية تفهم العربي'],st:['Python','dbt','BigQuery','PyTorch']},
+];
+const CASES = [['تجزئة','تطبيق ولاء لسلسلة متاجر','ربط نقاط البيع بالتطبيق، وبرنامج نقاط بسيط للعملاء.','team'],['لوجستيات','نظام تتبع شحنات','لوحة للمشرفين وتطبيق للسائقين مع تتبع لحظي.','board'],['تعليم','منصة اختبارات','بنك أسئلة وتصحيح تلقائي وتقارير للمعلمين.','office']];
+$('#sols').innerHTML = SOL.map(s => `<a class="sol" href="#/solutions/${s.id}" data-k>${s.ic}<h3>${s.n}</h3><p>${s.s}</p><span class="go">التفاصيل ←</span></a>`).join('');
+const cs = c => `<button class="case" type="button" data-case="${c[1]}" data-k><img src="img/${c[3]}-s.webp" alt="" loading="lazy" width="760" height="507"><div class="b"><small>${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p></div></button>`;
+$('#cases1').innerHTML = CASES.map(cs).join(''); $('#cases2').innerHTML = CASES.map(cs).join('');
+D.addEventListener('click', e => { const b = e.target.closest('[data-case]'); if (!b) return; const c = CASES.find(x => x[1] === b.dataset.case);
+  Kit.modal(`<img src="img/${c[3]}.webp" alt="" style="width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:12px"><small style="color:var(--cy)">${c[0]} · دراسة حالة خيالية</small><h3 style="font-size:26px">${c[1]}</h3><h4 style="margin:14px 0 4px">التحدي</h4><p style="color:var(--mute)">العمليات كانت تعتمد على ملفات إكسل ومكالمات، والمعلومة توصل متأخرة.</p><h4 style="margin:14px 0 4px">الحل</h4><p style="color:var(--mute)">${c[2]} بنيناه على مراحل، وكل مرحلة جربها الفريق قبل الانتقال للي بعدها.</p><h4 style="margin:14px 0 4px">وش تغير</h4><p style="color:var(--mute)">صار عند الإدارة صورة واضحة يومية بدل التقارير الأسبوعية.</p><a class="btn" href="#/contact" data-close style="margin-top:16px">عندي مشروع مشابه</a>`, {label:c[1]}); });
+/* terminal */
+const lines = [['<span class="k">$</span> nasaq init <span class="s">retail-app</span>',500],['<span class="ok">✓</span> project created',350],['<span class="k">$</span> nasaq connect <span class="s">--pos --payments</span>',500],['<span class="ok">✓</span> POS synced · 3 branches',350],['<span class="ok">✓</span> payment gateway: sandbox',350],['<span class="k">$</span> nasaq deploy <span class="s">--region riyadh</span>',600],['<span class="ok">✓</span> build passed',300],['<span class="ok">✓</span> live in 42s',300]];
+const term = $('#term'); let li = 0, out = '';
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){ if (li >= lines.length) { term.innerHTML = out + '<span class="cursor"></span>'; return; } out += lines[li][0] + '\n'; term.innerHTML = out + '<span class="cursor"></span>'; setTimeout(step, lines[li++][1]); }
+if (rm) { term.innerHTML = lines.map(l => l[0]).join('\n'); } else step();
+function solution(id){
+  const s = SOL.find(x => x.id === id) || SOL[0];
+  $('#sol').innerHTML = `<div class="wrap ph"><h1>${s.n}</h1><p>${s.s}</p><div class="stabs">${SOL.map(x => `<a href="#/solutions/${x.id}" class="${x===s?'on':''}">${x.n}</a>`).join('')}</div></div>
+  <div class="wrap sl" data-shot><img src="img/${s.img}.webp" alt="" width="1600" height="1200"><div><h2 style="font-size:28px">وش يشمل</h2><ul>${s.f.map(f => `<li>${f}</li>`).join('')}</ul><h3 style="font-size:18px;margin:24px 0 10px">التقنيات</h3><div class="stack">${s.st.map(t => `<span>${t}</span>`).join('')}</div><div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/contact">ناقش مشروعك</a><a class="btn o" href="#/work">أمثلة</a></div></div></div>`;
+}
+/* careers */
+const JOBS = [['مطور واجهات أمامية','هندسة','الرياض','دوام كامل'],['مطور تطبيقات Flutter','هندسة','عن بعد','دوام كامل'],['مصمم تجربة مستخدم','تصميم','الرياض','دوام كامل'],['مهندس سحابة','هندسة','الرياض','دوام كامل'],['مدير مشاريع تقنية','إدارة','الرياض','دوام كامل'],['متدرب تطوير (تمهير)','هندسة','الرياض','تدريب']];
+let jf = 'الكل';
+function jobs(){ $('#jf').innerHTML = ['الكل','هندسة','تصميم','إدارة'].map(x => `<button type="button" aria-pressed="${x===jf}">${x}</button>`).join(''); $('#jobs').innerHTML = JOBS.filter(j => jf === 'الكل' || j[1] === jf).map(j => `<div class="job" data-k><div><h3>${j[0]}</h3><div class="m"><span>${j[1]}</span><span>${j[2]}</span><span>${j[3]}</span></div></div><span style="color:var(--mute);font-size:14px">وظيفة للعرض</span><button class="btn o" type="button" data-job="${j[0]}">قدّم</button></div>`).join(''); Kit.reveal(); }
+$('#jf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { jf = b.textContent; jobs(); } });
+$('#jobs').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (!b) return; Kit.modal(`<h3>التقديم على: ${b.dataset.job}</h3><form data-demo="apply" style="display:grid;gap:12px;margin-top:12px"><input class="fi" required placeholder="الاسم" aria-label="الاسم"><input class="fi" required type="email" dir="ltr" placeholder="email@example.com" aria-label="البريد"><input class="fi" placeholder="رابط LinkedIn أو أعمالك" aria-label="رابط الأعمال" dir="ltr"><button class="btn" type="submit">أرسل الطلب</button></form>`, {label:'التقديم'}); });
+KIT.forms.apply = () => { Kit.closeModal(); Kit.toast('وصل طلبك (نموذج عرض)'); };
+const BUD = ['أقل من ٥٠ ألف','٥٠–١٠٠ ألف','١٠٠–٢٥٠ ألف','٢٥٠–٥٠٠ ألف','٥٠٠ ألف – مليون','أكثر من مليون'];
+const bu = () => $('#bud').textContent = BUD[$('#b').value - 1] + ' ر.س'; $('#b').addEventListener('input', bu); bu();
+jobs();
+Kit.on('route', (v, p) => { if (v === 'solutions') solution(p[0]); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bio link</title><style>
+/* A filming prop for clips about bio links: a generic social profile of a made-up shop, its plain «all my links» page,
+   and (for the before/after wipe) a demo site revealed from under that page. Everything moves on the page's own clock
+   (requestAnimationFrame), so the recorder's held clock films it frame by frame. Mode by hash: #profile (default) or #wipe=<demo>. */
+@font-face{font-family:A;src:url(/site/demos/_fonts/alexandria-arabic-400-normal.woff2)}@font-face{font-family:A;font-weight:700;src:url(/site/demos/_fonts/alexandria-arabic-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;font-family:A,system-ui;background:#fff}
+.v{position:absolute;inset:0;overflow:hidden}
+/* the profile */
+#pf{background:#fff;color:#111}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700;font-size:15px;border-bottom:1px solid #eee}
+.ph i{width:22px;height:3px;background:#111;border-radius:2px;box-shadow:0 6px 0 #111,0 -6px 0 #111}
+.pr{display:flex;align-items:center;gap:16px;padding:16px 16px 6px}
+.av{width:84px;height:84px;border-radius:50%;background:#f3d9df center/cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px #e7b7c4}
+.pn b{display:block;font-size:17px}.pn span{display:block;font-size:12px;color:#777;margin-top:2px}
+.bio{padding:6px 16px 0;font-size:13.5px;line-height:1.75;color:#222}
+.lk{display:inline-flex;align-items:center;gap:6px;margin:6px 16px 0;color:#1b5fb7;font-weight:700;font-size:13.5px;padding:4px 8px;border-radius:8px;transition:background .15s}
+.lk.dn{background:#dbe8fb}
+.lk svg{width:15px;height:15px}
+.btns{display:flex;gap:8px;padding:14px 16px}.btns span{flex:1;text-align:center;background:#f0f0f0;border-radius:8px;padding:8px 0;font-size:13px;font-weight:700}
+.btns span.f{background:#e8406a;color:#fff}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:6px}.gr div{aspect-ratio:3/4;background:#ddd center/cover}
+/* the plain links page, opened like an in-app browser sheet */
+#ln{background:#ececec;transform:translateY(100%)}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#f7f7f7;border-bottom:1px solid #ddd;font-size:12px;color:#555}
+.sb b{font-size:13px;color:#222}.sb u{text-decoration:none;font-size:18px;color:#444}
+.lw{padding:26px 22px 0;text-align:center}
+.lw .av{margin:0 auto;width:72px;height:72px;box-shadow:none;border:0;filter:grayscale(.2)}
+.lw h2{font-size:16px;margin-top:10px;color:#222}.lw p{font-size:11.5px;color:#777;margin-top:2px}
+.ls{margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.ls a{display:block;background:#d9d9d9;color:#333;border-radius:30px;padding:13px;font-size:13px;transition:background .15s}
+.ls a.dn{background:#c4c4c4}
+.ft{font-size:10px;color:#999;margin-top:22px}
+/* the wipe: the new site under, the plain page over it, cut by a dragged line */
+#site{position:absolute;inset:0;border:0;width:100%;height:100%;background:#fff}
+#cut{position:absolute;top:0;bottom:0;width:0;left:0;pointer-events:none}
+#cut::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 18px #0008}
+#cut span{position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #0007;display:grid;place-items:center;font:700 15px A;color:#222;letter-spacing:-2px}
+.tag{position:absolute;top:58px;z-index:5;font:700 14px A;padding:6px 14px;border-radius:20px;background:#111c;color:#fff}#tb{right:14px}#ta{left:14px;background:#e8c58c;color:#14041c;display:none}
+#ov{position:absolute;inset:0;overflow:hidden;pointer-events:none;direction:ltr;z-index:20}
+/* the finger */
+#fg{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle,#fffffff0 0 30%,#00000066 32% 36%,#ffffff66 38%,#ffffff22 58%,transparent 61%);box-shadow:0 0 0 1.5px #0000004d;z-index:20}
+</style></head><body>
+<div class="v" id="pf">
+ <div class="ph"><span>batla.flowers</span><i></i></div>
+ <div class="pr"><div class="av" style="background-image:url(/site/demos/flowers/img/bouquet-s.webp)"></div><div class="pn"><b>بتلة · ورد وهدايا</b><span>متجر ورد · مثال خيالي للعرض</span></div></div>
+ <div class="bio">باقات تنسّق كل صباح<br>نوصل داخل الرياض<br>للطلب كلمونا على الرابط تحت</div>
+ <a class="lk" id="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>روابطنا كلها هنا</a>
+ <div class="btns"><span class="f">متابعة</span><span>رسالة</span></div>
+ <div class="gr"><div style="background-image:url(/site/demos/flowers/img/tulips-s.webp)"></div><div style="background-image:url(/site/demos/flowers/img/bouquet-s.webp)"></div><div style="background-image:url(/site/demos/flowers/img/gift-s.webp)"></div><div style="background-image:url(/site/demos/flowers/img/heart-s.webp)"></div><div style="background-image:url(/site/demos/flowers/img/poppies-s.webp)"></div><div style="background-image:url(/site/demos/flowers/img/giftpink-s.webp)"></div></div>
+</div>
+<iframe id="site" hidden></iframe>
+<div class="v" id="ln">
+ <div class="tag" id="tb">قبل</div><div class="sb"><u>×</u><b id="lnT">روابط بتلة</b><u>⋯</u></div>
+ <div class="lw"><div class="av" id="lnA" style="background-image:url(/site/demos/flowers/img/bouquet-s.webp)"></div><h2 id="lnN">بتلة</h2><p id="lnS">ورد وهدايا</p>
+  <div class="ls" id="ls"></div><div class="ft">صفحة روابط · مثال خيالي للعرض</div></div>
+</div>
+<div id="ov"><div class="tag" id="ta">بعد</div><div id="cut"><span>‹ ›</span></div>
+<div id="fg"></div></div>
+<script>
+const H = location.hash.slice(1), WIPE = H.startsWith('wipe=') ? H.slice(5) : null;
+const LINKS = WIPE ? ['واتساب', 'انستقرام', 'كتالوج العطور PDF', 'المتجر… قريباً', 'تيك توك', 'سناب'] : ['واتساب', 'انستقرام', 'كتالوج الباقات PDF', 'الموقع… قريباً', 'موقع المحل', 'تيك توك', 'سناب'];
+document.getElementById('ls').innerHTML = LINKS.map((x) => `<a>${x}</a>`).join('');
+const $ = (id) => document.getElementById(id), ln = $('ln'), fg = $('fg'), cut = $('cut');
+const ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, cl = (u) => Math.max(0, Math.min(1, u));
+// finger path keys: [t, x, y, opacity]; between keys it eases. press: times the finger presses (a short shrink)
+let F, PRESS = [], STEP;
+if (!WIPE) {
+  F = [[0.45, 300, 470, 0], [0.7, 290, 400, 1], [1.05, 275, 243, 1], [1.45, 275, 243, 1], [1.6, 240, 330, 0], [2.1, 210, 420, 0], [2.4, 200, 340, 1], [2.85, 185, 333, 1], [3.25, 190, 336, 1],
+       [3.75, 176, 386, 1], [4.15, 180, 388, 1], [4.65, 192, 280, 1], [5.0, 194, 282, 1], [5.35, 210, 450, 1], [5.7, 300, 560, 1], [5.95, 330, 600, 0]];
+  cut.style.display = 'none';
+  PRESS = [1.12];
+  STEP = (t) => {
+    $('lk').classList.toggle('dn', t > 1.1 && t < 1.35);
+    const u = ease(cl((t - 1.3) / 0.42)); ln.style.transform = `translateY(${(1 - u) * 100}%)`;
+    const hov = t > 2.9 && t < 3.2 ? 2 : t > 3.8 && t < 4.1 ? 3 : t > 4.7 && t < 4.95 ? 1 : -1;      // hovers on a button, then lets go: can't decide
+    [...document.querySelectorAll('.ls a')].forEach((a, i) => a.classList.toggle('dn', i === hov));
+  };
+} else {
+  // the plain page is all there is, then a finger drags a line from the left edge and the new site shows under it
+  const site = $('site'); site.hidden = false; site.src = '/site/demos/' + WIPE + '/';
+  $('pf').hidden = true; ln.style.transform = 'none'; $('lnT').textContent = 'روابط أثر'; $('lnN').textContent = 'أثر'; $('lnS').textContent = 'دار عطور';
+  $('lnA').style.backgroundImage = 'url(/site/demos/perfume/img/' + 'hero-s.webp)';
+  F = [[0, 180, 298, 1], [0.95, 180, 298, 1], [1.65, 26, 298, 1], [2.15, 26, 298, 1], [3.3, 360, 298, 1], [3.5, 372, 298, 0]];
+  PRESS = [];
+  $('tb').style.top = '58px'; const ta = $('ta'); ta.style.display = 'block';
+  site.addEventListener('load', () => { try { const st = site.contentDocument.createElement('style'); st.textContent = '.elya-tag,.wa-fab,.kit-fab{display:none!important}'; site.contentDocument.head.appendChild(st); } catch (e) {} });
+  STEP = (t) => {
+    // the line follows the finger; left of it the new site, right of it the plain links page
+    const x = t >= 3.3 ? 360 : Math.max(0, Math.min(360, fx(t)));
+    ln.style.clipPath = `inset(0 0 0 ${x}px)`; cut.style.left = x + 'px'; cut.style.opacity = t < 3.35 ? 1 : 0;
+    ta.style.opacity = t < 3.6 ? Math.max(0, Math.min(1, (x - 70) / 20)) : 0;      // shows once the line has passed it
+  };
+}
+function at(t) {      // the finger's place and opacity at t
+  if (t <= F[0][0]) return F[0].slice(1);
+  for (let i = 1; i < F.length; i++) if (t <= F[i][0]) { const a = F[i - 1], b = F[i], u = ease((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+  return F[F.length - 1].slice(1);
+}
+const fx = (t) => at(t)[0], OFF = WIPE ? 1.2 : 0;      // OFF: the warm-up the recorder gives the site inside before filming
+let t0 = null;
+function fr(now) {
+  if (t0 == null) t0 = now; const t = Math.max(0, (now - t0) / 1000 - OFF);
+  const [x, y, o] = at(t); const p = PRESS.some((s) => t > s - 0.02 && t < s + 0.16) ? 0.78 : 1;
+  fg.style.left = x + 'px'; fg.style.top = y + 'px'; fg.style.opacity = o; fg.style.transform = `scale(${p})`;
+  STEP(t); requestAnimationFrame(fr);
+}
+requestAnimationFrame(fr);
+</script></body></html>

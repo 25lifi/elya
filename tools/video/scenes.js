@@ -1,0 +1,24 @@
+// 20 real screen-recorded scenes. Steps: ['scroll',y,ms] ['go',hash,wait] ['click',selector,nth,wait] ['text',label,wait,scope] ['wait',ms]
+const V=(v,s)=>`[data-view="${v}"] ${s}`;
+module.exports=[
+ {id:'v01-italian',url:'demos/italian/',steps:[['wait',700],['scroll',700,2000],['scroll',1500,1800],['go','#/menu',1100],['scroll',500,1600],['go','#/menu/pizza',1100],['scroll',400,1300],['go','#/reserve',1100],['scroll',300,1200],['wait',700]]},
+ {id:'v02-restaurant-menu',url:'demos/restaurant/#/menu',steps:[['wait',800],['scroll',500,1600],['click',V('menu','button'),2,900],['click',V('menu','button.item'),0,1300],['eval','document.querySelector(".kit-modal .x,[data-close]")?.click()'],['wait',300],['click',V('menu','button'),4,900],['scroll',300,1200],['wait',700]]},
+ {id:'v03-cafe',url:'demos/cafe/',steps:[['wait',800],['scroll',800,2000],['scroll',1600,1800],['go','#/menu',1100],['scroll',600,1800],['go','#/shop',1100],['scroll',500,1600],['wait',600]]},
+ {id:'v04-perfume-desktop',url:'demos/perfume/',device:'mac',steps:[['wait',900],['scroll',800,2400],['scroll',1700,2400],['go','#/shop',1200],['scroll',500,1800],['go','#/p/taif',1200],['scroll',400,1500],['wait',700]]},
+ {id:'v05-perfume-finder',url:'demos/perfume/#/finder',steps:[['wait',1000],['click',V('finder','button'),1,1200],['click',V('finder','button'),0,1200],['click',V('finder','button'),2,1200],['click',V('finder','button'),0,1400],['scroll',400,1300],['wait',1000]]},
+ {id:'v06-sweets-box',url:'demos/sweets/#/box',steps:[['wait',900],['click',V('box','button'),2,700],['click',V('box','button'),6,500],['click',V('box','button'),9,500],['click',V('box','button'),12,500],['click',V('box','button'),7,500],['click',V('box','button'),13,500],['text','عبّها عشوائي',1300],['wait',800]]},
+ {id:'v07-burger',url:'demos/burger/',steps:[['wait',800],['scroll',600,1700],['scroll',1300,1700],['go','#/menu',1100],['scroll',600,1600],['go','#/find',1100],['wait',700]]},
+ {id:'v08-jewelry',url:'demos/jewelry/',steps:[['wait',900],['scroll',500,2400],['scroll',1200,2400],['scroll',2000,2400],['go','#/c',1200],['scroll',500,1800],['wait',700]]},
+ {id:'v09-flowers',url:'demos/flowers/',steps:[['wait',800],['scroll',700,1900],['scroll',1500,1900],['go','#/shop',1100],['scroll',400,1500],['wait',600]]},
+ {id:'v10-burger-builder',url:'demos/burger/#/build',steps:[['wait',900],['click','#bf label',1,700],['click','#bf label',5,700],['click','#bf label',8,700],['click','#bf label',14,700],['click','#bf label',16,700],['click','#bf label',19,700],['text','أضف للطلب',1300,'button'],['wait',700]]},
+ {id:'v11-flowers-builder',url:'demos/flowers/#/build',steps:[['wait',900],['click',V('build','label'),2,900],['text','التالي',900,'button'],['click',V('build','label'),1,900],['click',V('build','label'),3,900],['text','التالي',900,'button'],['click',V('build','label'),1,900],['text','التالي',900,'button'],['wait',900]]},
+ {id:'v12-estate-desktop',url:'demos/estate/',device:'mac',steps:[['wait',900],['scroll',600,1900],['go','#/list/buy',1200],['scroll',300,1500],['click',V('list','a.im'),0,1400],['scroll',700,2200],['wait',800]]},
+ {id:'v13-dental-check',url:'demos/dental/#/check',steps:[['wait',900],['click',V('check','g.tooth'),5,900],['click',V('check','button'),0,1200],['scroll',500,1400],['wait',1000]]},
+ {id:'v14-salon-booking',url:'demos/salon/#/book',steps:[['wait',900],['click',V('book','button.pro'),1,800],['click',V('book','button'),6,800],['click',V('book','button'),17,800],['text','تأكيد الحجز',1500,'button'],['wait',800]]},
+ {id:'v15-gym',url:'demos/gym/',steps:[['wait',800],['scroll',800,1900],['go','#/classes',1100],['click',V('classes','button'),9,900],['click',V('classes','button'),2,900],['click',V('classes','button.btn'),0,1300],['wait',700]]},
+ {id:'v16-travel-desktop',url:'demos/travel/',device:'mac',steps:[['wait',900],['scroll',700,2100],['go','#/trips/all',1200],['click',V('trips','button'),2,1000],['click',V('trips','a.tr'),0,1400],['scroll',800,2200],['wait',800]]},
+ {id:'v17-furniture-rooms',url:'demos/furniture/#/rooms',steps:[['wait',900],['click',V('rooms','button.hs'),0,1100],['click',V('rooms','button.hs'),1,1100],['scroll',800,1800],['click',V('rooms','button.hs'),3,1100],['wait',700]]},
+ {id:'v18-build-quote-desktop',url:'demos/build/',device:'mac',steps:[['wait',900],['scroll',700,2000],['go','#/projects',1200],['scroll',500,1600],['go','#/quote',1200],['click',V('quote','label'),0,700],['click',V('quote','label'),5,700],['click',V('quote','label'),10,900],['wait',900]]},
+ {id:'v19-pricing',url:'pricing.html',steps:[['wait',900],['scroll',600,1900],['scroll',1500,2200],['scroll',2500,2200],['wait',700]]},
+ {id:'v20-order',url:'order.html',steps:[['wait',900],['text','مطعم',800,'label.opt'],['text','موقع تعريفي',900,'label.opt'],['text','عربي + إنجليزي',800,'label.opt'],['text','منيو إلكتروني',900,'label.opt'],['text','حجز',900,'label.opt'],['scroll',99999,1800],['wait',1400]]}
+];

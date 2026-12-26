@@ -1,0 +1,103 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>colours from the product</title><style>
+/* A filming prop for the clip «ألوانك من منتجك»: an eyedropper picks three colours from a food photo (the لومي demo's own picture),
+   the photo settles into the top of a grey page, and each colour flies to its place: red to the buttons, green to the headings,
+   yellow to the details and a light tint of it to the background. Moves on the page's own clock (requestAnimationFrame). ?t=5 holds at 5 s. */
+@font-face{font-family:A;src:url(/site/demos/_fonts/alexandria-arabic-400-normal.woff2)}@font-face{font-family:A;font-weight:700;src:url(/site/demos/_fonts/alexandria-arabic-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;font-family:A,system-ui;background:#fff;color:#222}
+#ov{position:absolute;inset:0;overflow:hidden;direction:ltr}
+#pg{position:absolute;inset:0;direction:rtl;background:#fff}
+#sc{position:absolute;left:0;right:0;top:0}
+.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #eee}
+.hd i{font-style:normal;font-size:9.5px;color:#999;border:1px solid #e5e5e5;border-radius:20px;padding:2px 8px}
+.t{position:absolute;white-space:nowrap}
+.t .bar{position:absolute;inset:18% -2px;border-radius:6px;background:#dedede}
+.bt{position:absolute;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.cd{position:absolute;top:410px;width:156px}
+.cd .im{height:112px;border-radius:12px;background:#ddd center/cover;position:relative}
+.cd .bd{position:absolute;top:8px;right:8px;border-radius:20px;padding:1px 9px;font-size:10.5px;font-weight:700}
+.cd p{position:relative;margin-top:7px;font-size:13px;font-weight:700;height:20px}
+.ul{position:absolute;height:5px;border-radius:3px}
+#ph{position:absolute;background:url(/site/demos/italian/img/fresh.webp) center/cover;z-index:2}
+#lp{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.35);background:url(/site/demos/italian/img/fresh.webp) no-repeat;opacity:0;z-index:6;overflow:hidden}
+#lp::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+#lc{position:absolute;padding:3px 9px;border-radius:20px;background:#fff;font-size:11px;font-weight:700;direction:ltr;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;z-index:6;display:flex;gap:6px;align-items:center}
+#lc i{width:12px;height:12px;border-radius:50%;display:block}
+#pl{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;background:rgba(255,255,255,.95);border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5;direction:rtl}
+#pl div{width:34px;height:34px;border-radius:50%;border:2px dashed #bbb;position:relative}
+#pl div i{position:absolute;inset:-2px;border-radius:50%;transform:scale(0)}
+.fly{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;z-index:7;opacity:0;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tag{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:9.5px;color:#aaa}
+</style></head><body><div id="ov">
+<div id="pg"><div id="sc">
+  <div class="hd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round" id="mn"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t" style="position:relative;font-size:20px;font-weight:700" data-g>لومي<span class="bar"></span></span><i>مثال للعرض</i></div>
+  <div class="t" data-g style="right:16px;top:250px;font-size:21px;font-weight:700">باستا طازجة… كل يوم<span class="bar"></span></div>
+  <div class="t" data-g2 style="right:16px;top:284px;font-size:12px">أوستيريا إيطالية · الرياض<span class="bar"></span></div>
+  <div class="bt" id="b1" style="right:16px;top:316px;width:150px">اطلب الحين</div><div class="bt" id="b2" style="right:176px;top:316px;width:110px">المنيو</div>
+  <div class="t" data-g style="right:16px;top:378px;font-size:15px;font-weight:700">الأكثر طلبًا<span class="bar"></span></div><div class="ul" id="ul" style="right:16px;top:402px;width:78px"></div>
+  <div class="cd" style="right:16px"><div class="im" style="background-image:url(/site/demos/italian/img/penne-s.webp)"><span class="bd">جديد</span></div><p class="t" data-g style="position:relative">بيني أرابياتا<span class="bar"></span></p></div>
+  <div class="cd" style="right:188px"><div class="im" style="background-image:url(/site/demos/italian/img/pizza-s.webp)"><span class="bd">الأكثر طلبًا</span></div><p class="t" data-g style="position:relative">بيتزا مارغريتا<span class="bar"></span></p></div>
+  <div class="cd" style="right:16px;top:590px"><div class="im" style="background-image:url(/site/demos/italian/img/tiramisu-s.webp)"></div><p class="t" data-g style="position:relative">تيراميسو<span class="bar"></span></p></div>
+  <div class="cd" style="right:188px;top:590px"><div class="im" style="background-image:url(/site/demos/italian/img/farfalle-s.webp)"></div><p class="t" data-g style="position:relative">سلطة فارفالي<span class="bar"></span></p></div>
+</div><p class="tag">علامة خيالية للعرض</p></div>
+<div id="ph"></div>
+<div id="lp"></div><div id="lc"><i></i><span></span></div>
+<div id="pl"><div><i></i></div><div><i></i></div><div><i></i></div></div>
+<div class="fly" id="f0"></div><div class="fly" id="f1"></div><div class="fly" id="f2"></div>
+</div>
+<script>
+const $ = (i) => document.getElementById(i), cl = (v) => Math.max(0, Math.min(1, v)), ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, L = (a, b, u) => a + (b - a) * u;
+const C = [[206, 36, 23], [57, 103, 2], [238, 177, 30]], HEX = ['#CE2417', '#396702', '#EEB11E'];
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, mix = (a, b, u) => a.map((v, i) => Math.round(L(v, b[i], u)));
+// photo cover geometry (1600 x 1067 into 360 x 596)
+const S = 596 / 1067, PW = 1600 * S, OX = (PW - 360) / 2, Z = 3;      // Z: loupe zoom
+const PICK = [[245, 322, 1.25], [80, 100, 2.25], [130, 430, 3.2]];      // where and when each colour is picked
+const LP = [[0.45, 200, 520, 0], [0.7, 200, 500, 1], [1.1, 245, 322, 1], [1.45, 245, 322, 1], [2.05, 80, 100, 1], [2.45, 80, 100, 1], [3.0, 130, 430, 1], [3.45, 130, 430, 1], [3.8, 170, 470, 0]];
+function at(K, t) {
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], u = ease((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+  return K[K.length - 1].slice(1);
+}
+const slots = [...document.querySelectorAll('#pl div')];
+function slotXY(i) { const r = slots[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+const TO = [() => [269, 338 + scY], () => [250, 262 + scY], () => [305, 404 + scY]];      // where each colour flies: the order button, the title, the underline
+const GO = [4.9, 5.9, 6.9];
+let scY = 0;
+function step(t) {
+  // the photo: full screen, then it settles into the top of the page
+  const u = ease(cl((t - 4.0) / 0.7));
+  scY = -150 * ease(cl((t - 9.0) / 1.0));
+  $('sc').style.transform = `translateY(${scY}px)`;
+  Object.assign($('ph').style, {left: L(0, 0, u) + 'px', top: L(0, 48, u) + scY * u + 'px', width: '360px', height: L(596, 190, u) + 'px', borderRadius: '0'});
+  // the loupe shows the photo three times bigger around its centre
+  const [lx, ly, lo] = at(LP, t);
+  Object.assign($('lp').style, {left: lx + 'px', top: ly + 'px', opacity: lo, backgroundSize: `${PW * Z}px ${596 * Z}px`, backgroundPosition: `${-(lx + OX) * Z + 37}px ${-ly * Z + 37}px`});
+  const k = PICK.reduce((a, p, i) => (t >= p[2] ? i : a), -1);
+  const lc = $('lc'); lc.style.opacity = k >= 0 && lo > 0.5 ? 1 : 0; lc.style.left = Math.max(8, Math.min(262, lx - 40)) + 'px'; lc.style.top = ly + 46 + 'px';
+  if (k >= 0) { lc.querySelector('i').style.background = HEX[k]; lc.querySelector('span').textContent = HEX[k]; $('lp').style.borderColor = rgb(C[k]); }
+  // each pick drops into the palette; later it flies to its place on the page
+  for (let i = 0; i < 3; i++) {
+    const f = $('f' + i), p = PICK[i], a = cl((t - p[2]) / 0.4), b = cl((t - GO[i]) / 0.45);
+    const [sx, sy] = slotXY(i), [tx, ty] = TO[i]();
+    slots[i].firstElementChild.style.cssText = `background:${rgb(C[i])};transform:scale(${a >= 1 && b <= 0 ? 1 : b > 0 ? 1 - ease(b) : 0})`;
+    if (a > 0 && a < 1) { const e = ease(a); Object.assign(f.style, {opacity: 1, background: rgb(C[i]), left: L(p[0], sx, e) + 'px', top: L(p[1], sy, e) - Math.sin(e * Math.PI) * 60 + 'px', transform: `scale(${L(1.4, 1, e)})`}); }
+    else if (b > 0 && b < 1) { const e = ease(b); Object.assign(f.style, {opacity: 1, background: rgb(C[i]), left: L(sx, tx, e) + 'px', top: L(sy, ty, e) - Math.sin(e * Math.PI) * 80 + 'px', transform: `scale(${L(1, 0.6, e)})`}); }
+    else f.style.opacity = 0;
+  }
+  $('pl').style.opacity = 1 - cl((t - 7.6) / 0.4); $('pl').style.transform = `translateX(-50%) translateY(${cl((t - 7.6) / 0.4) * 30}px)`;
+  // the page takes the colours: red to the buttons, green to the headings, yellow to the details and the background tint
+  const r = ease(cl((t - GO[0] - 0.4) / 0.35)), g = ease(cl((t - GO[1] - 0.4) / 0.35)), y = ease(cl((t - GO[2] - 0.4) / 0.35));
+  const grey = [222, 222, 222];
+  Object.assign($('b1').style, {background: rgb(mix(grey, C[0], r)), color: r > .5 ? '#fff' : 'transparent', boxShadow: `0 ${8 * r}px ${16 * r}px ${rgb(C[0], .3 * r)}`});
+  Object.assign($('b2').style, {background: 'transparent', border: `2px solid ${rgb(mix(grey, C[0], r))}`, color: r > .5 ? rgb(C[0]) : 'transparent'});
+  document.querySelectorAll('[data-g],[data-g2]').forEach((e) => { e.style.color = rgb(e.hasAttribute('data-g2') ? [110, 120, 100] : C[1], g); e.querySelector('.bar').style.opacity = 1 - g; });
+  $('mn').setAttribute('stroke', rgb(mix([187, 187, 187], C[1], g)));
+  $('ul').style.background = rgb(mix([230, 230, 230], C[2], y));
+  document.querySelectorAll('.bd').forEach((e) => Object.assign(e.style, {background: rgb(mix([235, 235, 235], C[2], y)), color: y > .5 ? '#3a2a00' : 'transparent'}));
+  document.querySelectorAll('.cd .im').forEach((e) => e.style.filter = `grayscale(${1 - y})`);
+  $('pg').style.background = rgb(mix([255, 255, 255], [253, 246, 228], y));
+}
+const FIX = new URLSearchParams(location.search).get('t');
+let t0 = null;
+function fr(now) { if (t0 == null) t0 = now; step(Math.max(0, (now - t0) / 1000)); requestAnimationFrame(fr); }
+if (FIX != null) addEventListener('load', () => step(+FIX)); else requestAnimationFrame(fr);
+</script></body></html>

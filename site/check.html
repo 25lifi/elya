@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فحص الاتصال — elyaweb</title>
+<style>
+body{margin:0;background:#fff;color:#111;font:16px/1.6 -apple-system,system-ui,Tahoma,sans-serif;padding:20px}
+h1{font-size:22px;margin:0 0 6px}.ok{color:#0a7d3b}.bad{color:#c0261d}.wait{color:#8a6d00}
+li{margin:6px 0}code{direction:ltr;unicode-bidi:embed;font-size:13px;background:#f2f2f2;padding:2px 5px;border-radius:4px;word-break:break-all}
+.box{border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:14px 0}
+</style>
+</head>
+<body>
+<h1 class="ok">✅ الصفحة وصلت من الخادم</h1>
+<p>إذا تشوف هالسطر، فالاتصال بالموقع شغال والمشكلة (إن وجدت) في ملفات الصفحة نفسها. صوّر هالصفحة كاملة وأرسلها.</p>
+<div class="box"><b>الجافاسكربت:</b> <span id="js" class="bad">❌ ما اشتغل (متوقف أو محظور في المتصفح)</span></div>
+<div class="box"><b>الجهاز والمتصفح</b><ul id="dev"></ul></div>
+<div class="box"><b>تحميل ملفات الموقع</b><ul id="files"><li class="wait">جاري الفحص…</li></ul></div>
+<p><a href="/">← افتح الموقع</a> · <a href="/?debug=1">افتح الموقع مع وضع التشخيص</a></p>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  $('js').className = 'ok'; $('js').textContent = '✅ يشتغل';
+  var ua = navigator.userAgent, ios = (ua.match(/OS (\d+)_(\d+)/) || []);
+  var feats = {
+    'إصدار iOS': ios.length ? ios[1] + '.' + ios[2] : 'ليس آيفون/آيباد',
+    'IntersectionObserver': 'IntersectionObserver' in window,
+    'صيغة JS حديثة (??)': (function(){ try { return new Function('return null ?? 1')() === 1; } catch (e) { return false; } })(),
+    'صور WebP': document.createElement('canvas').toDataURL('image/webp').indexOf('webp') > 0,
+    'وضع تقليل الحركة': matchMedia('(prefers-reduced-motion: reduce)').matches,
+    'الوضع الداكن': matchMedia('(prefers-color-scheme: dark)').matches,
+    'المقاس': innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x',
+    'المتصفح': ua
+  };
+  var h = ''; for (var k in feats){ var v = feats[k]; h += '<li>' + k + ': ' + (v === true ? '<span class="ok">✅</span>' : v === false ? '<span class="bad">❌</span>' : '<code>' + String(v).replace(/</g,'&lt;') + '</code>') + '</li>'; }
+  $('dev').innerHTML = h;
+  var files = ['/assets/css/site.css', '/assets/js/site.js', '/assets/js/app.js', '/assets/js/data.js', '/assets/img/logo.svg', '/assets/work/perfume-d.webp', '/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2'];
+  var out = [], done = 0;
+  files.forEach(function(f, i){
+    var t = Date.now(), x = new XMLHttpRequest(); x.open('GET', f + '?check=' + t); x.timeout = 20000;
+    x.onloadend = function(){ out[i] = '<li class="' + (x.status === 200 ? 'ok">✅ ' : 'bad">❌ ') + '<code>' + f + '</code> — ' + (x.status || 'فشل/مهلة') + ' — ' + (Date.now() - t) + 'ms</li>'; if (++done === files.length) $('files').innerHTML = out.join(''); };
+    x.send();
+  });
+})();
+</script>
+</body>
+</html>

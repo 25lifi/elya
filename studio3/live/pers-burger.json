@@ -1,0 +1,2 @@
+{"name": "pers-burger", "url": "/demos/burger/?hq=1", "w": 390, "h": 844, "dpr": 2, "fps": 60, "dur": 13.2, "pre": 0.1, "wait": 3200, "settle": 1.2, "bar": 58, "scheme0": "light",
+ "css": ".kit-fab{display:none!important}", "scroll": [[0, 0], [5.1, 0], [6.7, 1000, "sine"], [13.2, 1000]], "swipes": [[5.1, 6.7, 0.6, 0.75, 0.45]]}

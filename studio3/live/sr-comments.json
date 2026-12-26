@@ -1,0 +1,4 @@
+{"name": "sr-comments", "url": "/studio3/live/sr-comments/", "w": 390, "h": 844, "dpr": 2, "fps": 60, "dur": 12.2, "pre": 0.1, "wait": 1500, "settle": 0.5, "bar": 58,
+ "type": [[1.9, 3.3, "#c", "نادي رياضي · الرياض"]],
+ "taps": [[1.75, "#c"], [3.5, "#send"]],
+ "js": [[4.6, "reply()"], [6.3, "open1()"]]}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحّال — رحلات وسياحة</title>
+<meta name="description" content="نموذج تصميم لوكالة سفر: الوجهات والرحلات بفلاتر، برنامج يومي، حجز بعدد المسافرين، ومخطط رحلة مخصصة. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/lake.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/el-messiri.css">
+<link rel="stylesheet" href="../_fonts/rubik.css">
+<style>
+:root{--ink:#14213d;--cream:#fbf5ec;--sun:#ff5a36;--sky:#9ad1d4;--mute:#68708a;--line:rgba(20,33,61,.12);
+  --kit-bg:#fbf5ec;--kit-fg:#14213d;--kit-accent:#ff5a36;--kit-accent-fg:#fff;--kit-line:rgba(20,33,61,.12);--kit-font:"Rubik",sans-serif;--kit-radius:20px}
+body{background:var(--cream);color:var(--ink);font:400 16.5px/1.8 "Rubik",sans-serif}
+.wrap{width:min(1260px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"El Messiri",sans-serif;font-weight:700;line-height:1.25}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--sun);color:#fff;font-weight:600}
+.btn.k{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.top{position:absolute;top:auto;inset-inline:0;z-index:50;color:#fff}
+.top.solid{position:sticky;top:0;background:var(--cream);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:8px;font:700 28px "El Messiri"}
+.logo svg{width:30px}
+.top nav{display:flex;gap:26px;margin-inline-start:auto;font-weight:500}
+.top nav a[aria-current]{color:var(--sun)}
+@media (max-width:860px){.top nav{display:none}}
+.mtab{display:none}
+@media (max-width:860px){.mtab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.mtab a{display:grid;justify-items:center;padding:8px 0 10px;font-size:12px;color:var(--mute)}.mtab a[aria-current]{color:var(--sun)}.mtab svg{width:22px;height:22px}body{padding-bottom:64px}.kit-fab{bottom:80px!important}}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,36,.45),rgba(10,18,36,.1) 40%,rgba(10,18,36,.6))}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:22px;padding-top:80px}
+.hero h1{font-size:clamp(44px,7vw,104px);max-width:12ch;line-height:1.1}
+.hero p{font-size:19px;max-width:40ch;opacity:.9}
+.find{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;background:#fff;color:var(--ink);border-radius:24px;padding:8px;gap:4px;max-width:900px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.find label{display:grid;padding:8px 16px;border-inline-start:1px solid var(--line)}
+.find label:first-child{border:0}
+.find span{font-size:12.5px;color:var(--mute)}
+.find select{border:0;background:none;font:600 16px Rubik;padding:0;min-height:30px;color:var(--ink)}
+.find .btn{border-radius:18px}
+@media (max-width:760px){.find{grid-template-columns:1fr 1fr}.find label:first-child{grid-column:1/-1}.find label{border:0;background:var(--cream);border-radius:14px}.find .btn{grid-column:1/-1}}
+.sec{padding-block:clamp(60px,8vw,110px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(32px,4vw,54px)}
+.sh p{color:var(--mute);max-width:44ch}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ty{position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;color:#fff;display:grid;align-items:end;padding:22px}
+.ty img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.ty:hover img{transform:scale(1.06)}
+.ty::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.ty b{position:relative;z-index:1;font:700 26px "El Messiri"}
+.ty small{display:block;font:400 14px Rubik;opacity:.85}
+@media (max-width:860px){.types{grid-template-columns:1fr 1fr}}
+.trips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tr{display:grid;background:#fff;border-radius:26px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.tr:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(20,33,61,.4)}
+.tr .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.tr .im img{width:100%;height:100%;object-fit:cover}
+.tr .tag{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,255,255,.92);color:var(--ink);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.tr .b{padding:18px 20px 20px;display:grid;gap:6px}
+.tr h3{font-size:23px}
+.tr .m{display:flex;gap:14px;color:var(--mute);font-size:14.5px}
+.tr .pr{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+.tr .pr b{font:700 22px "El Messiri";color:var(--sun)}
+.tr .pr small{color:var(--mute)}
+@media (max-width:960px){.trips{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.trips{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.why img{width:100%;border-radius:32px;aspect-ratio:1;object-fit:cover}
+.why ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px}
+.why li{display:grid;grid-template-columns:48px 1fr;gap:14px}
+.why li i{width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:22px}
+.why li b{display:block;font-size:17px}
+.why li span{color:var(--mute);font-size:15px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+/* trips page */
+.ph{padding-block:40px 20px}
+.ph h1{font-size:clamp(36px,5vw,66px)}
+.ph p{color:var(--mute)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px;padding:12px;background:#fff;border-radius:20px}
+.bar .chips{display:flex;gap:6px;flex-wrap:wrap}
+.bar .chips button{min-height:40px;padding:0 16px;border-radius:99px;background:var(--cream);font-weight:500}
+.bar .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bar label{display:flex;gap:10px;align-items:center;font-size:14.5px;margin-inline-start:auto}
+.bar input[type=range]{accent-color:var(--sun);width:160px}
+.bar select{min-height:40px;border-radius:99px;border:1px solid var(--line);padding:0 12px;background:#fff;font:500 14.5px Rubik}
+/* trip detail */
+.td-hero{position:relative;height:min(64vh,580px);color:#fff;display:grid;align-items:end;overflow:hidden}
+.td-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.td-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,18,36,.75),transparent 55%),linear-gradient(180deg,rgba(10,18,36,.45),transparent 25%)}
+.td-hero .wrap{position:relative;z-index:1;padding-bottom:36px;display:grid;gap:8px}
+.td-hero h1{font-size:clamp(40px,6vw,80px)}
+.td-hero .m{display:flex;gap:18px;flex-wrap:wrap;opacity:.9}
+.td{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,4vw,60px);padding-block:40px 100px;align-items:start}
+.td h2{font-size:28px;margin:30px 0 14px}
+.td h2:first-child{margin-top:0}
+.days details{background:#fff;border-radius:18px;margin-bottom:10px;overflow:hidden}
+.days summary{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;list-style:none;font-weight:600}
+.days summary::-webkit-details-marker{display:none}
+.days summary i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font:700 14px Rubik;font-style:normal;line-height:1.1;text-align:center}
+.days summary::after{content:"+";margin-inline-start:auto;font-size:22px;color:var(--sun)}
+.days details[open] summary::after{content:"−"}
+.days details p{padding:0 76px 18px 18px;color:var(--mute)}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inc ul{margin:0;padding:18px 20px;background:#fff;border-radius:18px;list-style:none;display:grid;gap:6px}
+.inc li::before{content:"✓ ";color:#1a9e6a;font-weight:700}
+.inc ul.x li::before{content:"✕ ";color:var(--sun)}
+.inc h3{font-size:18px;margin-bottom:4px}
+@media (max-width:560px){.inc{grid-template-columns:1fr}}
+.book{position:sticky;top:100px;background:#fff;border-radius:26px;padding:24px;display:grid;gap:14px;box-shadow:0 30px 60px -40px rgba(20,33,61,.4)}
+.book .pr b{font:700 34px "El Messiri";color:var(--sun)}
+.deps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deps button{padding:10px;border-radius:14px;border:1.5px solid var(--line);text-align:center;line-height:1.4;font-size:14px}
+.deps button b{display:block;font-size:15px}
+.deps button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.deps button:disabled{opacity:.4;cursor:not-allowed}
+.stp{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.stp div{display:flex;align-items:center;gap:12px}
+.stp button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);font-size:18px}
+.stp output{min-width:20px;text-align:center;font-weight:700}
+.book .tt{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+@media (max-width:960px){.td{grid-template-columns:1fr}.book{position:relative;top:0}}
+/* plan */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding-block:20px 100px;align-items:start}
+.plan form{display:grid;gap:22px}
+.plan fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.plan legend{font:700 20px "El Messiri";margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cards label{position:relative}
+.cards input{position:absolute;opacity:0}
+.cards span{display:grid;gap:2px;padding:12px;border-radius:16px;background:#fff;border:2px solid transparent;cursor:pointer;text-align:center;font-weight:600;line-height:1.4}
+.cards span small{font-weight:400;color:var(--mute)}
+.cards input:checked+span{border-color:var(--sun)}
+.cards input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.plan input[type=range]{accent-color:var(--sun);width:100%}
+.pv{position:sticky;top:100px;border-radius:28px;overflow:hidden;background:var(--ink);color:#fff}
+.pv img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:opacity .4s}
+.pv .b{padding:24px;display:grid;gap:12px}
+.pv .v{font:700 36px "El Messiri";color:var(--sun)}
+.pv dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.pv dt{opacity:.6}.pv dd{margin:0;text-align:end}
+@media (max-width:900px){.plan{grid-template-columns:1fr}.pv{position:relative;top:0}.cards{grid-template-columns:repeat(2,1fr)}}
+footer{background:var(--ink);color:#c5cbe0;padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" id="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="رحال، الرئيسية"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 4l3 11-3 11-3-11z" fill="#ff5a36"/></svg>رحّال</a>
+  <nav aria-label="القائمة"><a href="#/trips/all">الرحلات</a><a href="#/plan">خطط رحلتك</a><a href="#/trips/طبيعة">طبيعة</a><a href="#/trips/شواطئ">شواطئ</a></nav>
+</div></header>
+<nav class="mtab" aria-label="تنقل الجوال" data-kit-hide>
+  <a href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7v10H3z"/></svg>الرئيسية</a>
+  <a href="#/trips/all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg>الرحلات</a>
+  <a href="#/plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z M9 4v14M15 6v14"/></svg>خطط</a>
+  <a href="#/trips/شواطئ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M2 20c3-2 6-2 10 0s7 2 10 0"/></svg>شواطئ</a>
+</nav>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2600">
+    <img src="img/lake.webp" alt="بحيرة بين الجبال في الصباح" width="1600" height="1067" fetchpriority="high">
+    <div class="wrap">
+      <h1 data-k>وين ودك تروح هالصيف؟</h1>
+      <p data-k style="--d:.08s">رحلات جماعية وخاصة من الرياض وجدة، بالطيران والفندق والبرنامج كامل. أنت بس جهّز شنطتك.</p>
+      <form class="find" id="find" data-k style="--d:.16s">
+        <label><span>نوع الرحلة</span><select name="t"><option value="all">أي نوع</option><option>طبيعة</option><option>شواطئ</option><option>مدن</option><option>مغامرة</option></select></label>
+        <label><span>المدة</span><select name="d"><option value="0">أي مدة</option><option value="5">حتى ٥ أيام</option><option value="8">حتى ٨ أيام</option></select></label>
+        <label><span>المسافرين</span><select name="p"><option>شخصين</option><option>عائلة</option><option>مجموعة</option></select></label>
+        <button class="btn" type="submit">اعرض الرحلات</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><h2>اختر على مزاجك</h2></div>
+    <div class="types" id="types"></div>
+  </div>
+  <div class="wrap" data-shot>
+    <div class="sh" data-k><div><h2>رحلات الموسم</h2><p>الأسعار للشخص الواحد وتشمل الطيران والفندق.</p></div><a class="btn o" href="#/trips/all">كل الرحلات</a></div>
+    <div class="trips" id="feat"></div>
+  </div>
+  <div class="wrap sec" data-shot><div class="why">
+    <img src="img/map-s.webp" alt="خريطة وأدوات تخطيط رحلة" loading="lazy" width="760" height="507" data-k>
+    <div data-k><h2 style="font-size:clamp(30px,3.6vw,46px)">ليش رحّال؟</h2><ul>
+      <li><i>✈</i><div><b>كل شي في حجز واحد</b><span>طيران، فندق، تنقلات، وبرنامج يومي.</span></div></li>
+      <li><i>☎</i><div><b>مرشد يتكلم عربي</b><span>معك من المطار للمطار، ورقم طوارئ ٢٤ ساعة.</span></div></li>
+      <li><i>✓</i><div><b>سعر نهائي</b><span>المكتوب هو اللي تدفعه، والمستثنيات مذكورة بوضوح.</span></div></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<section data-view="trips" data-title="الرحلات">
+  <div class="wrap ph"><h1 id="tt">كل الرحلات</h1><p id="tc"></p></div>
+  <div class="wrap"><div class="bar" data-shot><div class="chips" id="tch" role="group" aria-label="النوع"></div><label>حتى <b id="mx"></b><input type="range" id="price" min="3000" max="12000" step="500" value="12000" aria-label="أعلى سعر"></label><select id="sort" aria-label="ترتيب"><option value="p">الأرخص</option><option value="d">الأقصر</option></select></div>
+  <div class="trips" id="all" data-shot="2600"></div><div style="height:100px"></div></div>
+</section>
+
+<section data-view="t" data-title="تفاصيل الرحلة"><div id="td"></div></section>
+
+<section data-view="plan" data-title="خطط رحلتك">
+  <div class="wrap ph"><h1>خطط رحلتك الخاصة</h1><p>اختر، وتطلع لك تكلفة تقريبية. بعدها مستشار السفر يرتب لك التفاصيل.</p></div>
+  <div class="wrap plan" data-shot="3000">
+    <form id="pf" data-demo="plan">
+      <fieldset><legend>الوجهة</legend><div class="cards" id="pdst"></div></fieldset>
+      <fieldset><legend>عدد الليالي: <span id="nl"></span></legend><input type="range" name="n" min="3" max="14" value="6" aria-label="عدد الليالي"></fieldset>
+      <fieldset><legend>الفندق</legend><div class="cards" id="phot"></div></fieldset>
+      <fieldset><legend>المسافرين</legend><div class="cards" id="ppax"></div></fieldset>
+      <fieldset><legend>إضافات</legend><div class="cards" id="padd"></div></fieldset>
+    </form>
+    <aside class="pv" aria-live="polite"><img id="pimg" alt="" width="760" height="507"><div class="b"><small style="opacity:.7">التكلفة التقريبية للمجموعة</small><div class="v" id="pv"></div><dl id="pdl"></dl><button class="btn" type="submit" form="pf">أرسل الطلب لمستشار السفر</button><small style="opacity:.6">أرقام توضيحية، والسعر النهائي حسب التواريخ والتوفر.</small></div></aside>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">رحّال</span><p style="margin-top:8px">وكالة سفر خيالية ضمن نماذج تصميم elyaweb. الرحلات والأسعار للعرض.</p></div><nav style="display:flex;gap:20px;flex-wrap:wrap" aria-label="روابط"><a href="#/trips/all">الرحلات</a><a href="#/plan">خطط رحلتك</a></nav></div></footer>
+
+<script>window.KIT={id:'travel',name:'رحّال',tag:'وكالة سفر: رحلات بفلاتر، برنامج يومي، حجز ومخطط رحلة',cart:false,tour:['#/','#/trips/all','#/t/georgia'],forms:{plan:()=>Kit.toast('وصل طلبك (نموذج). في الموقع الحقيقي يتواصل معك مستشار السفر.')}};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const T = [
+ {id:'georgia',n:'جورجيا الخضراء',t:'طبيعة',img:'green',d:7,p:5900,city:'تبليسي · كازبيجي · باتومي',days:['الوصول إلى تبليسي وجولة مسائية في المدينة القديمة','طريق الجبال إلى كازبيجي','تلفريك غوداوري ونزهة بين الجبال','الطريق إلى باتومي على البحر الأسود','حديقة باتومي النباتية وكورنيش البحر','يوم حر للتسوق','العودة إلى الرياض']},
+ {id:'maldives',n:'جزر المالديف',t:'شواطئ',img:'beach',d:5,p:11500,city:'ماليه · منتجع على جزيرة',days:['الوصول والانتقال بالقارب السريع','سنوركل مع مرشد','يوم استرخاء وسبا','رحلة غروب بالقارب','العودة']},
+ {id:'swiss',n:'بحيرات سويسرا',t:'طبيعة',img:'lake',d:8,p:10800,city:'زيورخ · إنترلاكن · لوسيرن',days:['الوصول إلى زيورخ','قطار بانورامي إلى إنترلاكن','جولة بحيرة برينز','قمة يونغفراو','لوسيرن والجسر الخشبي','جبل تيتليس','يوم حر','العودة']},
+ {id:'egypt',n:'مصر: الأهرامات والنيل',t:'مغامرة',img:'desert',d:5,p:3900,city:'القاهرة · الجيزة · الأقصر',days:['الوصول إلى القاهرة وعشاء على النيل','أهرامات الجيزة وأبو الهول','المتحف المصري الكبير','رحلة طيران إلى الأقصر ومعبد الكرنك','العودة']},
+ {id:'dubai',n:'دبي للعائلة',t:'مدن',img:'city',d:4,p:3600,city:'دبي · أبوظبي',days:['الوصول وجولة دبي مول والنافورة','برج خليفة ودبي القديمة','يوم في أبوظبي','العودة']},
+ {id:'bosnia',n:'البوسنة بالسيارة',t:'مغامرة',img:'road',d:6,p:5200,city:'سراييفو · موستار',days:['الوصول إلى سراييفو','نبع البوسنة وجبل ترابيفيتش','الطريق إلى موستار والجسر القديم','شلالات كرافيتسا','يوم حر','العودة']},
+];
+const tag = {'طبيعة':'green','شواطئ':'beach','مدن':'city','مغامرة':'desert'};
+const tr = x => `<a class="tr" href="#/t/${x.id}" data-k><div class="im"><img src="img/${x.img}-s.webp" alt="${x.n}" loading="lazy" width="760" height="507"><span class="tag">${x.t}</span></div><div class="b"><h3>${x.n}</h3><div class="m"><span>${ar(x.d)} أيام</span><span>${x.city}</span></div><div class="pr"><small>للشخص من</small><b>${ar(x.p)} ر.س</b></div></div></a>`;
+$('#types').innerHTML = Object.entries(tag).map(([t,i]) => `<a class="ty" href="#/trips/${t}" data-k><img src="img/${i}-s.webp" alt="" loading="lazy" width="760" height="1000"><b>${t}<small>${ar(T.filter(x => x.t === t).length)} رحلات</small></b></a>`).join('');
+$('#feat').innerHTML = [T[0], T[2], T[3]].map(tr).join('');
+let ft = 'all', fd = 0;
+$('#find').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); fd = +f.get('d'); location.hash = '#/trips/' + f.get('t'); });
+function trips(t){
+  if (t) ft = t;
+  $('#tch').innerHTML = ['all','طبيعة','شواطئ','مدن','مغامرة'].map(x => `<button type="button" data-t="${x}" aria-pressed="${x===ft}">${x === 'all' ? 'الكل' : x}</button>`).join('');
+  const mx = +$('#price').value; $('#mx').textContent = ar(mx) + ' ر.س';
+  const xs = T.filter(x => (ft === 'all' || x.t === ft) && x.p <= mx && (!fd || x.d <= fd)).sort((a,b) => $('#sort').value === 'p' ? a.p - b.p : a.d - b.d);
+  $('#tt').textContent = ft === 'all' ? 'كل الرحلات' : 'رحلات ' + ft; $('#tc').textContent = `${ar(xs.length)} رحلة متاحة` + (fd ? ` · حتى ${ar(fd)} أيام` : '');
+  $('#all').innerHTML = xs.length ? xs.map(tr).join('') : '<p style="grid-column:1/-1;padding:40px;text-align:center;background:#fff;border-radius:20px">ما فيه رحلات بهالفلاتر. جرّب ترفع السعر.</p>'; Kit.reveal();
+}
+$('#tch').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { fd = 0; location.hash = '#/trips/' + b.dataset.t; } });
+$('#price').addEventListener('input', () => trips()); $('#sort').addEventListener('change', () => trips());
+/* detail */
+function detail(id){
+  const x = T.find(y => y.id === id) || T[0];
+  const deps = [['١٢ يناير','متاح'],['٢ فبراير','متاح'],['٢٣ فبراير','مقاعد قليلة'],['١٦ مارس','مكتمل']];
+  $('#td').innerHTML = `<div class="td-hero" data-shot><img src="img/${x.img}.webp" alt="" width="1600" height="1067"><div class="wrap"><span style="opacity:.85">${x.t}</span><h1>${x.n}</h1><div class="m"><span>${ar(x.d)} أيام / ${ar(x.d-1)} ليالي</span><span>${x.city}</span></div></div></div>
+  <div class="wrap td"><div><h2>البرنامج يوم بيوم</h2><div class="days">${x.days.map((d,i) => `<details ${i===0?'open':''}><summary><i>اليوم<br>${ar(i+1)}</i>${d}</summary><p>${i === 0 ? 'استقبال في المطار ونقل للفندق، ثم وقت حر ولقاء تعريفي مع المرشد.' : i === x.days.length - 1 ? 'تسجيل الخروج والنقل إلى المطار للعودة.' : 'إفطار في الفندق، ثم الانطلاق مع المرشد. الغداء في مطعم حلال محلي، والعودة للفندق مساءً.'}</p></details>`).join('')}</div>
+    <h2>وش يشمل السعر</h2><div class="inc"><div><h3>يشمل</h3><ul><li>تذاكر الطيران ذهاب وعودة</li><li>فندق ٤ نجوم مع إفطار</li><li>التنقلات بسيارة خاصة</li><li>مرشد يتكلم عربي</li></ul></div><div><h3>ما يشمل</h3><ul class="x"><li>التأشيرة إن وجدت</li><li>وجبات الغداء والعشاء</li><li>المصاريف الشخصية</li></ul></div></div></div>
+  <aside class="book" id="bk"><div class="pr"><small style="color:var(--mute)">للشخص من</small><br><b>${ar(x.p)} ر.س</b></div>
+    <div><b style="font-size:15px">موعد الانطلاق</b><div class="deps" style="margin-top:8px">${deps.map((d,i) => `<button type="button" data-dep="${i}" ${d[1]==='مكتمل'?'disabled':''} aria-pressed="${i===0}"><b>${d[0]}</b>${d[1]}</button>`).join('')}</div></div>
+    <div class="stp"><span>بالغين</span><div><button type="button" data-st="a" data-v="-1" aria-label="أنقص البالغين">−</button><output id="na">٢</output><button type="button" data-st="a" data-v="1" aria-label="زد البالغين">+</button></div></div>
+    <div class="stp"><span>أطفال <small style="color:var(--mute)">(٢–١١ سنة، ٧٠٪)</small></span><div><button type="button" data-st="c" data-v="-1" aria-label="أنقص الأطفال">−</button><output id="nc">٠</output><button type="button" data-st="c" data-v="1" aria-label="زد الأطفال">+</button></div></div>
+    <div class="tt"><span>الإجمالي</span><span id="tot"></span></div>
+    <button class="btn" type="button" id="go">احجز مقعدك</button><small style="color:var(--mute)">عربون ٢٠٪ والباقي قبل السفر بأسبوعين (في الموقع الحقيقي).</small></aside></div>`;
+  let a = 2, c = 0;
+  const upd = () => { $('#na').textContent = ar(a); $('#nc').textContent = ar(c); $('#tot').textContent = ar(Math.round(x.p * a + x.p * .7 * c)) + ' ر.س'; };
+  $('#bk').addEventListener('click', e => { const s = e.target.closest('[data-st]'); if (s) { if (s.dataset.st === 'a') a = Math.max(1, Math.min(9, a + +s.dataset.v)); else c = Math.max(0, Math.min(6, c + +s.dataset.v)); upd(); }
+    const d = e.target.closest('[data-dep]:not(:disabled)'); if (d) $('#bk').querySelectorAll('[data-dep]').forEach(z => z.setAttribute('aria-pressed', z === d)); });
+  $('#go').addEventListener('click', () => { const dep = $('#bk [data-dep][aria-pressed=true] b').textContent; Kit.modal(`<h3>تأكيد مبدئي</h3><p><b>${x.n}</b> · ${dep}</p><p>${ar(a)} بالغين${c ? ' و' + ar(c) + ' أطفال' : ''} · الإجمالي ${$('#tot').textContent}</p><p style="color:var(--mute)">نموذج عرض: ما يتم حجز أو دفع فعلي.</p><button class="kit-btn" type="button" data-close>تمام</button>`, {label:'تأكيد الحجز'}); });
+  upd();
+}
+/* plan */
+const DST = [['جورجيا',650,'green'],['سويسرا',1500,'lake'],['المالديف',2100,'beach'],['دبي',800,'city'],['البوسنة',700,'road'],['مصر',500,'desert']];
+const HOT = [['٣ نجوم',.75],['٤ نجوم',1],['٥ نجوم',1.6]];
+const PAX = [['شخص',1],['شخصين',2],['عائلة ٤',4]];
+const ADD = [['تأمين سفر',150],['تأشيرة',350],['جولة خاصة',900]];
+const rd = (id, n, arr, f, def, type) => $('#' + id).innerHTML = arr.map((x,i) => `<label><input type="${type||'radio'}" name="${n}" value="${i}" ${i===def?'checked':''}><span>${f(x)}</span></label>`).join('');
+rd('pdst','d',DST,x => `${x[0]}<small>${ar(x[1])} / ليلة</small>`,0); rd('phot','h',HOT,x => x[0],1); rd('ppax','x',PAX,x => x[0],1); rd('padd','a',ADD,x => `${x[0]}<small>+${ar(x[1])}</small>`,-1,'checkbox');
+function plan(){
+  const f = new FormData($('#pf')), d = DST[f.get('d')], h = HOT[f.get('h')], x = PAX[f.get('x')], n = +f.get('n');
+  const flight = {'دبي':900,'مصر':1300,'المالديف':2400,'سويسرا':2800}[d[0]] || 1700;
+  const add = f.getAll('a').reduce((s,i) => s + ADD[i][1], 0);
+  const v = (d[1] * h[1] * n * Math.ceil(x[1] / 2)) + flight * x[1] + add * x[1];
+  $('#nl').textContent = ar(n); $('#pv').textContent = `${ar(Math.round(v*.95/100)*100)} – ${ar(Math.round(v*1.08/100)*100)} ر.س`;
+  const img = $('#pimg'); if (!img.src.includes(d[2] + '-s')) { img.src = `img/${d[2]}-s.webp`; img.alt = d[0]; }
+  $('#pdl').innerHTML = `<dt>الوجهة</dt><dd>${d[0]}</dd><dt>المدة</dt><dd>${ar(n)} ليالي</dd><dt>الفندق</dt><dd>${h[0]}</dd><dt>المسافرين</dt><dd>${x[0]}</dd>`;
+}
+$('#pf').addEventListener('input', plan); plan();
+const top = $('#top');
+Kit.on('route', (v, p) => { top.classList.toggle('solid', v !== 'home'); if (v === 'trips') trips(p[0] || 'all'); if (v === 't') { top.classList.remove('solid'); detail(p[0]); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{"name": "nomenu-m", "url": "/?hq", "w": 390, "h": 844, "dpr": 1.5, "fps": 60, "dur": 9.6, "pre": 0.1, "wait": 2600, "settle": 1.5,
+ "css": ".nav,.mbar{display:none!important}.world-pin{padding-top:26px!important}",
+ "scroll": [[0, "sel:#w-athar+0"], [1.45, "sel:#w-athar+0"], [2.7, "sel:#w-athar+420", "sine"], [4.7, "sel:#w-athar+420"], [8.6, "sel:#w-athar+1380", "sine"], [9.6, "sel:#w-athar+1380"]],
+ "swipes": [[1.45, 2.25, 0.62, 0.76, 0.42], [4.75, 5.6, 0.62, 0.76, 0.44]],
+ "taps": [[0.45, 40, 38], [0.95, 350, 38], [3.2, "[data-scent=rose]"], [4.0, "[data-scent=oud]"], [6.9, "[data-scent=amber]"]],
+ "bar": 58}

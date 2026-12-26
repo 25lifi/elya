@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya — editor view (studio prop, filmed for behind-the-scenes clips)</title>
+<!-- Studio prop: a plain code editor showing real lines from demos3d/src/site/worlds.jsx (shortened), typed on the page clock,
+     beside the real perfume scene (frames filmed from the home page). Never shipped. -->
+<style>
+@font-face{font-family:"CodeAr";src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0c0910;color:#e9e4ef;font:17px/28px "CodeAr","DejaVu Sans Mono",monospace;overflow:hidden}
+.bar{height:46px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#120e18;border-bottom:1px solid #241c2e}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3145}
+.tab{margin-inline-start:14px;padding:0 16px;height:46px;display:flex;align-items:center;font-size:15px;color:#8d8498}
+.tab.on{color:#f3eef8;border-bottom:2px solid #d6c4e5;background:#171220}
+.bar b{margin-inline-start:auto;font:500 14px/1 "DejaVu Sans",sans-serif;color:#8d8498;letter-spacing:.04em}
+.bar b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ddc9a;margin-inline-end:8px}
+.main{display:grid;grid-template-columns:740px 1fr;height:calc(100% - 46px)}
+pre{font:inherit;padding:20px 0 0;counter-reset:l;white-space:pre;overflow:hidden}
+pre span.l{display:block;padding-inline-start:64px;position:relative;min-height:28px}
+pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:44px;text-align:right;color:#4a4156}
+pre span.l.cur{background:rgba(214,196,229,.07)}
+.k{color:#b79bff}.s{color:#e9cf9a}.n{color:#f0a8c0}.c{color:#7c748a}.f{color:#9fd3ff}
+.caret{display:inline-block;width:9px;height:20px;background:#d6c4e5;vertical-align:-4px;margin-inline-start:1px}
+.pv{position:relative;background:#08060b;border-inline-start:1px solid #241c2e}
+.pv canvas{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);border-radius:14px;background:#000}
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><i></i><span class="tab on">perfume.jsx</span><span class="tab">worlds.jsx</span><span class="tab">fx.css</span><b>LIVE PREVIEW</b></div>
+<div class="main"><pre id="code"></pre><div class="pv"><canvas id="pv" width="1008" height="1276"></canvas></div></div>
+<script>
+const SRC = `// perfume.jsx — القارورة مبنية بالكود
+const SCENT = {
+  amber: ['#a4520f', '#c9701c'],
+  rose:  ['#a23a52', '#d8607c'],
+  oud:   ['#4a1e0c', '#8a3c16'],
+};
+
+const glass = new MeshPhysicalMaterial({
+  roughness: 0.02,
+  transmission: 1,        // زجاج شفاف
+  ior: 1.5,
+  thickness: 0.4,
+});
+
+const gold = new MeshPhysicalMaterial({
+  color: '#e3bf7a', metalness: 1, roughness: 0.14,
+});
+
+// الغطاء يرتفع مع تمرير العميل
+const lift = smooth(0.3, 0.62, scroll);
+cap.position.y = top + lift * 0.4;
+liquid.color.lerp(SCENT[scent][0], ease);`;
+const Q = new URLSearchParams(location.search), CPS = +(Q.get('cps') || 66), FROM = +(Q.get('from') || 270), TO = +(Q.get('to') || 479), RATE = +(Q.get('rate') || 0.8);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const RX = /(\/\/.*$)|('[^']*')|\b(const|new|return)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/gm;
+function paint(line) { let out = '', i = 0, m; RX.lastIndex = 0; while ((m = RX.exec(line))) { out += esc(line.slice(i, m.index)); const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="${cls}">${esc(m[0])}</span>`; i = m.index + m[0].length; } return out + esc(line.slice(i)); }
+const code = document.getElementById('code'), cv = document.getElementById('pv'), cx = cv.getContext('2d'), imgs = [];
+for (let i = FROM; i <= TO; i++) { const im = new Image(); im.src = `/studio3/cap/live/worlds-d/f${String(i).padStart(5, '0')}.jpg`; imgs.push(im); }
+document.fonts.load('17px CodeAr', 'القارورة');
+const t0 = performance.now();
+function frame() {
+  const t = Math.max(0, (performance.now() - t0) / 1000), n = Math.floor(t * CPS), shown = SRC.slice(0, n), lines = shown.split('\n'), done = n >= SRC.length;
+  code.innerHTML = lines.map((l, i) => `<span class="l${i === lines.length - 1 && !done ? ' cur' : ''}">${paint(l)}${i === lines.length - 1 && (done ? Math.floor(t * 2) % 2 === 0 : true) ? '<span class="caret"></span>' : ''}</span>`).join('');
+  const im = imgs[Math.min(imgs.length - 1, Math.floor(t * 30 * RATE))];
+  if (im && im.complete && im.naturalWidth) { const sh = 720, sw = sh * cv.width / cv.height, sx = Math.max(0, Math.min(1280 - sw, 938 - sw / 2)); cx.drawImage(im, sx, 0, sw, sh, 0, 0, cv.width, cv.height); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

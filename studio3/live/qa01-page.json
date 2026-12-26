@@ -1,0 +1,4 @@
+{"name": "qa01-page", "url": "/demos/restaurant/?hq=1#/menu", "w": 360, "h": 640, "dpr": 3, "fps": 60, "dur": 8.0, "pre": 0.1, "wait": 1500, "settle": 0.3, "bar": 44,
+ "now": "2026-12-24T17:10:00Z",
+ "scroll": [[0, 0], [0.8, 0], [2.2, 1174, "inOut"], [8.0, 1174]],
+ "taps": [[2.6, 180, 300], [4.3, "[data-add]"], [5.7, "button.bag"]]}

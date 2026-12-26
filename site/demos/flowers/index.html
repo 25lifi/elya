@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بتلة — ورد وهدايا</title>
+<meta name="description" content="نموذج تصميم لمتجر ورد وهدايا: اختيار المناسبة، تنسيق الباقة والتغليف، بطاقة الإهداء، وموعد التوصيل. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23402f">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/bouquet-s.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/baloo-bhaijaan-2.css">
+<link rel="stylesheet" href="../_fonts/readex-pro.css">
+<link rel="stylesheet" href="../_fonts/aref-ruqaa.css">
+<style>
+:root{--g:#23402f;--sage:#e3e9df;--pink:#f4dcd8;--rose:#c9566b;--ink:#1f2a23;--mute:#66706a;--w:#fff;--line:rgba(35,64,47,.14);
+  --kit-bg:#fff;--kit-fg:#1f2a23;--kit-accent:#23402f;--kit-accent-fg:#fff;--kit-line:rgba(35,64,47,.12);--kit-font:"Readex Pro",sans-serif;--kit-radius:22px}
+body{background:var(--w);color:var(--ink);font:300 16.5px/1.8 "Readex Pro",sans-serif}
+.wrap{width:min(1240px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:600;line-height:1.2}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--g);color:#fff;font-weight:400;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--pink);color:var(--g)}
+.btn.o{background:transparent;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--g)}
+.logo b{font:700 34px/1 "Aref Ruqaa"}
+.logo svg{width:34px}
+.top nav{display:flex;gap:24px;margin-inline-start:auto;font-size:15px}
+.top nav a[aria-current]{color:var(--rose)}
+.cb{position:relative;width:48px;height:48px;border-radius:50%;background:var(--sage);display:grid;place-items:center;color:var(--g)}
+.cb [data-cart-count]{position:absolute;top:-3px;inset-inline-end:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font:500 11px/20px Readex Pro;text-align:center}
+.mob{display:none}
+@media (max-width:860px){.top nav{display:none}.cb{margin-inline-start:auto}.mob{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 12px;scrollbar-width:none;position:sticky;top:74px;z-index:49;background:#fff}
+ .mob a{flex:none;padding:6px 16px;border-radius:99px;background:var(--sage);font-size:14px}.mob a[aria-current]{background:var(--g);color:#fff}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;padding-block:20px 40px}
+.hero .t{background:var(--sage);border-radius:40px;padding:clamp(28px,5vw,70px);display:grid;align-content:center;gap:22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,5.6vw,80px)}
+.hero p{color:var(--mute);max-width:36ch;font-size:18px}
+.hero .ims{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:520px}
+.hero .ims img{width:100%;height:100%;object-fit:cover;border-radius:40px}
+.hero .ims img:first-child{grid-row:1/3;border-radius:200px 200px 40px 40px}
+.petal{position:absolute;width:150px;inset-inline-end:-40px;top:-40px;opacity:.55;pointer-events:none}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero .ims{min-height:380px;order:-1}}
+.occ{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.occ a{display:grid;justify-items:center;gap:10px;padding:22px 10px;border-radius:28px;background:var(--sage);text-align:center;font-weight:400;transition:background .25s,transform .25s}
+.occ a:hover{background:var(--pink);transform:translateY(-3px)}
+.occ svg{width:40px;height:40px;color:var(--g)}
+@media (max-width:860px){.occ{grid-template-columns:repeat(3,1fr)}}
+.sec{padding-block:clamp(60px,8vw,110px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(34px,4.4vw,56px)}
+.sh p{color:var(--mute);max-width:44ch}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{display:grid;gap:10px}
+.pc .im{aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:var(--sage)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pc:hover .im img{transform:scale(1.05)}
+.pc h3{font-size:22px}
+.pc .m{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}
+.pc .m b{color:var(--ink);font-weight:500}
+@media (max-width:960px){.prods{grid-template-columns:1fr 1fr}}
+.banner{display:grid;grid-template-columns:1fr 1fr;background:var(--g);color:#fff;border-radius:40px;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.banner .t{padding:clamp(28px,5vw,64px);display:grid;align-content:center;gap:18px}
+.banner h2{font-size:clamp(32px,4vw,50px)}
+.banner p{opacity:.8}
+@media (max-width:860px){.banner{grid-template-columns:1fr}.banner img{min-height:260px}}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.promise div{padding:26px;border-radius:28px;border:1.5px solid var(--line);display:grid;gap:6px}
+.promise h3{font-size:22px}
+.promise p{color:var(--mute);font-size:15px}
+@media (max-width:860px){.promise{grid-template-columns:1fr}}
+/* builder */
+.bh{text-align:center;padding-block:40px 20px}
+.bh h1{font-size:clamp(40px,5vw,66px);color:var(--g)}
+.bh p{color:var(--mute)}
+.steps{display:flex;justify-content:center;gap:6px;margin:20px 0 34px;flex-wrap:wrap}
+.steps button{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:99px;font-size:14px;color:var(--mute);background:var(--sage)}
+.steps button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:500;font-size:13px}
+.steps button[aria-current]{background:var(--g);color:#fff}
+.steps button[aria-current] b{color:var(--g)}
+.bld{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);padding-bottom:100px;align-items:start}
+.preview{position:sticky;top:96px;background:var(--pink);border-radius:40px;padding:24px;display:grid;gap:16px}
+.preview svg{width:100%;max-height:420px}
+.preview .tot{display:flex;justify-content:space-between;align-items:center}
+.preview .tot b{font:600 32px "Baloo Bhaijaan 2";color:var(--g)}
+.card{background:#fffdf8;border-radius:16px;padding:18px 20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35);transform:rotate(-1.5deg);font:700 22px/1.6 "Aref Ruqaa";color:var(--g);min-height:90px}
+.card small{display:block;font:300 12px Readex Pro;color:var(--mute)}
+.pane{display:none;gap:18px}
+.pane.on{display:grid}
+.pane h2{font-size:30px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:grid;gap:2px;padding:14px;border-radius:20px;border:1.5px solid var(--line);cursor:pointer;min-height:76px;align-content:center;line-height:1.4}
+.opts span small{color:var(--mute)}
+.opts span i{display:flex;gap:4px;margin-bottom:4px}.opts span i b{width:18px;height:18px;border-radius:50%}
+.opts input:checked+span{border-color:var(--g);background:var(--sage)}
+.opts input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
+textarea,.fi{width:100%;border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px;background:#fff;min-height:52px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@media (max-width:860px){.bld{grid-template-columns:1fr}.preview{position:relative;top:0}}
+.dm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.ph1{padding-block:40px 20px}
+.ph1 h1{font-size:clamp(40px,5vw,66px);color:var(--g)}
+.ph1 p{color:var(--mute)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.fl button{min-height:42px;padding:0 16px;border-radius:99px;background:var(--sage);font-size:14.5px}
+.fl button[aria-pressed=true]{background:var(--g);color:#fff}
+footer{background:var(--g);color:#d8e2d9;padding:56px 0 90px;margin-top:20px;border-radius:40px 40px 0 0}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="بتلة، الرئيسية"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#c9566b"><ellipse cx="20" cy="11" rx="6" ry="9"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.5" fill="#23402f"/></svg><b>بتلة</b></a>
+  <nav aria-label="القائمة"><a href="#/">الرئيسية</a><a href="#/shop">الباقات</a><a href="#/build">نسّق باقتك</a><a href="#/shop/هدايا">الهدايا</a></nav>
+  <button class="cb" type="button" data-cart-open aria-label="السلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span data-cart-count hidden>0</span></button>
+</div></header>
+<nav class="mob" aria-label="تنقل الجوال" data-kit-hide><a href="#/">الرئيسية</a><a href="#/shop">الباقات</a><a href="#/build">نسّق باقتك</a><a href="#/shop/هدايا">الهدايا</a></nav>
+
+<main>
+<section data-view="home">
+  <div class="wrap hero" data-shot="2600">
+    <div class="t">
+      <h1 data-k>ورد اليوم، يوصل اليوم</h1>
+      <p data-k style="--d:.08s">ننسق الباقات كل صباح من ورد هولندي وكيني طازج، ونوصلها داخل الرياض خلال ٣ ساعات.</p>
+      <div data-k style="--d:.16s;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/shop">تسوّق الباقات</a><a class="btn o" href="#/build">نسّق باقتك</a></div>
+      <svg class="petal" viewBox="0 0 40 40" aria-hidden="true"><g fill="#f4dcd8"><ellipse cx="20" cy="11" rx="6" ry="9"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="11" rx="6" ry="9" transform="rotate(288 20 20)"/></g></svg>
+    </div>
+    <div class="ims" data-k style="--d:.1s"><img src="img/bouquet-s.webp" alt="باقة ورد وردية في مزهرية زجاجية" width="760" height="1140" fetchpriority="high"><img src="img/tulips-s.webp" alt="توليب وردي في مزهرية" width="760" height="1140"><img src="img/shop-s.webp" alt="واجهة محل ورد" width="760" height="507"></div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:20px" data-shot>
+    <div class="sh" data-k><h2>وش المناسبة؟</h2></div>
+    <div class="occ" id="occ" data-k></div>
+  </div>
+
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><h2>باقات هذا الأسبوع</h2><a class="btn p" href="#/shop">كل الباقات</a></div>
+    <div class="prods" id="week"></div>
+  </div>
+
+  <div class="wrap" data-shot><div class="banner" data-k>
+    <img src="img/gift-s.webp" alt="هدية مغلفة بورق كرافت وشريطة وردية" loading="lazy" width="760" height="507">
+    <div class="t"><h2>نسّق باقتك بنفسك</h2><p>اختر الحجم والألوان والتغليف، واكتب بطاقتك. نجهزها مثل ما تخيلتها.</p><div><a class="btn p" href="#/build">ابدأ التنسيق</a></div></div>
+  </div></div>
+
+  <div class="wrap sec" data-shot><div class="promise">
+    <div data-k><h3>توصيل خلال ٣ ساعات</h3><p>داخل الرياض، من ٩ صباحًا إلى ١١ مساءً.</p></div>
+    <div data-k style="--d:.06s"><h3>صورة قبل التوصيل</h3><p>نرسل لك صورة الباقة على الواتساب قبل ما تطلع.</p></div>
+    <div data-k style="--d:.12s"><h3>ورد يعيش أسبوع</h3><p>إذا ذبل قبل ٥ أيام، نبدله مجانًا.</p></div>
+  </div></div>
+</section>
+
+<section data-view="shop" data-title="الباقات">
+  <div class="wrap ph1"><h1 id="st">الباقات</h1><p>كل الأسعار شاملة التغليف والبطاقة. التوصيل ٢٥ ر.س داخل الرياض.</p></div>
+  <div class="wrap"><div class="fl" id="fl" role="group" aria-label="المناسبة"></div><div class="prods" id="list" data-shot="3000"></div></div>
+  <div style="height:100px"></div>
+</section>
+
+<section data-view="build" data-title="نسّق باقتك">
+  <div class="wrap bh"><h1>نسّق باقتك</h1><p>أربع خطوات، والسعر يظهر لك مباشرة.</p></div>
+  <div class="wrap"><div class="steps" id="steps"></div></div>
+  <form class="wrap bld" id="bf" data-shot="3000">
+    <div class="preview"><svg id="art" viewBox="0 0 300 300" role="img" aria-label="معاينة الباقة"></svg><div class="card" id="cardP"><small>بطاقة الإهداء</small>اكتب رسالتك…</div><div class="tot"><span>الإجمالي</span><b id="tot"></b></div></div>
+    <div>
+      <div class="pane on" data-p="0"><h2>الحجم</h2><div class="opts" id="o-size"></div></div>
+      <div class="pane" data-p="1"><h2>الألوان</h2><div class="opts" id="o-col"></div></div>
+      <div class="pane" data-p="2"><h2>التغليف والإضافات</h2><div class="opts" id="o-wrap"></div><h2 style="font-size:22px;margin-top:6px">أضف معها</h2><div class="opts" id="o-add"></div></div>
+      <div class="pane" data-p="3"><h2>البطاقة والتوصيل</h2>
+        <label><span class="sr">نص البطاقة</span><textarea name="msg" id="msg" rows="3" maxlength="140" placeholder="مثال: مبروك التخرج يا نورة، فخورين فيك"></textarea></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label><span class="sr">تاريخ التوصيل</span><input class="fi" type="date" name="d" id="dd"></label><label><span class="sr">وقت التوصيل</span><select class="fi" name="t"><option>٩ – ١٢ ص</option><option>١٢ – ٤ م</option><option>٤ – ٨ م</option><option>٨ – ١١ م</option></select></label></div>
+        <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" name="anon" style="width:20px;height:20px;accent-color:var(--g)"> أرسلها بدون اسم المرسل</label>
+      </div>
+      <div class="nav2"><button class="btn o" type="button" id="back">السابق</button><button class="btn" type="button" id="next">التالي</button></div>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap"><div><a class="logo" href="#/"><b>بتلة</b></a><p style="margin-top:10px">متجر ورد خيالي ضمن نماذج تصميم elyaweb.</p></div><nav style="display:flex;gap:18px;flex-wrap:wrap" aria-label="روابط"><a href="#/shop">الباقات</a><a href="#/build">نسّق باقتك</a><a href="#/shop/هدايا">الهدايا</a></nav></div></footer>
+
+<script>window.KIT={id:'flowers',name:'بتلة',tag:'متجر ورد وهدايا: مناسبات، تنسيق باقة، بطاقة إهداء',cartTitle:'سلتك',checkout:'إتمام الطلب',tour:['#/','#/shop','#/build']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const ic = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
+const OCC = [['مولود',ic('<circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/>')],['تخرج',ic('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>')],['زواج',ic('<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l2 3h-4z"/>')],['شكر',ic('<path d="M12 21s-8-5-8-11a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/>')],['عيد ميلاد',ic('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M12 11V7M8 11V8M16 11V8"/>')],['هدايا',ic('<rect x="3" y="9" width="18" height="12"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>')]];
+const P = [
+ {id:'blush',n:'وردي ناعم',p:265,img:'bouquet',o:['مولود','شكر','عيد ميلاد'],d:'ورد جوري وردي، أوستن، وأوكالبتوس.'},
+ {id:'tulip',n:'توليب الصباح',p:220,img:'tulips',o:['مولود','شكر'],d:'٢٠ زهرة توليب وردي في مزهرية زجاج.'},
+ {id:'red',n:'جوري أحمر',p:390,img:'roses',o:['زواج','عيد ميلاد'],d:'٥٠ وردة جوري حمراء كينية، بتغليف أسود.'},
+ {id:'heart',n:'قلب الربيع',p:310,img:'heart',o:['شكر','عيد ميلاد','زواج'],d:'تنسيق ألوان مبهجة على شكل قلب.'},
+ {id:'white',n:'توليب أبيض',p:240,img:'whitetulip',o:['تخرج','شكر'],d:'توليب أبيض وأحمر، هادي وأنيق.'},
+ {id:'sun',n:'شمس',p:195,img:'poppies',o:['تخرج','مولود'],d:'ورد أصفر وبرتقالي يعطي طاقة.'},
+ {id:'kraft',n:'صندوق هدية',p:180,img:'gift',o:['هدايا','تخرج','شكر'],d:'هدية مغلفة: شوكولاتة، شمعة، وبطاقة.'},
+ {id:'pinkbox',n:'هدية وردية',p:150,img:'giftpink',o:['هدايا','عيد ميلاد'],d:'صندوق وردي بشريطة ذهبية، تختار محتواه.'},
+];
+const card = x => `<a class="pc" href="#/shop" data-p="${x.id}" data-k><div class="im"><img src="img/${x.img}-s.webp" alt="${x.n}" loading="lazy" width="760" height="950"></div><h3>${x.n}</h3><div class="m"><span>${x.o.slice(0,2).join('، ')}</span><b>${ar(x.p)} ر.س</b></div></a>`;
+$('#occ').innerHTML = OCC.map(o => `<a href="#/shop/${o[0]}">${o[1]}<span>${o[0]}</span></a>`).join('');
+$('#week').innerHTML = P.slice(0,4).map(card).join('');
+let oc = 'الكل';
+function shop(o){
+  if (o) oc = o;
+  $('#st').textContent = oc === 'الكل' ? 'الباقات' : (oc === 'هدايا' ? 'الهدايا' : `ورد ${oc}`);
+  $('#fl').innerHTML = ['الكل',...OCC.map(o => o[0])].map(x => `<button type="button" aria-pressed="${x===oc}">${x}</button>`).join('');
+  $('#list').innerHTML = P.filter(x => oc === 'الكل' || x.o.includes(oc)).map(card).join(''); Kit.reveal();
+}
+$('#fl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) shop(b.textContent); });
+D.addEventListener('click', e => {
+  const a = e.target.closest('a[data-p]'); if (!a) return; e.preventDefault();      // a product card; the builder's panes carry data-p too
+  const x = P.find(y => y.id === a.dataset.p);
+  const m = Kit.modal(`<form class="dm" id="pf"><img src="img/${x.img}-s.webp" alt="" width="760" height="570"><h3 style="margin-top:16px">${x.n}</h3><p>${x.d}</p>
+    <div class="opts" style="margin-bottom:14px"><label><input type="radio" name="s" value="0" checked><span>عادي<small>${ar(x.p)} ر.س</small></span></label><label><input type="radio" name="s" value="90"><span>كبير<small>+٩٠ ر.س</small></span></label></div>
+    <label><span class="sr">البطاقة</span><textarea name="msg" rows="2" maxlength="140" placeholder="نص بطاقة الإهداء (اختياري)"></textarea></label>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b id="mt" style="font:600 26px 'Baloo Bhaijaan 2'">${ar(x.p)} ر.س</b><button class="kit-btn" type="submit">أضف للسلة</button></div></form>`, {label:x.n});
+  const f = m.querySelector('#pf'); const pr = () => x.p + +new FormData(f).get('s');
+  f.addEventListener('change', () => m.querySelector('#mt').textContent = ar(pr()) + ' ر.س');
+  f.addEventListener('submit', ev => { ev.preventDefault(); const fd = new FormData(f); Kit.cart.add({n:x.n, v:fd.get('s') === '90' ? 'كبير' : 'عادي', p:pr(), img:`img/${x.img}-s.webp`}); Kit.closeModal(); });
+});
+/* builder */
+const SIZES = [['صغيرة','١٢ زهرة',160,12],['وسط','٢٤ زهرة',240,20],['كبيرة','٤٠ زهرة',360,30],['فخمة','٧٠ زهرة',520,42]];
+const COLS = [['وردي ناعم',['#f2b8c0','#f7d6dc','#e98a9b']],['أحمر كلاسيك',['#b3132b','#d42a3e','#8a0f22']],['أبيض وأخضر',['#ffffff','#f1f3ea','#dfe8d2']],['أصفر وبرتقالي',['#f6c343','#f39a3d','#fbe08a']],['بنفسجي',['#9b6fc4','#c9a6e6','#6e4a99']],['ألوان مختلطة',['#f2b8c0','#f6c343','#9b6fc4']]];
+const WR = [['ورق كرافت',0,'#c79a6b'],['حرير أبيض',20,'#f5f1ea'],['ورق وردي',15,'#f4c7cf'],['صندوق أسود',45,'#1f2a23']];
+const AD = [['شوكولاتة',55],['بالون هيليوم',35],['شمعة معطرة',70],['مزهرية زجاج',60]];
+const radio = (name, arr, f) => arr.map((x,i) => `<label><input type="radio" name="${name}" value="${i}" ${i===(name==='sz'?1:0)?'checked':''}><span>${f(x)}</span></label>`).join('');
+$('#o-size').innerHTML = radio('sz', SIZES, x => `${x[0]}<small>${x[1]} · ${ar(x[2])} ر.س</small>`);
+$('#o-col').innerHTML = radio('col', COLS, x => `<i>${x[1].map(c => `<b style="background:${c};box-shadow:0 0 0 1px rgba(0,0,0,.1)"></b>`).join('')}</i>${x[0]}`);
+$('#o-wrap').innerHTML = radio('wr', WR, x => `<i><b style="background:${x[2]};box-shadow:0 0 0 1px rgba(0,0,0,.1)"></b></i>${x[0]}<small>${x[1] ? '+' + ar(x[1]) + ' ر.س' : 'مجانًا'}</small>`);
+$('#o-add').innerHTML = AD.map((x,i) => `<label><input type="checkbox" name="ad" value="${i}"><span>${x[0]}<small>+${ar(x[1])} ر.س</small></span></label>`).join('');
+const ST = ['الحجم','الألوان','التغليف','البطاقة'];
+let step = 0;
+function setStep(n){ step = Math.max(0, Math.min(3, n)); D.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', +p.dataset.p === step)); $('#steps').innerHTML = ST.map((s,i) => `<button type="button" data-s="${i}" ${i===step?'aria-current="step"':''}><b>${ar(i+1)}</b>${s}</button>`).join(''); $('#back').style.visibility = step ? 'visible' : 'hidden'; $('#next').textContent = step === 3 ? 'أضف للسلة' : 'التالي'; }
+$('#steps').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+$('#back').addEventListener('click', () => setStep(step - 1));
+$('#next').addEventListener('click', () => { if (step < 3) return setStep(step + 1); const fd = new FormData($('#bf')); const v = `${SIZES[fd.get('sz')][0]} · ${COLS[fd.get('col')][0]} · ${WR[fd.get('wr')][0]}`; Kit.cart.add({n:'باقة منسقة', v, p:draw(), c:COLS[fd.get('col')][1][0]}); });
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+function draw(){
+  const fd = new FormData($('#bf')); const s = SIZES[fd.get('sz')], c = COLS[fd.get('col')][1], w = WR[fd.get('wr')];
+  let p = s[2] + w[1] + fd.getAll('ad').reduce((a,k) => a + AD[k][1], 0);
+  seed = 7; const n = s[3]; let fl = '';
+  const R = 40 + n * 1.6;
+  for (let i = 0; i < n; i++){ const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * R; const x = 150 + Math.cos(a) * r, y = 120 + Math.sin(a) * r * .7; const col = c[i % 3]; const sz = 13 + rnd() * 6;
+    fl += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${sz}" fill="${col}" stroke="rgba(0,0,0,.08)"/><circle r="${(sz*.62).toFixed(1)}" fill="none" stroke="rgba(0,0,0,.12)"/><circle r="${(sz*.28).toFixed(1)}" fill="rgba(0,0,0,.1)"/></g>`; }
+  const leaves = Array.from({length:8}, (_,i) => { const a = -Math.PI + i * Math.PI / 7; return `<ellipse cx="${150 + Math.cos(a) * (R+8)}" cy="${125 + Math.sin(a) * (R*.6)}" rx="9" ry="22" fill="#5f8a63" transform="rotate(${a*57+90} ${150 + Math.cos(a) * (R+8)} ${125 + Math.sin(a) * (R*.6)})"/>`; }).join('');
+  $('#art').innerHTML = `${leaves}<path d="M${150-R*.9} ${150} L150 292 L${150+R*.9} 150 Q150 ${190} ${150-R*.9} 150z" fill="${w[2]}" stroke="rgba(0,0,0,.15)"/>${fl}<path d="M${150-R*.9} 150 L150 292 L${150+R*.9} 150" fill="none" stroke="rgba(0,0,0,.18)"/><path d="M135 232 q15 12 30 0 M150 236 l-10 18 M150 236 l10 18" stroke="#c9566b" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const msg = $('#msg').value.trim(); $('#cardP').innerHTML = `<small>بطاقة الإهداء</small>${msg ? Kit.esc(msg) : 'اكتب رسالتك…'}`;
+  $('#tot').textContent = ar(p) + ' ر.س';
+  return p;
+}
+$('#bf').addEventListener('input', draw);
+const dd = $('#dd'); dd.min = dd.value = new Date().toISOString().slice(0,10);
+setStep(0); draw();
+Kit.on('route', (v, p) => { if (v === 'shop') shop(p[0] || 'الكل'); });
+})();
+</script>
+</body>
+</html>

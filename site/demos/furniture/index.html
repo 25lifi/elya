@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دِفء — أثاث وديكور</title>
+<meta name="description" content="نموذج تصميم لمتجر أثاث: تسوق من صورة الغرفة، صفحات منتجات بالأقمشة والمقاسات، وأداة تتأكد إن القطعة تناسب مساحتك. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5b3a29">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/living.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/alexandria.css">
+<link rel="stylesheet" href="../_fonts/noto-naskh-arabic.css">
+<style>
+:root{--oat:#efe8dc;--wal:#5b3a29;--olv:#6b7a3a;--ink:#2a211b;--mute:#7b7064;--line:rgba(42,33,27,.14);
+  --kit-bg:#f7f3ec;--kit-fg:#2a211b;--kit-accent:#5b3a29;--kit-accent-fg:#fff;--kit-line:rgba(42,33,27,.14);--kit-font:"Noto Naskh Arabic",serif;--kit-radius:4px}
+body{background:#f7f3ec;color:var(--ink);font:400 17px/1.85 "Noto Naskh Arabic",serif}
+.wrap{width:min(1320px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Alexandria",sans-serif;font-weight:300;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:2px;background:var(--wal);color:#fff;font:500 15px Alexandria}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.top{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;gap:20px}
+.top nav{display:flex;gap:24px;font:400 14.5px Alexandria}
+.top nav a[aria-current]{color:var(--olv)}
+.logo{font:600 30px/1 Alexandria;letter-spacing:.02em;color:var(--wal)}
+.tools{display:flex;justify-content:flex-end;gap:10px}
+.cb{position:relative;width:46px;height:46px;border:1px solid var(--line);display:grid;place-items:center}
+.cb [data-cart-count]{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--olv);color:#fff;font:500 11px/20px Alexandria;text-align:center}
+@media (max-width:860px){.top .wrap{grid-template-columns:auto 1fr}.top nav{display:none}.logo{order:-1}}
+.mnav{display:none}
+@media (max-width:860px){.mnav{display:flex;gap:18px;overflow-x:auto;padding:10px 18px;border-bottom:1px solid var(--line);font:400 14px Alexandria;scrollbar-width:none;position:sticky;top:72px;z-index:49;background:#f7f3ec}.mnav a{flex:none;padding-bottom:4px}.mnav a[aria-current]{border-bottom:2px solid var(--wal)}}
+/* hotspot room */
+.room{position:relative;overflow:hidden;background:var(--oat)}
+.room img{width:100%;display:block;height:auto}
+.hs{position:absolute;transform:translate(50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 6px 20px -6px rgba(0,0,0,.4)}
+.hs::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--wal);transition:transform .3s}
+.hs::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.hs:hover::before,.hs[aria-expanded=true]::before{transform:scale(1.4)}
+.pop{position:absolute;z-index:3;transform:translate(50%,calc(-100% - 26px));background:#fff;padding:12px;display:grid;grid-template-columns:64px 1fr;gap:12px;width:250px;box-shadow:0 20px 40px -16px rgba(0,0,0,.35);font-size:14.5px;line-height:1.5;align-items:center}
+.pop img{width:64px;height:64px;object-fit:cover}
+.pop b{display:block;font:500 15px Alexandria}
+.pop a{color:var(--olv);font:500 13.5px Alexandria}
+.hero{display:grid;grid-template-columns:1fr 2fr;align-items:stretch}
+.hero .t{display:grid;align-content:end;gap:22px;padding:clamp(24px,4vw,56px);padding-inline-start:max(18px,(100vw - 1320px)/2)}
+.hero h1{font-size:clamp(40px,5vw,74px)}
+.hero p{color:var(--mute);font-size:18px;max-width:34ch}
+.hero .room{align-self:start}
+
+.hint{font:400 13.5px Alexandria;color:var(--mute);display:flex;gap:8px;align-items:center}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--wal)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .room{height:auto;order:-1}.hero .t{padding:24px 18px 40px}}
+.sec{padding-block:clamp(60px,8vw,110px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{font-size:clamp(32px,4vw,56px)}
+.sh p{color:var(--mute);max-width:44ch}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{display:grid;gap:12px}
+.cat .im{aspect-ratio:1;background:var(--oat);overflow:hidden}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.cat:hover .im img{transform:scale(1.05)}
+.cat b{font:400 20px Alexandria}
+@media (max-width:860px){.cats{grid-template-columns:1fr 1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px)}
+.pc{display:grid;gap:10px}
+.pc .im{position:relative;aspect-ratio:4/5;background:var(--oat);overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.pc:hover .im img{transform:scale(1.04)}
+.pc .sw{position:absolute;bottom:12px;inset-inline-start:12px;display:flex;gap:4px}
+.pc .sw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.pc h3{font-size:20px;font-weight:400}
+.pc .m{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+.pc .m b{color:var(--ink);font:500 16px Alexandria}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--wal);color:#fff}
+.split img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.split .t{padding:clamp(28px,5vw,70px);display:grid;align-content:center;gap:16px}
+.split h2{font-size:clamp(30px,3.6vw,48px)}
+.split p{opacity:.8}
+.split .btn{background:#fff;color:var(--wal)}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split img{min-height:260px}}
+.serv{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.serv div{padding:28px 24px;border-inline-start:1px solid var(--line)}
+.serv div:first-child{border:0}
+.serv h3{font-size:20px;font-weight:500;margin-bottom:6px}
+.serv p{color:var(--mute);font-size:15.5px}
+@media (max-width:860px){.serv{grid-template-columns:1fr}.serv div{border:0;border-top:1px solid var(--line)}}
+/* shop */
+.ph{padding-block:40px 24px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ph h1{font-size:clamp(36px,5vw,66px)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:30px;overflow-x:auto;font:400 15px Alexandria}
+.tabs a{padding:12px 0;flex:none;color:var(--mute)}
+.tabs a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.ph select{min-height:44px;border:1px solid var(--line);background:transparent;padding:0 12px;font:400 14.5px Alexandria}
+/* product */
+.pd{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,70px);padding-block:30px 80px;align-items:start}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal .main{grid-column:1/-1;position:relative;aspect-ratio:4/3;background:var(--oat);overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .main .tint{position:absolute;inset:0;mix-blend-mode:color;opacity:0;transition:opacity .4s,background .4s;pointer-events:none}
+.gal .sm{aspect-ratio:1;background:var(--oat);overflow:hidden}
+.gal .sm img{width:100%;height:100%;object-fit:cover}
+.info{position:sticky;top:100px;display:grid;gap:18px}
+.info h1{font-size:clamp(30px,3.4vw,46px)}
+.info .pr{font:500 26px Alexandria}
+.info .pr small{font-size:14px;color:var(--mute);font-weight:300}
+.fab{display:flex;gap:10px;flex-wrap:wrap}
+.fab button{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.fab button[aria-pressed=true]{box-shadow:0 0 0 2px #f7f3ec,0 0 0 4px var(--ink)}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{min-height:44px;padding:0 16px;border:1px solid var(--line);font:400 14.5px Alexandria}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dims{background:var(--oat);padding:18px}
+.dims svg{width:100%;max-height:170px}
+.fit{display:grid;gap:10px;border:1px solid var(--line);padding:18px}
+.fit .r{display:flex;gap:8px;align-items:center}
+.fit input{width:110px;min-height:44px;border:1px solid var(--line);background:#fff;padding:0 10px;font:400 16px Alexandria}
+.fit output{font:400 15px Alexandria}
+.ok{color:var(--olv)}.no{color:#b5452f}
+.acc details{border-top:1px solid var(--line);padding:14px 0}
+.acc summary{cursor:pointer;font:400 16px Alexandria;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+"}
+.acc details[open] summary::after{content:"−"}
+.acc p{color:var(--mute);margin-top:8px;font-size:15.5px}
+@media (max-width:900px){.pd{grid-template-columns:1fr}.info{position:relative;top:0}}
+/* rooms */
+.rooms{display:grid;gap:clamp(40px,6vw,80px);padding-bottom:100px}
+.rm{display:grid;gap:16px}
+.rm h2{font-size:clamp(28px,3vw,40px)}
+.rm .row{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.rm ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rm li a{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:8px;background:#fff}
+.rm li img{width:72px;height:72px;object-fit:cover}
+.rm li b{display:block;font:400 15.5px Alexandria}
+.rm li span{color:var(--mute);font-size:14px}
+@media (max-width:860px){.rm .row{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#cfc5b8;padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <nav aria-label="القائمة"><a href="#/shop/all">المتجر</a><a href="#/rooms">إلهام الغرف</a><a href="#/shop/sofa">الكنب</a></nav>
+  <a class="logo" href="#/" aria-label="دفء، الرئيسية">دِفء</a>
+  <div class="tools"><button class="cb" type="button" data-cart-open aria-label="السلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span data-cart-count hidden>0</span></button></div>
+</div></header>
+<nav class="mnav" aria-label="تنقل الجوال" data-kit-hide><a href="#/">الرئيسية</a><a href="#/shop/all">المتجر</a><a href="#/rooms">إلهام الغرف</a><a href="#/shop/sofa">الكنب</a><a href="#/shop/chair">الكراسي</a><a href="#/shop/bed">النوم</a></nav>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2600">
+    <div class="t">
+      <h1 data-k>بيت يشبهك، قطعة قطعة</h1>
+      <p data-k style="--d:.08s">أثاث مصنوع بخامات تعيش، بتصاميم هادية تناسب البيوت السعودية. التوصيل والتركيب مجانًا داخل الرياض.</p>
+      <div data-k style="--d:.14s;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/shop/all">تسوق الآن</a><a class="btn o" href="#/rooms">إلهام الغرف</a></div>
+      <span class="hint" data-k style="--d:.2s"><i></i>اضغط على النقاط في الصورة تشوف القطع</span>
+    </div>
+    <div class="room" data-room="living"><img src="img/living.webp" alt="صالة معيشة بكنب بيج وطاولة قهوة" width="1600" height="1067" fetchpriority="high"></div>
+  </div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><h2>تسوق حسب القسم</h2></div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="wrap" data-shot>
+    <div class="sh" data-k><div><h2>الأكثر طلبًا</h2><p>كل قطعة لها خيارات أقمشة ومقاسات.</p></div><a class="btn o" href="#/shop/all">كل المنتجات</a></div>
+    <div class="grid" id="best"></div>
+  </div>
+  <div class="sec" data-shot><div class="split">
+    <img src="img/studio-s.webp" alt="مكتب منزلي بكراسي رمادية ومصباح أرضي" loading="lazy" width="760" height="507">
+    <div class="t" data-k><h2>استشارة تصميم داخلي مجانية</h2><p>أرسل لنا صور ومقاسات غرفتك، ومصممتنا تقترح لك القطع والألوان المناسبة خلال ٤٨ ساعة.</p><div><a class="btn" href="#/rooms">شوف أمثلة</a></div></div>
+  </div></div>
+  <div class="wrap serv" style="margin-bottom:90px" data-shot><div><h3>توصيل وتركيب</h3><p>مجانًا داخل الرياض، وخلال ٥–٧ أيام عمل.</p></div><div><h3>ضمان سنتين</h3><p>على الهيكل والخياطة.</p></div><div><h3>استرجاع ١٤ يوم</h3><p>إذا ما ناسبتك القطعة في بيتك.</p></div></div>
+</section>
+
+<section data-view="shop" data-title="المتجر">
+  <div class="wrap ph"><h1 id="st">كل المنتجات</h1><label><span class="sr">ترتيب</span><select id="sort"><option value="f">المختارة</option><option value="l">السعر: الأقل</option><option value="h">السعر: الأعلى</option></select></label></div>
+  <div class="wrap"><nav class="tabs" id="tabs" aria-label="الأقسام"></nav><div class="grid" id="list" data-shot="2600"></div><div style="height:100px"></div></div>
+</section>
+
+<section data-view="p" data-title="المنتج"><div class="wrap pd" id="pd"></div></section>
+
+<section data-view="rooms" data-title="إلهام الغرف">
+  <div class="wrap ph"><div><h1>إلهام الغرف</h1><p style="color:var(--mute)">اضغط على النقاط تعرف كل قطعة، وأضفها للسلة مباشرة.</p></div></div>
+  <div class="wrap rooms" id="rooms" data-shot="3200"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">دِفء</span><p style="margin-top:8px">متجر أثاث خيالي ضمن نماذج تصميم elyaweb.</p></div><nav style="display:flex;gap:20px;flex-wrap:wrap;font-family:Alexandria" aria-label="روابط"><a href="#/shop/all">المتجر</a><a href="#/rooms">إلهام الغرف</a></nav></div></footer>
+
+<script>window.KIT={id:'furniture',name:'دِفء',tag:'متجر أثاث: تسوق من صورة الغرفة، أقمشة ومقاسات، أداة قياس المساحة',cartTitle:'سلتك',checkout:'إتمام الطلب',tour:['#/','#/p/olive','#/rooms']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const P = [
+ {id:'olive',n:'كنبة زيتون',c:'sofa',img:'green',p:4200,w:220,d:92,h:84,fab:[['مخمل زيتي','#2f5d4a'],['مخمل كحلي','#2c3e66'],['بوكليه بيج','#d8ccb8']],sz:[['٣ مقاعد',0,220],['٤ مقاعد',900,260]],x:['bed','cafe']},
+ {id:'cafe',n:'كنبة قهوة',c:'sofa',img:'leather',p:5600,w:230,d:95,h:80,fab:[['جلد كونياك','#a8693d'],['جلد داكن','#4a2e20']],sz:[['٣ مقاعد',0,230],['زاوية',2100,290]],x:['olive','sun']},
+ {id:'sun',n:'كرسي شمس',c:'chair',img:'yellow',p:1450,w:76,d:80,h:86,fab:[['خردلي','#d9a32a'],['تيراكوتا','#b5563a'],['رمادي','#8b8b88']],sz:[['واحد',0,76]],x:['pearl','olive']},
+ {id:'shadow',n:'كرسي ظل',c:'chair',img:'black',p:390,w:48,d:54,h:82,fab:[['أسود','#1d1d1d'],['أبيض','#efefef']],sz:[['واحد',0,48],['طقم ٤',-160,48]],x:['sun','pearl']},
+ {id:'pearl',n:'كرسي لؤلؤ',c:'chair',img:'white',p:1250,w:68,d:70,h:84,fab:[['أبيض لؤلؤي','#f2efe8'],['وردي باهت','#e9cfc8']],sz:[['واحد',0,68]],x:['sun','bed']},
+ {id:'bed',n:'سرير غيمة',c:'bed',img:'bed',p:4900,w:200,d:220,h:120,fab:[['كتان رملي','#cdbda5'],['رمادي فاتح','#bdbdb8']],sz:[['١٦٠ × ٢٠٠',0,180],['١٨٠ × ٢٠٠',600,200]],x:['pearl','olive']},
+];
+const CAT = {all:'كل المنتجات',sofa:'الكنب',chair:'الكراسي',bed:'غرف النوم'};
+const ROOMS = {living:{n:'صالة هادية',img:'living',spots:[['olive',60,62],['sun',22,58],['pearl',84,60]]},loft:{n:'لوفت بطابع صناعي',img:'loft',spots:[['cafe',58,62],['shadow',30,70]]},studio:{n:'مكتب منزلي',img:'studio',spots:[['shadow',42,72],['sun',70,66]]},bed:{n:'غرفة نوم دافية',img:'bed',spots:[['bed',58,62],['pearl',90,74]]}};
+const card = x => `<a class="pc" href="#/p/${x.id}" data-k><div class="im"><img src="img/${x.img}-s.webp" alt="${x.n}" loading="lazy" width="760" height="950"><span class="sw">${x.fab.map(f => `<i style="background:${f[1]}"></i>`).join('')}</span></div><h3>${x.n}</h3><div class="m"><span>${x.fab.length} ألوان</span><b>${ar(x.p)} ر.س</b></div></a>`;
+$('#cats').innerHTML = [['sofa','الكنب','leather'],['chair','الكراسي','yellow'],['bed','غرف النوم','bed'],['all','إلهام الغرف','loft']].map(c => `<a class="cat" href="${c[0]==='all' ? '#/rooms' : '#/shop/' + c[0]}" data-k><div class="im"><img src="img/${c[2]}-s.webp" alt="" loading="lazy" width="760" height="760"></div><b>${c[1]}</b></a>`).join('');
+$('#best').innerHTML = [P[0], P[2], P[5]].map(card).join('');
+/* hotspots */
+function spots(el){
+  const r = ROOMS[el.dataset.room];
+  el.querySelectorAll('.hs,.pop').forEach(n => n.remove());
+  r.spots.forEach(([id,x,y]) => { const p = P.find(z => z.id === id); el.insertAdjacentHTML('beforeend', `<button class="hs" type="button" style="right:${x}%;top:${y}%" aria-expanded="false" aria-label="${p.n}" data-hs="${id}" data-x="${x}" data-y="${y}"></button>`); });
+}
+D.addEventListener('click', e => {
+  const h = e.target.closest('[data-hs]');
+  D.querySelectorAll('.pop').forEach(n => n.remove());
+  D.querySelectorAll('.hs[aria-expanded=true]').forEach(n => { if (n !== h) n.setAttribute('aria-expanded','false'); });
+  if (!h) return;
+  const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', open); if (!open) return;
+  const p = P.find(z => z.id === h.dataset.hs), x = +h.dataset.x;
+  h.insertAdjacentHTML('afterend', `<div class="pop" role="dialog" aria-label="${p.n}" style="right:${Math.min(Math.max(x, 22), 78)}%;top:${h.dataset.y}%"><img src="img/${p.img}-s.webp" alt=""><div><b>${p.n}</b>${ar(p.p)} ر.س<br><a href="#/p/${p.id}">شوف التفاصيل ←</a></div></div>`);
+});
+D.querySelectorAll('[data-room]').forEach(spots);
+$('#rooms').innerHTML = Object.entries(ROOMS).map(([k,r]) => `<div class="rm" data-k><h2>${r.n}</h2><div class="row"><div class="room" data-room="${k}"><img src="img/${r.img}.webp" alt="${r.n}" loading="lazy" width="1600" height="1067"></div><ul>${r.spots.map(s => { const p = P.find(z => z.id === s[0]); return `<li><a href="#/p/${p.id}"><img src="img/${p.img}-s.webp" alt=""><span><b>${p.n}</b><span>${ar(p.p)} ر.س</span></span></a></li>`; }).join('')}<li><button class="btn" type="button" data-look="${k}" style="width:100%">أضف كل القطع للسلة</button></li></ul></div></div>`).join('');
+$('#rooms').querySelectorAll('[data-room]').forEach(spots);
+$('#rooms').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; ROOMS[b.dataset.look].spots.forEach(s => { const p = P.find(z => z.id === s[0]); Kit.cart.add({n:p.n, v:p.fab[0][0], p:p.p, img:`img/${p.img}-s.webp`}); }); });
+/* shop */
+let cat = 'all';
+function shop(c){ if (CAT[c]) cat = c; $('#st').textContent = CAT[cat]; $('#tabs').innerHTML = Object.entries(CAT).map(([k,v]) => `<a href="#/shop/${k}" class="${k===cat?'on':''}">${v}</a>`).join(''); const s = $('#sort').value; $('#list').innerHTML = P.filter(x => cat === 'all' || x.c === cat).sort((a,b) => s === 'l' ? a.p - b.p : s === 'h' ? b.p - a.p : 0).map(card).join(''); Kit.reveal(); }
+$('#sort').addEventListener('change', () => shop());
+/* product */
+function product(id){
+  const x = P.find(y => y.id === id) || P[0]; let f = 0, s = 0;
+  const others = x.x.map(i => P.find(y => y.id === i));
+  $('#pd').innerHTML = `<div class="gal"><div class="main"><img src="img/${x.img}.webp" alt="${x.n}" width="1600" height="1200"><span class="tint" id="tint"></span></div>${others.map(o => `<a class="sm" href="#/p/${o.id}" aria-label="${o.n}"><img src="img/${o.img}-s.webp" alt="" loading="lazy" width="760" height="760"></a>`).join('')}</div>
+  <div class="info"><p style="color:var(--mute);font:400 14px Alexandria"><a href="#/shop/${x.c}">${CAT[x.c]}</a></p><h1>${x.n}</h1><div class="pr" id="pp"></div>
+    <div><b style="font:400 15px Alexandria">القماش: <span id="fn"></span></b><div class="fab" id="fab" style="margin-top:10px">${x.fab.map((c,i) => `<button type="button" style="background:${c[1]}" aria-pressed="${!i}" aria-label="${c[0]}" data-f="${i}"></button>`).join('')}</div></div>
+    ${x.sz.length > 1 ? `<div><b style="font:400 15px Alexandria">المقاس</b><div class="opt" id="sz" style="margin-top:10px">${x.sz.map((z,i) => `<button type="button" aria-pressed="${!i}" data-s="${i}">${z[0]}</button>`).join('')}</div></div>` : ''}
+    <div class="dims"><svg viewBox="0 0 320 150" id="dimsvg" aria-label="الأبعاد"></svg></div>
+    <div class="fit"><b style="font:400 15px Alexandria">تناسب مساحتك؟</b><div class="r"><label for="wall" style="font-size:15px">عرض الجدار أو المساحة:</label><input id="wall" type="number" inputmode="numeric" value="300" min="40" max="1000"><span>سم</span></div><output id="fitout" aria-live="polite"></output></div>
+    <button class="btn" type="button" id="add">أضف للسلة</button>
+    <div class="acc"><details><summary>التوصيل والتركيب</summary><p>مجانًا داخل الرياض خلال ٥–٧ أيام عمل، وفريقنا يركب القطعة ويشيل الكراتين.</p></details><details><summary>الخامات والعناية</summary><p>هيكل خشب زان مجفف، إسفنج عالي الكثافة. القماش قابل للتنظيف بقطعة مبللة.</p></details></div>
+  </div>`;
+  const upd = () => {
+    const z = x.sz[s], w = z[2];
+    $('#pp').innerHTML = `${ar(x.p + z[1])} ر.س <small>شامل الضريبة والتوصيل</small>`; $('#fn').textContent = x.fab[f][0];
+    const t = $('#tint'); t.style.background = x.fab[f][1]; t.style.opacity = f ? .55 : 0;
+    $('#dimsvg').innerHTML = `<rect x="40" y="40" width="240" height="70" rx="10" fill="${x.fab[f][1]}" opacity=".85"/><rect x="40" y="22" width="240" height="30" rx="8" fill="${x.fab[f][1]}"/><path d="M40 128h240M40 122v12M280 122v12" stroke="#2a211b"/><text x="160" y="146" text-anchor="middle" font-family="Alexandria" font-size="12" fill="#2a211b">العرض ${ar(w)} سم</text><path d="M300 22v88M294 22h12M294 110h12" stroke="#2a211b"/><text x="160" y="14" text-anchor="middle" font-family="Alexandria" font-size="12" fill="#7b7064">العمق ${ar(x.d)} سم · الارتفاع ${ar(x.h)} سم</text>`;
+    const wall = +$('#wall').value || 0, left = wall - w;
+    $('#fitout').innerHTML = left >= 30 ? `<span class="ok">✓ تناسب، ويبقى ${ar(left)} سم فراغ</span>` : left >= 0 ? `<span class="ok">✓ تناسب بالضبط تقريبًا (يبقى ${ar(left)} سم)</span>` : `<span class="no">✕ أكبر من المساحة بـ${ar(-left)} سم. جرّب مقاس أصغر.</span>`;
+  };
+  $('#fab').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; f = +b.dataset.f; $('#fab').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z === b)); upd(); });
+  const sz = $('#sz'); if (sz) sz.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; s = +b.dataset.s; sz.querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z === b)); upd(); });
+  $('#wall').addEventListener('input', upd);
+  $('#add').addEventListener('click', () => Kit.cart.add({n:x.n, v:`${x.fab[f][0]} · ${x.sz[s][0]}`, p:x.p + x.sz[s][1], img:`img/${x.img}-s.webp`}));
+  upd();
+}
+Kit.on('route', (v, p) => { if (v === 'shop') shop(p[0] || 'all'); if (v === 'p') product(p[0]); });
+})();
+</script>
+</body>
+</html>

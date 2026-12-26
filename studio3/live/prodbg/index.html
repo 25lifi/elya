@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>product photos</title><style>
+/* A filming prop for the clip «صور منتجاتك كل وحدة بخلفية»: a made-up jewellery shop (ثريّا, from the demo gallery) whose four
+   product photos each have their own background, then the same products cut out on one background, then one product page.
+   Everything moves on the page's own clock (requestAnimationFrame), so the recorder's held clock films it frame by frame. */
+@font-face{font-family:A;src:url(/site/demos/_fonts/alexandria-arabic-400-normal.woff2)}@font-face{font-family:A;font-weight:700;src:url(/site/demos/_fonts/alexandria-arabic-700-normal.woff2)}
+:root{--ink:#0f1420;--gold:#d8b57a;--pearl:#f3efe9;--mute:#8d93a3}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;font-family:A,system-ui;background:#fff;color:var(--ink)}
+#ov{position:absolute;inset:0;overflow:hidden;direction:ltr}
+.pg{position:absolute;inset:0;direction:rtl;background:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;border-bottom:1px solid #eee}
+.lg b{display:block;font-size:22px;letter-spacing:.5px}.lg small{display:block;font-size:8.5px;letter-spacing:3px;color:#9a7a45;margin-top:-2px;direction:ltr;text-align:right}
+.hd i{font-style:normal;font-size:10px;color:var(--mute);border:1px solid #e3e0da;border-radius:20px;padding:3px 9px}
+.hd svg{width:22px;height:22px}
+.ti{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px}
+.ti h2{font-size:16px}.ti span{font-size:11px;color:#9a7a45}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.cd .im{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eee}
+.cd .a,.cd .b{position:absolute;inset:0}
+.cd .a{background-size:cover;background-position:center}
+.cd .b{background:var(--pearl);opacity:0;display:grid;place-items:center}
+.cd .b img{max-width:74%;max-height:66%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(15,20,32,.16));position:relative;z-index:1}
+.cd .b::after{content:"";position:absolute;left:24%;right:24%;bottom:15%;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,20,32,.16),transparent)}
+.cd .gl{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);opacity:0;transform:translateX(-100%)}
+.cd p{font-size:12.5px;font-weight:700;margin-top:7px}.cd small{display:block;font-size:11.5px;color:#9a7a45;margin-top:1px}
+#ln{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 20%,#fff6e0 50%,var(--gold) 80%,transparent);box-shadow:0 0 16px 4px rgba(216,181,122,.55);opacity:0;top:0}
+/* the product page */
+#pp{position:absolute;inset:0;background:#fff;direction:rtl;opacity:0;pointer-events:none}
+#pp .hero{height:300px;background:var(--pearl);display:grid;place-items:center;position:relative}
+#pp .hero img{max-width:76%;max-height:62%;filter:drop-shadow(0 16px 16px rgba(15,20,32,.18))}
+#pp .hero::after{content:"";position:absolute;left:26%;right:26%;bottom:18%;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,20,32,.16),transparent)}
+#pp .bk{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:2}
+#pp .th{display:flex;gap:8px;padding:12px 16px 0}
+#pp .th div{width:54px;height:54px;border-radius:10px;background:var(--pearl);display:grid;place-items:center;border:1.5px solid transparent}
+#pp .th div.on{border-color:var(--gold)}#pp .th img{max-width:76%;max-height:66%}
+#pp .tx{padding:14px 16px 0}#pp h3{font-size:19px}#pp .pr{font-size:16px;color:#9a7a45;margin-top:4px;font-weight:700}
+#pp .ds{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.7}
+#pp .add{margin:16px 16px 0;background:var(--ink);color:var(--gold);text-align:center;border-radius:12px;padding:13px;font-weight:700;font-size:14px}
+#fg{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;z-index:9}
+.tag{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9.5px;color:#b5b0a8;direction:rtl}
+</style></head><body><div id="ov">
+<div class="pg" id="pg">
+  <div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1420" stroke-width="1.6" stroke-linecap="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <div class="lg"><b>ثريّا</b><small>THURAYA</small></div><i>مثال للعرض</i></div>
+  <div class="ti"><h2>الأكثر طلبًا</h2><span>كل القطع ←</span></div>
+  <div class="gr" id="gr"></div>
+  <div id="ln"></div>
+  <p class="tag">علامة وأسعار خيالية للعرض</p>
+</div>
+<div id="pp">
+  <div class="hero"><span class="bk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f1420" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span><img id="ppi" alt=""></div>
+  <div class="th" id="th"></div>
+  <div class="tx"><h3 id="ppn"></h3><div class="pr" id="ppp"></div><p class="ds">ذهب عيار ١٨ · تغليف هدية · مثال للعرض</p></div>
+  <div class="add">أضف للسلة</div>
+</div>
+<div id="fg"></div>
+</div>
+<script>
+const P = [   // name, price, original photo, where the photo is cropped, cut-out
+  ['سوار ورد', '١٬٢٨٠ ر.س', 'bracelet', '50% 50%'], ['حلق ملكي', '٢٬٩٠٠ ر.س', 'earrings', '50% 40%'],
+  ['قلادة هلال', '٩٤٠ ر.س', 'necklace', '50% 62%'], ['خاتم هالة', '٢٬٤٥٠ ر.س', 'ring', '50% 50%']];
+const $ = (i) => document.getElementById(i), cl = (v) => Math.max(0, Math.min(1, v)), ease = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+$('gr').innerHTML = P.map(([n, p, k, pos]) => `<div class="cd"><div class="im"><div class="a" style="background-image:url(/site/demos/jewelry/img/${k}.webp);background-position:${pos}"></div><div class="b"><img src="cut/${k}.png" alt=""></div><div class="gl"></div></div><p>${n}</p><small>${p}</small></div>`).join('');
+$('th').innerHTML = P.map(([, , k], i) => `<div class="${i === 3 ? 'on' : ''}"><img src="cut/${k}.png" alt=""></div>`).join('');
+$('ppi').src = 'cut/ring.png'; $('ppn').textContent = P[3][0]; $('ppp').textContent = P[3][1];
+const cards = [...document.querySelectorAll('.cd')], ln = $('ln'), fg = $('fg'), pp = $('pp'), pg = $('pg');
+// the gold line sweeps down; each photo turns when the line reaches it
+const SW = [4.2, 5.7], Y0 = 112, Y1 = 560, TURN = [4.5, 4.62, 5.18, 5.3];
+// finger: [t, x, y, opacity]
+const F = [[7.9, 300, 560, 0], [8.25, 110, 470, 1], [8.6, 100, 440, 1], [8.85, 100, 440, 1], [9.1, 120, 520, 0]], PRESS = [8.62];
+function at(t) {
+  if (t <= F[0][0]) return F[0].slice(1);
+  for (let i = 1; i < F.length; i++) if (t <= F[i][0]) { const a = F[i - 1], b = F[i], u = ease((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u]; }
+  return F[F.length - 1].slice(1);
+}
+function step(t) {
+  const s = cl((t - SW[0]) / (SW[1] - SW[0]));
+  ln.style.top = (Y0 + (Y1 - Y0) * ease(s)) + 'px'; ln.style.opacity = t > SW[0] && t < SW[1] + 0.15 ? (t < SW[1] ? 1 : 1 - (t - SW[1]) / 0.15) : 0;
+  cards.forEach((c, i) => {
+    const u = ease(cl((t - TURN[i]) / 0.45)), g = cl((t - TURN[i] - 0.25) / 0.5);
+    const a = c.querySelector('.a'), b = c.querySelector('.b'), im = b.querySelector('img'), gl = c.querySelector('.gl');
+    a.style.opacity = 1 - u; a.style.filter = `blur(${u * 6}px)`; a.style.transform = `scale(${1 + u * 0.08})`;
+    b.style.opacity = u; im.style.transform = `scale(${1.18 - 0.18 * u}) translateY(${(1 - u) * 8}px)`;
+    gl.style.opacity = g > 0 && g < 1 ? 1 : 0; gl.style.transform = `translateX(${-100 + 200 * g}%)`;
+  });
+  // the ring's tile opens into its product page
+  const o = ease(cl((t - 8.7) / 0.5));
+  pp.style.opacity = o; pp.style.transform = `translateY(${(1 - o) * 40}px) scale(${0.96 + 0.04 * o})`;
+  pg.style.transform = `scale(${1 - 0.04 * o})`; pg.style.filter = `brightness(${1 - 0.3 * o})`;
+  const [x, y, op] = at(t), p = PRESS.some((q) => t > q - 0.02 && t < q + 0.16) ? 0.78 : 1;
+  fg.style.left = x + 'px'; fg.style.top = y + 'px'; fg.style.opacity = op; fg.style.transform = `scale(${p})`;
+}
+const FIX = new URLSearchParams(location.search).get('t');      // ?t=5: hold at 5 s, for stills
+let t0 = null;
+if (FIX != null) addEventListener('load', () => step(+FIX));
+else requestAnimationFrame(fr);
+function fr(now) { if (t0 == null) t0 = now; step(Math.max(0, (now - t0) / 1000)); requestAnimationFrame(fr); }
+</script></body></html>

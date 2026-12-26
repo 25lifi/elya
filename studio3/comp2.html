@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.local.css">
+<style>
+@font-face{font-family:Plex;src:url(/site/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Plex;src:url(/site/assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Plex;src:url(/site/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Corm;src:url(/site/assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:CormI;src:url(/site/assets/fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+:root{--ivory:#F8F6F1;--sand:#EDE7DE;--plum:#2E1040;--violet:#54266D;--glow:#A76DDD;--lav:#D6C4E5;--night:#14041C;--deep:#1D0729}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ivory)}
+#stage{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform,opacity}
+.light{background:radial-gradient(900px 700px at 85% 6%,rgba(214,196,229,.6),transparent 70%),radial-gradient(800px 800px at 0% 100%,rgba(237,231,222,.95),transparent 70%),var(--ivory)}
+.dark{background:radial-gradient(1000px 900px at 50% 30%,#3a1450 0%,#1D0729 55%,#14041C 100%)}
+.ph{position:absolute;background-size:cover;background-position:center;will-change:transform}
+.full{left:-6%;top:-6%;width:112%;height:112%}
+.grain{position:absolute;inset:0;z-index:80;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.big{position:absolute;left:70px;right:70px;text-align:center;font:800 96px/1.25 Alexandria;color:var(--plum);letter-spacing:-.5px}
+.big.s{font-size:72px}
+.big .w{display:inline-block;white-space:pre}
+.a{color:var(--violet)}
+.dark .big,.ondark{color:var(--ivory)} .dark .a{color:var(--lav)}
+.hl{background:linear-gradient(transparent 64%,rgba(167,109,221,.3) 64%)}
+.kicker{position:absolute;left:0;right:0;text-align:center;font:500 34px/1 Plex;color:rgba(46,16,64,.55);letter-spacing:.02em}
+.card{position:absolute;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(46,16,64,.22)}
+.card img{display:block;width:100%}
+.lbl{position:absolute;font:600 36px/1 Plex;color:var(--plum);background:rgba(255,255,255,.92);padding:18px 28px;border-radius:999px;box-shadow:0 14px 34px rgba(46,16,64,.16);white-space:nowrap}
+.lbl.d{background:var(--plum);color:var(--ivory)}
+.phone{position:absolute;left:0;top:0;width:440px;height:914px;border-radius:64px;background:linear-gradient(145deg,#2a1636,#0d0412);box-shadow:0 50px 110px rgba(29,7,41,.38)}
+.phone .scr{position:absolute;left:15px;top:15px;width:410px;height:884px;border-radius:50px;overflow:hidden;background:#fff}
+.phone .scr img{position:absolute;left:0;top:0;width:410px;will-change:transform}
+.phone .isl{position:absolute;top:28px;left:50%;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:24px}
+.brow{position:absolute;left:0;top:0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(46,16,64,.25)}
+.brow .bar{height:46px;background:#F1ECF4;display:flex;align-items:center;gap:10px;padding:0 20px;direction:ltr}
+.brow .bar i{width:14px;height:14px;border-radius:50%;background:#d9cde3;display:block}
+.brow .vp{position:relative;overflow:hidden}
+.brow .vp img{position:absolute;left:0;top:0;width:100%;will-change:transform}
+#cap{position:absolute;left:60px;right:60px;top:1640px;z-index:70;text-align:center;font:600 46px/1.45 Plex;color:var(--plum);text-shadow:0 2px 18px rgba(248,246,241,.8)}
+#cap.dk{color:var(--ivory);text-shadow:0 2px 22px rgba(20,4,28,.85)}
+#cap span{display:inline-block;white-space:pre}
+#chap{position:absolute;top:70px;right:70px;z-index:71;font:500 28px/1 Plex;color:rgba(46,16,64,.6);display:flex;gap:14px;align-items:center}
+#chap i{width:10px;height:10px;border-radius:50%;background:var(--glow);display:block}
+#chap.dk{color:rgba(248,246,241,.75)}
+#mark{position:absolute;top:62px;left:70px;z-index:71;font:500 40px/1 Corm;color:var(--plum);direction:ltr}
+#mark.dk{color:var(--ivory)}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#E9DDF3 30%,#A76DDD 70%);box-shadow:0 0 60px 20px rgba(167,109,221,.55)}
+.code{position:absolute;font:500 30px/1.6 'Courier New',monospace;color:#E9DDF3;direction:ltr;text-align:left;white-space:pre}
+.code b{color:#A76DDD;font-weight:500}.code u{color:#F2C14E;text-decoration:none}.code s{color:#7FD1B9;text-decoration:none}
+.pol{position:absolute;background:#fff;padding:16px 16px 70px;border-radius:14px;box-shadow:0 30px 70px rgba(46,16,64,.25)}
+.pol div{width:100%;height:100%;background-size:cover;background-position:center;border-radius:6px}
+.pol span{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:600 32px/1 Plex;color:var(--plum)}
+</style></head><body>
+<div id="stage"></div>
+<div id="chap"><i></i><span></span></div><div id="mark">elyaweb</div>
+<div id="cap"></div><div class="grain"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); const P = clamp;
+const E = {
+  out: (u) => 1 - Math.pow(1 - u, 3), out5: (u) => 1 - Math.pow(1 - u, 5),
+  inOut: (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2,
+  sine: (u) => -(Math.cos(Math.PI * u) - 1) / 2,
+  back: (u) => { const c = 1.3; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); },
+};
+const lerp = (a, b, u) => a + (b - a) * u;
+function K(t, keys) { // keyframes [[t,v,ease]]
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) { const [t1, v1, e] = keys[i], [t0, v0] = keys[i - 1]; if (t <= t1) return v0 + (v1 - v0) * E[e || 'inOut']((t - t0) / Math.max(1e-6, t1 - t0)); }
+  return keys[keys.length - 1][1];
+}
+const el = (html, parent) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstChild; (parent || document.body).appendChild(n); return n; };
+let D, W;
+const IMG = (p) => '/studio3/' + p;
+
+// ---- building blocks
+function words(text, accent = [], cls = '') { return text.split(' ').map((w) => `<span class="w ${accent.some((a) => w.includes(a)) ? 'a hl' : ''} ${cls}">${w} </span>`).join(''); }
+function reveal(node, times, t, outT) { // per-word rise+unblur at given times
+  node.querySelectorAll('.w').forEach((w, i) => {
+    const ti = times[Math.min(i, times.length - 1)], u = E.out(P((t - ti) / 0.55)), v = outT ? E.inOut(P((t - outT) / 0.4)) : 0;
+    w.style.opacity = (u * (1 - v)).toFixed(3); const b = 12 * (1 - u) + 10 * v;
+    w.style.transform = `translateY(${(40 * (1 - u) - 30 * v).toFixed(1)}px)`; w.style.filter = b > .3 ? `blur(${b.toFixed(1)}px)` : 'none';
+  });
+}
+const wt = (li) => D.lines[li].words.map((w) => w.s);           // word start times of a line
+const pop = (node, t, t0, dur = 0.6, from = 0.6) => { const u = P((t - t0) / dur); node.style.opacity = P(u * 2.5).toFixed(3); return from + (1 - from) * E.back(u); };
+function phone(src, w = 440) { return `<div class="phone" style="transform-origin:50% 50%"><div class="scr"><img src="${IMG(src)}"></div><div class="isl"></div></div>`; }
+function browser(src, w, h) { return `<div class="brow" style="width:${w}px"><div class="bar"><i></i><i></i><i></i></div><div class="vp" style="height:${h}px"><img src="${IMG(src)}"></div></div>`; }
+const kb = (node, t, t0, t1, a, b) => { const u = E.sine(P((t - t0) / (t1 - t0))); node.style.transform = `translate(${lerp(a[1], b[1], u)}px,${lerp(a[2], b[2], u)}px) scale(${lerp(a[0], b[0], u)})`; };
+
+// ---- scenes: build(root) once, draw(t) each frame
+const SC = [];
+function scene(key, cls, build, draw, trans) { SC.push({key, cls, build, draw, trans}); }
+
+/* A — the idea */
+scene('A', 'light', (r) => {
+  r.innerHTML = `<div class="ph full" id="aBg" style="background-image:url(${IMG('photos/idea-notebook.jpg')})"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(248,246,241,.25),rgba(248,246,241,.55) 40%,rgba(248,246,241,.97) 72%)"></div>
+  <svg id="aWin" width="760" height="540" viewBox="0 0 760 540" style="position:absolute;left:160px;top:520px;overflow:visible">
+    <rect x="3" y="3" width="754" height="534" rx="34" fill="rgba(255,255,255,.0)" stroke="#54266D" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line x1="3" y1="74" x2="757" y2="74" stroke="#54266D" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle cx="44" cy="39" r="9" fill="#A76DDD" opacity="0"/><circle cx="74" cy="39" r="9" fill="#D6C4E5" opacity="0"/><circle cx="104" cy="39" r="9" fill="#D6C4E5" opacity="0"/>
+    <rect x="160" y="22" width="440" height="34" rx="17" fill="#EFE6F6" opacity="0"/>
+    <text x="380" y="47" text-anchor="middle" font-family="Readex Pro" font-size="22" fill="#54266D" opacity="0" id="aUrl"></text></svg>
+  <div class="dot" id="aDot" style="left:540px;top:790px"></div>
+  <div class="big" id="aT1" style="top:1180px">${words('كل فكرة حلوة', ['فكرة'])}</div>
+  <div class="big s" id="aT2" style="top:1180px">${words('تستاهل مكان خاص', ['مكان'])}<br>${words('على الإنترنت')}</div>`;
+}, (t, s) => {
+  kb($('#aBg'), t, 0, s.t1, [1.12, 0, 40], [1.0, 0, -30]);
+  const L0 = wt(0), L1 = wt(1);
+  reveal($('#aT1'), [L0[1], L0[1], L0[3], L0[4]], t, D.lines[1].s - 0.2);
+  reveal($('#aT2'), [L1[0], L1[3], L1[4], L1[6], L1[7]], t, s.t1 - 0.2);
+  const fT = W(0, 'فكرة'), mT = W(1, 'مكان');
+  const d = $('#aDot'), du = E.back(P((t - fT + 0.15) / 0.6)), dv = P((t - mT) / 0.5);
+  d.style.opacity = (P(du * 2) * (1 - dv)).toFixed(3); d.style.transform = `scale(${(du * (1 + 0.12 * Math.sin(t * 4)) * (1 + 3 * dv)).toFixed(3)})`;
+  const svg = $('#aWin'), u = E.inOut(P((t - mT) / 1.0)), it = W(1, 'الإنترنت');
+  svg.querySelectorAll('rect,line')[0].style.strokeDashoffset = 1 - u; svg.querySelector('line').style.strokeDashoffset = 1 - E.inOut(P((t - mT - 0.5) / 0.6));
+  svg.querySelectorAll('circle').forEach((c, i) => c.setAttribute('opacity', P((t - mT - 0.8 - i * 0.08) / 0.2)));
+  svg.querySelectorAll('rect')[1].setAttribute('opacity', P((t - it + 0.3) / 0.3));
+  const url = 'elyaweb'; const n = Math.floor(P((t - it) / 0.7) * url.length); const tx = $('#aUrl'); tx.textContent = url.slice(0, n) + (t > it && t % 0.8 < 0.4 ? '|' : ''); tx.setAttribute('opacity', P((t - it + 0.1) / 0.2));
+  svg.style.transform = `scale(${(0.96 + 0.04 * u).toFixed(3)})`; svg.style.opacity = P((t - mT) / 0.2);
+}, null);
+
+/* B — elyaweb begins */
+scene('B', 'dark', (r) => {
+  r.innerHTML = `<div class="ph full" id="bBg" style="background-image:url(${IMG('photos/gradient.jpg')});opacity:.55;mix-blend-mode:screen"></div>
+  <div class="kicker ondark" id="bK" style="top:690px;color:rgba(248,246,241,.7)">ومن هنا بدأت</div>
+  <div id="bWm" style="position:absolute;left:0;right:0;top:770px;text-align:center;font:500 190px/1 Corm;color:#F8F6F1;direction:ltr">${'elyaweb'.split('').map((c) => `<span style="display:inline-block">${c}</span>`).join('')}<span id="bSp" style="display:inline-block;font-size:80px;color:#D6C4E5;vertical-align:top">✦</span></div>
+  <div class="kicker" id="bSub" style="top:1040px;color:rgba(214,196,229,.85);font-family:CormI;font-size:44px;direction:ltr">every idea deserves a home</div>`;
+}, (t, s) => {
+  kb($('#bBg'), t, s.t0, s.t1 + 1, [1.0, 0, 0], [1.15, -40, 20]);
+  const k = $('#bK'), ku = E.out(P((t - s.t0 - 0.2) / 0.6)); k.style.opacity = ku; k.style.transform = `translateY(${30 * (1 - ku)}px)`;
+  const eT = W(2, 'إيل');
+  [...$('#bWm').children].forEach((c, i) => { const u = E.out5(P((t - eT + 0.25 - i * 0.07) / 0.8)); c.style.opacity = u; c.style.transform = `translateY(${(80 * (1 - u)).toFixed(1)}px) ${c.id === 'bSp' ? `rotate(${(t - eT) * 40}deg)` : ''}`; c.style.filter = `blur(${(10 * (1 - u)).toFixed(1)}px)`; });
+  const su = E.out(P((t - eT - 0.6) / 0.8)); $('#bSub').style.opacity = su * 0.9;
+}, {type: 'zoom'});
+
+/* C — ideas into digital experiences, sites with personality */
+scene('C', 'light', (r) => {
+  r.innerHTML = `<div class="card" id="cSk" style="left:90px;top:560px;width:500px;height:640px"><div class="ph" style="inset:0;background-image:url(${IMG('photos/tablet-sketch.jpg')})"></div></div>
+  <div id="cPh1" style="position:absolute;left:540px;top:430px">${phone('cap/flowers/phone-home.png')}</div>
+  <svg id="cArr" width="200" height="90" style="position:absolute;left:470px;top:860px;overflow:visible"><path d="M190 45 C130 0 70 90 10 45" fill="none" stroke="#A76DDD" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M28 30 L10 45 L30 60" fill="none" stroke="#A76DDD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>
+  <div class="lbl" id="cL1" style="left:150px;top:1240px">فكرة</div><div class="lbl d" id="cL2" style="left:620px;top:1380px">تجربة رقمية</div>
+  <div id="cFan" style="position:absolute;inset:0"><div id="cF1" style="position:absolute;left:320px;top:520px">${phone('cap/italian/phone-home.png')}</div><div id="cF2" style="position:absolute;left:320px;top:520px">${phone('cap/perfume/phone-home.png')}</div><div id="cF3" style="position:absolute;left:320px;top:520px">${phone('cap/sweets/phone-home.png')}</div></div>
+  <div class="big s" id="cT" style="top:220px">${words('مواقع تعكس شخصية', ['شخصية'])}<br>${words('كل مشروع')}</div>
+  <div class="big s" id="cT0" style="top:220px">${words('من فكرة', ['فكرة'])}<br>${words('لتجربة رقمية', ['رقمية'])}</div>`;
+}, (t, s) => {
+  const L3 = wt(3), L4 = wt(4), sw = D.lines[4].s - 0.15;
+  reveal($('#cT0'), [L3[0], L3[3], L3[4], L3[5]], t, sw);
+  reveal($('#cT'), [L4[1], L4[2], L4[3], L4[4], L4[5]], t, s.t1 - 0.2);
+  const ex = E.inOut(P((t - sw) / 0.6));
+  const sk = $('#cSk'), su = E.out(P((t - s.t0) / 0.8)); sk.style.opacity = su * (1 - ex); sk.style.transform = `translateX(${-200 * (1 - su) - 300 * ex}px) rotate(${-6 + 3 * su}deg)`;
+  const p1 = $('#cPh1'), pu = pop(p1, t, W(3, 'تجارب') - 0.2, 0.7, 0.7); p1.style.opacity = P((t - W(3, 'تجارب') + 0.2) / 0.3) * (1 - ex); p1.style.transform = `rotate(${4 - 4 * pu + 4}deg) scale(${pu * 0.9})`;
+  $('#cPh1 img').style.transform = `translateY(${-K(t, [[W(3, 'تجارب'), 0], [sw, 500, 'inOut']])}px)`;
+  const ar = $('#cArr'), au = E.inOut(P((t - W(3, 'إلى')) / 0.6)); ar.querySelector('path').style.strokeDashoffset = 1 - au; ar.querySelectorAll('path')[1].setAttribute('opacity', P((au - .8) * 5)); ar.style.opacity = 1 - ex;
+  const l1 = $('#cL1'), l1u = pop(l1, t, W(3, 'الأفكار') - .1); l1.style.transform = `scale(${l1u})`; l1.style.opacity *= (1 - ex);
+  const l2 = $('#cL2'), l2u = pop(l2, t, W(3, 'رقمية') - .1); l2.style.transform = `scale(${l2u})`; l2.style.opacity *= (1 - ex);
+  const fT = W(4, 'شخصية') - 0.25, fu = E.out5(P((t - fT) / 0.9)), fi = P((t - sw) / 0.4);
+  [['#cF1', -1], ['#cF2', 0], ['#cF3', 1]].forEach(([id, k]) => { const n = $(id); n.style.opacity = fi; n.style.zIndex = k === 0 ? 3 : 1;
+    n.style.transform = `translate(${k * 330 * fu}px, ${(160 * (1 - E.out(fi)) + Math.abs(k) * 60 * fu)}px) rotate(${k * 10 * fu}deg) scale(${0.86 - Math.abs(k) * 0.08 * fu})`;
+    $(id + ' img').style.transform = `translateY(${-K(t, [[W(4, 'تفاصيل') - 0.3, 0], [s.t1 + .5, 260 + k * 60, 'inOut']])}px)`; });
+}, {type: 'circle', x: 540, y: 960});
+
+/* D — more than colours and pages */
+scene('D', 'light', (r) => {
+  const pal = ['#2E1040', '#A76DDD', '#D6C4E5', '#F2C14E', '#C0392B', '#2F4A3A', '#E9B7B0'];
+  r.innerHTML = `<div id="dZ" style="position:absolute;inset:0;transform-origin:540px 960px">
+   <div id="dPal" style="position:absolute;left:110px;top:560px;width:860px;height:170px">${pal.map((c, i) => `<div style="position:absolute;left:${i * 122}px;top:0;width:104px;height:170px;border-radius:24px;background:${c};box-shadow:0 18px 40px rgba(46,16,64,.18)"></div>`).join('')}</div>
+   <div class="card" id="dFont" style="left:110px;top:800px;width:400px;height:330px;padding:36px;text-align:center"><div style="font:800 110px/1.1 Alexandria;color:#2E1040">أبجد</div><div style="font:500 96px/1 Corm;color:#54266D;direction:ltr">Aa</div></div>
+   <div id="dPages">${['italian', 'perfume', 'estate', 'tech'].map((d, i) => `<div class="card" style="left:${560 + (i % 2) * 220}px;top:${800 + Math.floor(i / 2) * 170}px;width:200px;height:150px;border-radius:18px"><div class="ph" style="inset:0;background-image:url(${IMG('cap/' + d + '/desk-home.png')});background-size:100% auto;background-position:top"></div></div>`).join('')}</div>
+  </div>
+  <div id="dLap" style="position:absolute;left:-1000px;top:-27px;width:3080px;height:2054px;opacity:0;transform-origin:1540px 1027px"><div class="ph" style="inset:0;background-image:url(${IMG('photos/laptop-wood.jpg')})"></div>
+    <div id="dScr" style="position:absolute;left:1009px;top:578px;width:1062px;height:693px;overflow:hidden;background:#fff"><img src="${IMG('cap/italian/desk-home.png')}" style="width:100%;display:block"></div></div>
+  <div class="big s" id="dT" style="top:220px">${words('مو مجرد ألوان', ['ألوان'])}<br>${words('وترتيب صفحات', ['صفحات'])}</div>
+  <div class="big s" id="dT2" style="top:220px">${words('الموضوع أكبر', ['أكبر'])}<br>${words('من كذا بكثير')}</div>`;
+}, (t, s) => {
+  const L5 = wt(5), L6 = wt(6);
+  reveal($('#dT'), [W(5, 'مجرد'), W(5, 'مجرد'), W(5, 'ألوان'), W(5, 'وترتيب'), W(5, 'صفحات')], t, D.lines[6].s - 0.2);
+  reveal($('#dT2'), [L6[0], L6[1], L6[2], L6[3], L6[4]], t, s.t1 - 0.1);
+  const cT = W(5, 'ألوان') - 0.3; [...$('#dPal').children].forEach((c, i) => { const u = E.back(P((t - cT - i * 0.07) / 0.55)); c.style.opacity = P(u * 3); c.style.transform = `translateY(${-140 * (1 - u)}px) rotate(${(i - 3) * 2 * (1 - u)}deg)`; });
+  const f = $('#dFont'), fu = pop(f, t, W(5, 'تصميم'), 0.7); f.style.transform = `scale(${fu}) rotate(${-3 * (1 - fu)}deg)`;
+  const pT = W(5, 'صفحات') - 0.35; [...$('#dPages').children].forEach((c, i) => { const u = E.out5(P((t - pT - i * 0.08) / 0.6)); c.style.opacity = u; c.style.transform = `translate(${200 * (1 - u)}px, ${-60 * (1 - u)}px)`; });
+  // pull back: the board shrinks into the laptop screen of a real desk
+  const zT = W(6, 'أكبر') - 0.2, z = E.inOut(P((t - zT) / 1.4));
+  $('#dZ').style.transform = `scale(${lerp(1, 0.33, z)}) translateY(${lerp(0, 120, z)}px)`; $('#dZ').style.opacity = 1 - P((z - .75) * 4);
+  const lap = $('#dLap'); lap.style.opacity = P((z - .15) * 3); lap.style.transform = `scale(${lerp(1, 0.35, z)})`;
+  $('#dScr img').style.transform = `translateY(${-K(t, [[zT + 1.2, 0], [s.t1 + .8, 600, 'inOut']])}px)`;
+}, {type: 'push'});
+
+/* E — the smallest details, from the first moment to the last step */
+scene('E', 'light', (r) => {
+  r.innerHTML = `<div id="eDesk" style="position:absolute;left:-60px;top:470px">${browser('cap/italian/desk-home.png', 1200, 750)}</div>
+  <div id="eMag" style="position:absolute;width:380px;height:380px;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 80px rgba(46,16,64,.35);background:#fff"><img src="${IMG('cap/italian/desk-home.png')}" style="position:absolute;width:2880px;left:0;top:0"></div>
+  <div id="ePh" style="position:absolute;left:320px;top:520px">${phone('cap/italian/phone-home.png')}</div>
+  <div id="eRail" style="position:absolute;left:150px;top:560px;width:6px;height:820px;border-radius:6px;background:rgba(84,38,109,.15)"><div id="eFill" style="position:absolute;left:0;top:0;width:6px;border-radius:6px;background:#A76DDD"></div><div id="eKnob" class="dot" style="left:3px;width:30px;height:30px;margin:-15px 0 0 -15px"></div></div>
+  <div class="lbl" id="eA" style="left:60px;top:480px">أول لحظة</div><div class="lbl d" id="eB" style="left:60px;top:1420px">آخر خطوة</div>
+  <div class="big s" id="eT" style="top:220px">${words('أصغر التفاصيل', ['التفاصيل'])}</div>
+  <div class="big s" id="eT2" style="top:220px">${words('من أول لحظة', ['أول'])}<br>${words('لآخر خطوة', ['آخر'])}</div>`;
+}, (t, s) => {
+  const L7 = wt(7), sw = D.lines[8].s - 0.15;
+  reveal($('#eT'), [W(7, 'بأصغر'), W(7, 'التفاصيل')], t, sw);
+  reveal($('#eT2'), [W(8, 'أول'), W(8, 'أول'), W(8, 'لحظة'), W(8, 'آخر'), W(8, 'خطوة')], t, s.t1 - 0.2);
+  const ex = E.inOut(P((t - sw) / 0.6));
+  const dk = $('#eDesk'), du = E.out(P((t - s.t0) / 0.8)); dk.style.opacity = du * (1 - ex); dk.style.transform = `translateY(${120 * (1 - du)}px) scale(${1 - 0.1 * ex})`;
+  $('#eDesk img').style.transform = `translateY(${-K(t, [[s.t0, 0], [sw, 260, 'inOut']])}px)`;
+  // magnifier glides over the hero headline and the booking button
+  const m = $('#eMag'), mu = pop(m, t, W(7, 'بأصغر') - .2, .6, .5);
+  const mx = K(t, [[W(7, 'بأصغر'), 760], [W(7, 'التفاصيل') + .2, 600, 'inOut'], [sw, 460, 'inOut']]), my = K(t, [[W(7, 'بأصغر'), 760], [W(7, 'التفاصيل') + .2, 820, 'inOut'], [sw, 880, 'inOut']]);
+  m.style.left = (mx - 190) + 'px'; m.style.top = (my - 190) + 'px'; m.style.transform = `scale(${mu})`; m.style.opacity = P((t - W(7, 'بأصغر') + .2) / .3) * (1 - ex);
+  // map canvas point -> desk image point (browser at left -60, viewport top 470+46, width 1200 => scale 1200/1440), zoom 2.4x
+  const sc = 1200 / 1440, scroll = K(t, [[s.t0, 0], [sw, 260, 'inOut']]), ix = (mx + 60) / sc, iy = (my - 516) / sc + scroll / sc * sc / sc;
+  $('#eMag img').style.width = (1440 * 2.4) + 'px'; $('#eMag img').style.transform = `translate(${-(ix * 2.4 - 190)}px, ${-((my - 516 + scroll) / sc * 2.4 - 190)}px)`;
+  const ph = $('#ePh'), pu = E.out(P((t - sw) / 0.7)); ph.style.opacity = pu; ph.style.transform = `translateY(${300 * (1 - pu)}px)`;
+  const j = E.inOut(P((t - W(8, 'أول')) / Math.max(0.5, W(8, 'خطوة') - W(8, 'أول'))));
+  $('#ePh img').style.transform = `translateY(${-j * 3150 * 410 / 390}px)`;
+  $('#eFill').style.height = (820 * j) + 'px'; $('#eKnob').style.top = (820 * j) + 'px';
+  $('#eRail').style.opacity = pu; const a = $('#eA'), au = pop(a, t, W(8, 'أول') - .1); a.style.transform = `scale(${au})`; const b = $('#eB'), bu = pop(b, t, W(8, 'آخر') - .1); b.style.transform = `scale(${bu})`;
+}, {type: 'fade'});
+
+/* F — browse, interact, feel */
+scene('F', 'light', (r) => {
+  r.innerHTML = `<div class="ph full" id="fMood" style="background-image:url(${IMG('photos/window-desk.jpg')});opacity:0;filter:blur(2px)"></div>
+  <div id="fVeil" style="position:absolute;inset:0;background:rgba(248,246,241,.55);opacity:0"></div>
+  <div id="fPh" style="position:absolute;left:500px;top:470px">${phone('cap/cafe/phone-home.png')}</div>
+  <div id="fTap" style="position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:5px solid #A76DDD;opacity:0"></div>
+  <div class="lbl" id="f1" style="right:640px;top:620px">يتصفح</div><div class="lbl" id="f2" style="right:640px;top:820px">يتفاعل</div><div class="lbl d" id="f3" style="right:640px;top:1020px">يحس بالمكان</div>
+  <div class="big s" id="fT" style="top:220px">${words('كيف يتصفح؟ كيف يتفاعل؟', ['يتفاعل؟'])}</div>
+  <div class="big s" id="fT2" style="top:220px">${words('وكيف يحس', ['يحس'])}<br>${words('بهوية المكان', ['بهوية'])}</div>`;
+}, (t, s) => {
+  const sw = D.lines[10].s - 0.15;
+  reveal($('#fT'), [W(9, 'يتصفح'), W(9, 'يتصفح'), W(9, 'يتفاعل'), W(9, 'يتفاعل')], t, sw);
+  reveal($('#fT2'), [W(10, 'وكيف'), W(10, 'يحس'), W(10, 'بهوية'), W(10, 'المكان')], t, s.t1 - .2);
+  const ph = $('#fPh'), pu = E.out(P((t - s.t0) / 0.8)); ph.style.opacity = pu; ph.style.transform = `translateX(${300 * (1 - pu)}px) rotate(${3 * (1 - pu)}deg)`;
+  $('#fPh img').style.transform = `translateY(${-K(t, [[W(9, 'يتصفح'), 0], [W(9, 'يتصفح') + 1.1, 700, 'inOut'], [W(9, 'يتفاعل') - .2, 700], [W(9, 'يتفاعل') + .3, 0, 'inOut']])}px)`;
+  const tp = $('#fTap'), tT = W(9, 'يتفاعل') + .45, tu = P((t - tT) / .6); tp.style.left = '720px'; tp.style.top = '1180px'; tp.style.opacity = t > tT ? (1 - tu) : 0; tp.style.transform = `scale(${1 + 1.5 * E.out(tu)})`;
+  [['#f1', W(9, 'يتصفح')], ['#f2', W(9, 'يتفاعل')], ['#f3', W(10, 'يحس')]].forEach(([id, t0]) => { const n = $(id), u = pop(n, t, t0 - .1); n.style.transform = `translateX(${-60 * (1 - E.out(P((t - t0) / .5)))}px) scale(${u})`; });
+  const mo = E.inOut(P((t - W(10, 'يحس') + .1) / 1.0)); $('#fMood').style.opacity = mo; $('#fVeil').style.opacity = mo; kb($('#fMood'), t, W(10, 'يحس'), s.t1 + 1, [1.05, 0, 0], [1.14, -30, -20]);
+}, {type: 'push'});
+
+/* G — restaurant, store, company, or a new idea */
+scene('G', 'light', (r) => {
+  const cards = [['مطعم', 'cap/italian/desk-home.png'], ['متجر', 'cap/perfume/desk-home.png'], ['شركة', 'cap/tech/desk-home.png'], ['فكرة', 'photos/tablet-sketch.jpg']];
+  r.innerHTML = cards.map(([l, src], i) => `<div class="card gc" style="left:${i % 2 ? 80 : 560}px;top:${480 + Math.floor(i / 2) * 560}px;width:440px;height:500px"><div class="ph" style="inset:0;background-image:url(${IMG(src)});background-size:${src.includes('cap') ? 'auto 100%' : 'cover'};background-position:${src.includes('cap') ? '75% top' : 'center'}"></div><div class="lbl ${i == 3 ? 'd' : ''}" style="right:24px;bottom:24px">${l}</div></div>`).join('') +
+  `<div class="big s" id="gT" style="top:220px">${words('كل مشروع', [])}<br>${words('له قصته الخاصة', ['قصته'])}</div>`;
+}, (t, s) => {
+  const ts = [W(11, 'مطعم'), W(11, 'متجر'), W(11, 'شركة'), W(12, 'فكرة')];
+  document.querySelectorAll('.gc').forEach((c, i) => { const u = E.out5(P((t - ts[i] + 0.2) / 0.7)); c.style.opacity = P(u * 2); c.style.transform = `perspective(1400px) rotateY(${(i % 2 ? -1 : 1) * 70 * (1 - u)}deg) translateY(${40 * (1 - u) + Math.sin(t * .8 + i) * 6}px)`; });
+  const ex = E.inOut(P((t - D.lines[13].s + 0.1) / 0.5));
+  document.querySelectorAll('.gc').forEach((c, i) => { if (ex > 0) c.style.transform += ` scale(${1 - 0.15 * ex})`; c.style.opacity = Math.min(+c.style.opacity, 1 - ex * .85); });
+  reveal($('#gT'), [W(13, 'كل'), W(13, 'مشروع'), W(13, 'له'), W(13, 'قصته'), W(13, 'الخاصة')], t, s.t1 - .2);
+}, {type: 'wipe'});
+
+/* H — turning a story into something we can see and interact with */
+scene('H', 'light', (r) => {
+  r.innerHTML = `<div class="ph full" id="hP" style="background-image:url(${IMG('cap/sweets/phone-home.png')});background-size:120% auto;background-position:50% 9%;filter:saturate(1.05)"></div>
+  <div id="hV" style="position:absolute;inset:0;background:linear-gradient(rgba(29,7,41,.0),rgba(29,7,41,.5))"></div>
+  <div id="hLap" style="position:absolute;left:-1000px;top:-27px;width:3080px;height:2054px;opacity:0;transform-origin:1540px 1027px"><div class="ph" style="inset:0;background-image:url(${IMG('photos/laptop-wood.jpg')})"></div>
+    <div style="position:absolute;left:1009px;top:578px;width:1062px;height:693px;overflow:hidden;background:#fff"><img id="hS" src="${IMG('cap/sweets/desk-home.png')}" style="width:100%;display:block"></div></div>
+  <div class="big s ondark" id="hT" style="top:1200px;color:#F8F6F1">${words('نشوفها ونتفاعل معها', ['ونتفاعل'])}</div>`;
+}, (t, s) => {
+  const tr = W(14, 'أحوّل') - 0.1, u = E.inOut(P((t - tr) / 1.3));
+  const hp = $('#hP'); hp.style.transform = `scale(${lerp(1.0, 0.34, u)}) translateY(${lerp(0, 120, u)}px)`; hp.style.opacity = 1 - P((u - .7) * 3.3);
+  $('#hV').style.opacity = 1 - u;
+  const L = $('#hLap'); L.style.opacity = P((u - .2) * 3); L.style.transform = `scale(${lerp(1.4, 0.35, u)})`;
+  $('#hS').style.transform = `translateY(${-K(t, [[tr + 1.3, 0], [W(14, 'ونتفاعل'), 0], [s.t1 + .8, 700, 'inOut']])}px)`;
+  const ht = $('#hT'); reveal(ht, [W(14, 'نشوفه'), W(14, 'ونتفاعل'), W(14, 'ونتفاعل'), W(14, 'معه')], t, s.t1 - .2); ht.style.color = u > .5 ? '#2E1040' : '#F8F6F1';
+}, {type: 'fade'});
+
+/* I — my world: designs, ideas, stages of work; ordinary vs with personality */
+scene('I', 'light', (r) => {
+  const pol = [['swatches', 'تصاميمي', 90, 480, -6], ['wireframe-wall', 'أفكاري', 560, 430, 5], ['team-notes', 'مراحل شغلي', 120, 980, 4], ['pantone-tablet', '', 600, 960, -5], ['sketch-paper', '', 330, 720, -2]];
+  r.innerHTML = `<div id="iBoard" style="position:absolute;inset:0">${pol.map(([p, l, x, y, rz], i) => `<div class="pol" data-r="${rz}" style="left:${x}px;top:${y}px;width:400px;height:${l ? 470 : 400}px;z-index:${i == 4 ? 1 : 2}"><div style="background-image:url(${IMG('photos/' + p + '.jpg')})"></div>${l ? `<span>${l}</span>` : ''}</div>`).join('')}</div>
+  <div id="iCmp" style="position:absolute;inset:0;opacity:0">
+    <div id="iPlain" style="position:absolute;left:90px;top:560px;width:420px;height:880px;border-radius:40px;background:#e9e9e9;overflow:hidden;filter:grayscale(1)">
+      <div style="margin:40px 30px;height:200px;border-radius:18px;background:#d2d2d2"></div><div style="margin:0 30px 20px;height:34px;width:70%;border-radius:10px;background:#c8c8c8"></div><div style="margin:0 30px 20px;height:22px;border-radius:8px;background:#d6d6d6"></div><div style="margin:0 30px 20px;height:22px;width:80%;border-radius:8px;background:#d6d6d6"></div><div style="margin:30px 30px;height:70px;width:45%;border-radius:12px;background:#c4c4c4"></div><div style="margin:0 30px;height:180px;border-radius:18px;background:#d8d8d8"></div></div>
+    <div id="iRich" style="position:absolute;left:560px;top:520px">${phone('cap/jewelry/phone-home.png')}</div>
+    <div class="lbl" id="iL1" style="left:180px;top:1470px;background:#eee;color:#777">موقع عادي</div><div class="lbl d" id="iL2" style="left:610px;top:1470px">موقع له شخصية ✦</div></div>
+  <div class="big s" id="iT" style="top:220px">${words('جزء من عالمي', ['عالمي'])}</div>
+  <div class="big s" id="iT2" style="top:220px">${words('التفاصيل اللي', [])}<br>${words('تصنع الفرق', ['الفرق'])}</div>`;
+}, (t, s) => {
+  const sw = D.lines[17].s - 0.2;
+  reveal($('#iT'), [W(15, 'جزء'), W(15, 'من'), W(15, 'عالمي')], t, sw);
+  reveal($('#iT2'), [W(17, 'والتفاصيل'), W(17, 'اللي'), W(17, 'تصنع'), W(17, 'الفرق')], t, s.t1 - .2);
+  const ex = E.inOut(P((t - sw) / 0.7)), lt = [W(16, 'تصاميمي'), W(16, 'أفكاري'), W(16, 'مراحل'), W(15, 'عالمي') + .2, W(15, 'جزء')];
+  document.querySelectorAll('#iBoard .pol').forEach((p, i) => { const u = E.out5(P((t - lt[i] + .25) / .75)); p.style.opacity = P(u * 2) * (1 - ex);
+    p.style.transform = `translate(${(i % 2 ? 1 : -1) * 260 * (1 - u)}px, ${(-60 * (t - s.t0) * .3) + 80 * (1 - u) - 400 * ex}px) rotate(${+p.dataset.r * (0.6 + .4 * u)}deg) scale(${0.9 + .1 * u})`;
+    const sp = p.querySelector('span'); if (sp) { const on = t > lt[i]; sp.style.color = on ? '#54266D' : '#2E1040'; } });
+  const c = $('#iCmp'); c.style.opacity = P((t - sw) / .4); c.style.transform = `translateY(${200 * (1 - E.out(P((t - sw) / .8)))}px)`;
+  const pT = Math.min(W(17, 'عادي') - .3, sw + .5), pl = $('#iPlain'), plu = pop(pl, t, pT, .6, .85); pl.style.transform = `scale(${plu}) rotate(-3deg)`; pl.style.opacity = P((t - pT) / .3) * (1 - .45 * P((t - W(17, 'شخصية') + .2) / .5));
+  const ri = $('#iRich'), riu = pop(ri, t, W(17, 'شخصية') - .3, .7, .7); ri.style.transform = `scale(${riu * 0.95}) rotate(${3 * riu}deg)`;
+  $('#iRich img').style.transform = `translateY(${-K(t, [[W(17, 'شخصية'), 0], [s.t1 + .6, 520, 'inOut']])}px)`;
+  const a = $('#iL1'), au = pop(a, t, W(17, 'عادي')); a.style.transform = `scale(${au})`; const b = $('#iL2'), bu = pop(b, t, W(17, 'شخصية')); b.style.transform = `scale(${bu})`;
+}, {type: 'fade'});
+
+/* J — behind the scenes: quality, performance, hosting */
+scene('J', 'dark', (r) => {
+  r.innerHTML = `<div class="ph full" id="jBg" style="background-image:url(${IMG('photos/code-dark.jpg')});opacity:.28"></div>
+  <div style="position:absolute;left:80px;right:80px;top:470px;height:560px;border-radius:34px;background:rgba(20,4,28,.72);border:1px solid rgba(214,196,229,.18);backdrop-filter:blur(6px)"></div>
+  <div class="code" id="jCode" style="left:130px;top:520px"></div>
+  <svg id="jRing" width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:390px;top:1090px;opacity:0"><circle cx="150" cy="150" r="120" stroke="rgba(214,196,229,.18)" stroke-width="18" fill="none"/><circle id="jArc" cx="150" cy="150" r="120" stroke="#A76DDD" stroke-width="18" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 150 150)"/><path id="jChk" d="M105 152 L138 185 L198 118" stroke="#F8F6F1" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <div class="big s" id="jT" style="top:220px">${words('خلف الكواليس', ['الكواليس'])}</div>`;
+}, (t, s) => {
+  kb($('#jBg'), t, s.t0, s.t1 + 1, [1.1, 0, 0], [1.2, 30, -40]);
+  reveal($('#jT'), [W(18, 'خلف'), W(18, 'الكواليس')], t, s.t1 - .2);
+  const code = ['<b>&lt;section</b> <u>class</u>=<s>"hero"</s><b>&gt;</b>', '  <b>&lt;h1&gt;</b>كل فكرة لها مكان<b>&lt;/h1&gt;</b>', '  <b>&lt;img</b> <u>loading</u>=<s>"lazy"</s><b>&gt;</b>', '<b>&lt;/section&gt;</b>', '', '<u>.hero</u> { <b>display</b>: grid;', '  <b>font-family</b>: <s>"Alexandria"</s>; }'];
+  const plain = code.map((l) => l.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+  const total = plain.join('\n').length, n = Math.floor(total * P((t - s.t0 - .3) / Math.max(1, W(18, 'وأدائها') - s.t0)));
+  let left = n, html = []; // reveal characters while keeping the colouring of finished lines
+  for (let i = 0; i < code.length; i++) { if (left <= 0) break; if (left >= plain[i].length) { html.push(code[i]); left -= plain[i].length + 1; } else { html.push(plain[i].slice(0, left).replace(/</g, '&lt;') + '<span style="opacity:.8">▍</span>'); left = 0; } }
+  $('#jCode').innerHTML = html.join('\n');
+  const rg = $('#jRing'), rT = W(18, 'وأدائها') - .2, ru = E.inOut(P((t - rT) / 1.1));
+  rg.style.opacity = P((t - rT) / .3); $('#jArc').style.strokeDashoffset = 1 - ru; $('#jChk').style.strokeDashoffset = 1 - E.out(P((t - rT - 1.0) / .4));
+}, {type: 'dip'});
+
+/* K — the story begins */
+scene('K', 'light', (r) => {
+  r.innerHTML = `<div class="dot" id="kDot" style="left:540px;top:760px"></div>
+  <div id="kWm" style="position:absolute;left:0;right:0;top:820px;text-align:center;font:500 170px/1 Corm;color:#2E1040;direction:ltr">elyaweb<span style="font-size:70px;color:#A76DDD;vertical-align:top">✦</span></div>
+  <div class="big s" id="kT" style="top:1080px">${words('وكل فكرة', [])}<br>${words('لها حكاية مختلفة', ['حكاية'])}</div>
+  <div class="kicker" id="kK" style="top:620px">وهنا تبدأ الحكاية</div>`;
+}, (t, s) => {
+  const d = $('#kDot'), du = E.back(P((t - s.t0 - .1) / .7)), wT = W(19, 'إيل') - .15, wu = E.out5(P((t - wT) / 1.0));
+  d.style.opacity = P(du * 2) * (1 - .0 * wu); d.style.transform = `translate(${300 * wu}px, ${50 * wu}px) scale(${(du * (1 + .1 * Math.sin(t * 3)) * (1 - .45 * wu)).toFixed(3)})`;
+  const k = $('#kK'), ku = E.out(P((t - W(19, 'تبدأ') + .1) / .6)); k.style.opacity = ku; k.style.transform = `translateY(${30 * (1 - ku)}px)`;
+  const wm = $('#kWm'); wm.style.opacity = wu; wm.style.transform = `translateY(${50 * (1 - wu)}px)`; wm.style.filter = `blur(${8 * (1 - wu)}px)`; wm.style.letterSpacing = `${(1 - wu) * 20}px`;
+  reveal($('#kT'), [W(20, 'وكل'), W(20, 'فكرة'), W(20, 'لها'), W(20, 'حكاية'), W(20, 'مختلفة')], t, null);
+}, {type: 'circle', x: 540, y: 1300});
+
+// ---- engine
+function setup(data) {
+  D = data;
+  W = (li, word, d = 0) => { const w = D.lines[li].words.find((x) => x.w.replace(/[،.,؟?!]/g, '').includes(word)); if (!w) throw new Error('word ' + word + ' @' + li); return w.s + d; };
+  const st = $('#stage');
+  SC.forEach((s, i) => { s.t0 = D.scenes[s.key][0]; s.t1 = D.scenes[s.key][1]; s.root = el(`<div class="sc ${s.cls}" style="z-index:${i + 1}"></div>`, st); s.build(s.root); });
+  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
+}
+const TR = 0.8;
+function seek(t) {
+  let cur = SC[0];
+  SC.forEach((s, i) => {
+    const next = SC[i + 1], vis = t >= s.t0 - 0.001 && t < (next ? next.t0 + TR : 1e9);
+    s.root.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return; if (t >= s.t0) cur = s;
+    s.draw(t, s);
+    // incoming transition of this scene
+    const u = s.trans ? E.inOut(P((t - s.t0) / TR)) : 1, R = s.root; R.style.clipPath = 'none'; R.style.opacity = 1; R.style.transform = 'none'; R.style.filter = 'none';
+    if (s.trans && u < 1) {
+      const ty = s.trans.type;
+      if (ty === 'fade') { R.style.opacity = u; R.style.filter = `blur(${(14 * (1 - u)).toFixed(1)}px)`; R.style.transform = `scale(${1.04 - .04 * u})`; }
+      if (ty === 'zoom') { R.style.opacity = P(u * 1.6); R.style.transform = `scale(${0.7 + .3 * u})`; R.style.filter = `blur(${(10 * (1 - u)).toFixed(1)}px)`; }
+      if (ty === 'push') R.style.transform = `translateY(${(1920 * (1 - u)).toFixed(1)}px)`;
+      if (ty === 'circle') R.style.clipPath = `circle(${(u * 2300).toFixed(0)}px at ${s.trans.x}px ${s.trans.y}px)`;
+      if (ty === 'wipe') R.style.clipPath = `inset(0 0 0 ${(1080 * (1 - u)).toFixed(1)}px)`;
+      if (ty === 'dip') { R.style.opacity = P((u - .35) / .65); }
+    }
+    // outgoing motion, driven by the next scene's transition
+    if (next && t >= next.t0 && next.trans) {
+      const v = E.inOut(P((t - next.t0) / TR)), ty = next.trans.type;
+      if (ty === 'push') R.style.transform = `translateY(${(-500 * v).toFixed(1)}px) scale(${1 - .06 * v})`;
+      if (ty === 'zoom') { R.style.transform = `scale(${1 + 1.2 * v})`; R.style.opacity = 1 - v; }
+      if (ty === 'fade' || ty === 'wipe') R.style.transform = `scale(${1 - .05 * v})`;
+      if (ty === 'dip') R.style.opacity = 1 - P(v / .5);
+    }
+  });
+  // chrome: chapter, mark, captions
+  const ch = D.chapters.filter((c) => t >= c.t).pop(); const dk = cur.cls === 'dark';
+  $('#chap span').textContent = ch ? ch.label : ''; $('#chap').style.opacity = ch ? P((t - ch.t) / .4) : 0; $('#chap').className = dk ? 'dk' : ''; $('#mark').className = dk ? 'dk' : '';
+  const L = D.lines.find((l) => t >= l.s - 0.05 && t < l.e + 0.3), cap = $('#cap'); cap.className = dk ? 'dk' : '';
+  if (!L) { cap.innerHTML = ''; cap.dataset.id = ''; } else {
+    if (cap.dataset.id != L.i) { cap.dataset.id = L.i; cap.innerHTML = L.words.map((w) => `<span>${w.w} </span>`).join(''); }
+    [...cap.children].forEach((sp, i) => { const w = L.words[i], u = E.out(P((t - w.s + .05) / .25)), v = P((t - L.e - .1) / .2);
+      sp.style.opacity = ((t >= w.s - .05 ? .3 + .7 * u : .3) * (1 - v)).toFixed(3); sp.style.transform = `translateY(${(6 * (1 - u)).toFixed(1)}px)`;
+      sp.style.color = t >= w.s - .05 && t < w.e + .05 ? (dk ? '#D6C4E5' : '#54266D') : ''; });
+  }
+}
+window.setup = setup; window.seek = seek;
+</script></body></html>

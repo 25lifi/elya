@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Al;src:local('Alexandria');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#07010c}
+body{font-family:Al,Alexandria;color:#f8f6f1;position:relative}
+.full{position:absolute;inset:0;overflow:hidden}.abs{position:absolute}
+/* every world is a 1080×1920 frame placed on the screen's centre; pictures run past its edges */
+.lv{position:absolute;left:540px;top:960px;width:0;height:0;transform-origin:0 0}
+.lv .in{position:absolute;left:-1500px;top:-1700px;width:3000px;height:3400px;overflow:hidden}
+.lv .in>*{position:absolute}
+.lv img{display:block}
+.tx{position:absolute;white-space:nowrap;text-align:center;line-height:1.2;font-weight:800}
+.ring{position:absolute;border-radius:50%;border-style:solid}
+.ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.2}
+.p3{perspective:2600px;perspective-origin:50% 50%}
+.card{position:absolute;width:540px;height:960px;left:-270px;top:-480px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 40px 90px rgba(0,0,0,.55);background:#120418 center/cover}
+</style><body>
+<div id="stage" class="full"></div>
+<div id="stack" class="full p3"><div id="sk" class="abs" style="left:540px;top:1080px;width:0;height:0;transform-style:preserve-3d"></div></div>
+<div id="lv" class="full"></div>
+<div id="E" class="full"><div class="ln" id="e1" style="top:176px;font-size:112px;font-weight:300"></div><div class="ln" id="e2" style="top:324px;font-size:112px;font-weight:300"></div></div>
+<div id="F" class="full"><img id="logo" class="abs" src="img/logo.svg" style="width:760px;left:160px;top:700px"><div class="ln" id="f1" style="top:960px;font-size:92px;font-weight:300"></div></div>
+<div id="flash" class="full" style="background:#fff3dc"></div>
+<script src="../mbase.js"></script><script src="gem.js"></script><script src="film.js"></script></body></html>

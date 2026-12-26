@@ -1,0 +1,1 @@
+{"name": "t-bar", "url": "/order.html", "w": 390, "h": 844, "dpr": 1.5, "fps": 60, "dur": 0.5, "pre": 1.5, "wait": 1500, "scroll": [[0, 300], [0.4, 300], [1.2, 760, "sine"], [2.6, 760]], "swipes": [[0.4, 1.15, 0.62, 0.7, 0.42]], "taps": [[1.9, "input[name=type][value=business]"]], "bar": 58}

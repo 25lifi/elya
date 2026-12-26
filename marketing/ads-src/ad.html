@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- elyaweb ad renderer. Open: ad.html?id=1&size=story|post|square  (text lives in ads.js) -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>elyaweb ad</title><link rel="stylesheet" href="ad.css"></head>
+<body><div id="ad"></div>
+<script src="ads.js"></script>
+<script>
+const q=new URLSearchParams(location.search), A=ADS.find(a=>a.id==(q.get('id')||1)), SZ=q.get('size')||'story';
+const sh=(n,k)=>`../src/shots/${n}-${k}.jpg`;
+const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.2-1.1l-4.3 1.1z"/><path d="M9 8.6c.2-.4.4-.5.7-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .7-.4 1.4-1 1.6-.6.3-1.6.4-3.4-.5a9 9 0 01-3.5-3.4c-.6-1.1-.7-2.2-.3-3z"/></svg>';
+const light=/t-(ivory|cream|sand|mint|blush|concrete|sun)/.test(A.theme);
+const phone=(src,st,w=360)=>`<div class="phone" style="--w:${w}px;${st}"><img src="${src}" alt=""></div>`;
+const pad=(src,st,w=620)=>`<div class="pad" style="--w:${w}px;${st}"><img src="${src}" alt=""></div>`;
+const mac=(src,st,w=980)=>`<div class="mac" style="--w:${w}px;${st}"><div class="scr"><img src="${src}" alt=""></div><div class="base"></div></div>`;
+const S=A.S, P=A.phone||'phone';
+const L={
+ launch:()=>`<div style="position:absolute;inset:0;display:grid;place-items:center">
+   <div style="position:relative;width:100%;height:100%">${mac(sh(S[0],'desk'),'left:50%;top:50%;transform:translate(-44%,-56%) perspective(2400px) rotateY(-14deg) rotateX(6deg)',880)}
+   ${phone(sh(S[1],'phone'),'left:7%;top:50%;transform:translateY(-30%) rotate(-6deg)',330)}</div></div>`,
+ macHero:()=>`${mac(sh(S[0],'desk'),'right:-14%;top:6%;transform:perspective(2200px) rotateY(18deg) rotateX(4deg)',1100)}
+   ${phone(sh(S[1],P),'left:8%;bottom:4%;transform:rotate(4deg)',330)}`,
+ question:()=>`<div class="big" style="position:absolute;right:var(--pad);bottom:2%;font-size:calc(var(--h)*4.2);color:rgba(0,0,0,.08);font-family:Plex;font-weight:600">طبقة</div>
+   ${phone(sh(S[0],'phone2'),'left:50%;top:4%;transform:translateX(-50%) rotate(-3deg)',400)}
+   <div class="call" style="right:8%;top:30%"><i></i>اختر الخبز</div><div class="call" style="left:6%;top:54%"><i></i>أضف الصوص</div><div class="call" style="right:10%;top:74%"><i></i>السعر يتحدث</div>`,
+ qrMenu:()=>`<div style="position:absolute;right:9%;top:16%;width:calc(380px*var(--dev));padding:calc(34px*var(--dev));border-radius:30px;background:#F8F1E6;color:#2a160c;transform:rotate(4deg);box-shadow:0 50px 90px -30px rgba(0,0,0,.7);text-align:center">
+     <div style="font-size:calc(30px*var(--dev));font-weight:600;margin-bottom:14px">امسح وشوف المنيو</div>
+     <svg viewBox="0 0 29 29" style="width:100%;display:block;shape-rendering:crispEdges">${qr()}</svg>
+     <div style="font-size:calc(22px*var(--dev));margin-top:14px;opacity:.7">مثال توضيحي</div></div>
+   ${phone(sh(S[0],'phone2'),'left:9%;top:4%;transform:rotate(-5deg)',380)}`,
+ callouts:()=>`${phone(sh(S[0],P),'left:50%;top:3%;transform:translateX(-50%)',420)}
+   ${(A.calls||[]).map((c,i)=>`<div class="call" style="${['right:5%;top:22%','left:5%;top:45%','right:7%;top:68%'][i]}"><i></i>${c}</div>`).join('')}`,
+ padTilt:()=>`${pad(sh(S[0],'pad'),'left:50%;top:4%;transform:translateX(-56%) perspective(2000px) rotateY(-16deg) rotateZ(-3deg)',540)}
+   ${phone(sh(S[0],'phone2'),'right:6%;bottom:4%;transform:rotate(5deg)',260)}`,
+ fan:()=>`${phone(sh(S[0],'phone'),'left:50%;top:10%;transform:translateX(-128%) rotate(-12deg)',330)}
+   ${phone(sh(S[2],'phone'),'left:50%;top:10%;transform:translateX(28%) rotate(12deg)',330)}
+   ${phone(sh(S[1],'phone'),'left:50%;top:4%;transform:translateX(-50%)',360)}`,
+ stack:()=>`${mac(sh(S[0],'desk'),'left:4%;top:4%',860)}${pad(sh(S[0],'pad'),'right:4%;top:20%',380)}${phone(sh(S[0],'phone2'),'left:10%;top:30%;transform:rotate(-4deg)',230)}`,
+ cinema:()=>`<div style="position:absolute;inset:0;background:radial-gradient(40% 35% at 50% 45%,rgba(233,204,146,.25),transparent 70%)"></div>
+   ${mac(sh(S[0],'desk'),'left:50%;top:10%;transform:translateX(-50%) perspective(2600px) rotateX(10deg)',1000)}
+   <div style="position:absolute;left:12%;right:12%;top:68%;height:120px;background:radial-gradient(closest-side,rgba(233,204,146,.25),transparent);filter:blur(20px)"></div>
+   ${phone(sh(S[0],'phone2'),'right:8%;bottom:0%;transform:rotate(6deg)',280)}`,
+ prices:()=>`<div class="board">${[['Essential','صفحة هبوط','499'],['Signature','موقع تعريفي','999'],['Prestige','موقع أعمال','1,999',1],['Commerce','متجر إلكتروني','2,499','من'],['Bespoke','نظام مخصص','3,999','من']].map(r=>`<div class="row ${r[3]===1?'feat':''}"><div><b>${r[0]}</b><br><span>${r[1]}</span></div><strong>${r[3]&&r[3]!==1?`<small>${r[3]}</small>`:''}${r[2]}<small>ريال</small></strong></div>`).join('')}</div>`,
+ bigPrice:()=>`<div class="big" style="position:absolute;right:var(--pad);top:4%;font-size:calc(var(--h)*3.6);color:var(--hi)">${A.price}<span style="font-family:Plex;font-size:.22em;color:var(--mut);margin-inline-start:12px">ريال</span></div>
+   ${phone(sh(S[0],'phone'),'left:7%;bottom:2%;transform:rotate(-6deg)',360)}`,
+ checklist:()=>`<ul class="ticks" style="right:var(--pad);left:44%">${A.points.map((p,i)=>`<li><i>✓</i>${p}</li>`).join('')}</ul>${phone(sh(S[0],'phone'),'left:5%;top:50%;transform:translateY(-50%) rotate(-4deg)',330)}`,
+ typo:()=>`${phone(sh(S[0],'phone'),'left:50%;top:8%;transform:translateX(-125%) rotate(-8deg)',300)}${phone(sh(S[2],'phone'),'left:50%;top:8%;transform:translateX(25%) rotate(8deg)',300)}${phone(sh(S[1],'phone'),'left:50%;top:3%;transform:translateX(-50%)',330)}`,
+ bigPhone:()=>`${phone(sh(S[0],P),'left:50%;top:2%;transform:translateX(-50%)',450)}`,
+ wall:()=>`<div style="position:absolute;left:50%;top:50%;width:1500px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;transform:translate(-50%,-50%) scale(var(--dev)) perspective(2400px) rotateX(28deg) rotateZ(-14deg)">${S.map(s=>`<img src="${sh(s,'desk')}" style="width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)">`).join('')}</div>`,
+ trio:()=>`${mac(sh(S[0],'desk'),'left:5%;top:0;transform:rotate(-2deg)',560)}${mac(sh(S[1],'desk'),'right:5%;top:28%;transform:rotate(2deg)',560)}${mac(sh(S[2],'desk'),'left:12%;top:56%;transform:rotate(-1deg)',540)}`,
+ identity:()=>`${['جريء','فاخر','حماسي'].map((t,i)=>`${phone(sh(S[i],'phone'),`left:${[64,36,8][i]}%;top:${[6,14,6][i]}%`,280)}<div class="tagx" style="left:${[64,36,8][i]}%;top:${[2,10,2][i]}%;transform:translateX(calc(140px*var(--dev) - 50%))">${t}</div>`).join('')}`,
+ beforeAfter:()=>`<div style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:calc(420px*var(--dev)*2.164)">
+   <div class="tagx" style="right:10%;top:-56px;background:var(--hi)">بعد</div><div class="tagx" style="left:10%;top:-56px">قبل</div>
+   ${phone(sh(S[0],'phone'),'right:5%;top:0',420)}
+   <div class="phone" style="--w:420px;left:5%;top:0"><div style="width:100%;height:100%;border-radius:calc(var(--w)*var(--dev)*.125);overflow:hidden;background:#fff">${plain(A.kind)}</div></div></div>
+   <div class="tagx" style="left:50%;bottom:0;transform:translateX(-50%);background:rgba(255,255,255,.12);font-weight:500">مثال توضيحي من تصميمنا — مو مشروع حقيقي</div>`,
+ steps:()=>`<ul class="ticks" style="right:var(--pad);left:44%">${A.points.map((p,i)=>`<li><i>${i+1}</i>${p}</li>`).join('')}</ul>${phone(sh(S[0],'phone'),'left:5%;top:50%;transform:translateY(-50%) rotate(-4deg)',330)}`
+};
+function plain(kind){ // deliberately generic "before" page — an illustrative example we drew ourselves
+  const t=kind==='store'?['متجر العطور','عطر رقم 1 — 250 ريال','عطر رقم 2 — 300 ريال','عطر رقم 3 — 199 ريال']:['مطعم','المنيو: بيتزا 45','باستا 38','سلطة 25'];
+  return `<div style="font:16px Arial;color:#222;padding:56px 14px 14px;direction:rtl"><div style="background:#2a62c9;color:#fff;padding:12px;font-size:20px">${t[0]}</div>
+   <div style="height:120px;background:#ccc;margin:12px 0;display:grid;place-items:center;color:#777">صورة</div>
+   ${t.slice(1).map(x=>`<p style="border-bottom:1px solid #ddd;padding:10px 0;margin:0">${x}</p>`).join('')}
+   <p style="margin-top:14px;color:#00e">اتصل بنا</p><p style="color:#999;font-size:12px;margin-top:30px">جميع الحقوق محفوظة</p></div>`;
+}
+function qr(){ // decorative QR-style pattern (not a scannable code)
+  let s='',r=n=>{let x=Math.sin(n*99.1)*1e4;return x-Math.floor(x)};
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#2a160c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#F8F1E6"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2a160c"/>`;
+  for(let y=0;y<29;y++)for(let x=0;x<29;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;if(r(x*31+y)>.52)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2a160c"/>`}
+  return s+fin(0,0)+fin(22,0)+fin(0,22);
+}
+const short={story:1,post:1,square:0}[SZ];
+document.getElementById('ad').outerHTML=`<div class="ad grain ${SZ} ${A.theme}">
+ <div class="top"><span class="kick">${A.kick}</span><h1 class="h">${A.h}</h1>${A.sub&&short?`<p class="sub">${A.sub}</p>`:''}</div>
+ <div class="stage">${L[A.layout]()}</div>
+ <div class="bot"><div class="brand"><img src="${light?'logo-dark.svg':'logo.svg'}" alt="elyaweb"><small>@elyaweb</small></div>
+  <span class="cta">${WA}<span>واتساب</span><bdi>0558821176</bdi></span></div>
+ ${/^(1|2|3|5|6|7|8|9|11|12|13|14|15|16|17|22|23|24|25|26|29)$/.test(A.id)?'<div class="disc">نماذج تصميم تجريبية من elyaweb بعلامات خيالية</div>':''}
+</div>`;
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.body.dataset.ready=1);
+</script></body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya — café code window (studio prop, filmed for the idea-to-site clip)</title>
+<!-- Studio prop: a code window that types the café demo's hero (shortened, as in the demo), on the page clock. Never shipped. -->
+<style>
+@font-face{font-family:"CodeAr";src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0c0910;color:#e9e4ef;font:21px/34px "CodeAr","DejaVu Sans Mono",monospace;overflow:hidden}
+.bar{height:46px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#120e18;border-bottom:1px solid #241c2e}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3145}
+.tab{margin-inline-start:14px;padding:0 16px;height:46px;display:flex;align-items:center;font-size:15px;color:#8d8498}
+.tab.on{color:#f3eef8;border-bottom:2px solid #d6c4e5;background:#171220}
+.bar b{margin-inline-start:auto;font:500 14px/1 "DejaVu Sans",sans-serif;color:#8d8498;letter-spacing:.04em}
+.bar b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ddc9a;margin-inline-end:8px}
+.main{height:calc(100% - 46px)}
+pre{font:inherit;padding:20px 0 0;counter-reset:l;white-space:pre;overflow:hidden}
+pre span.l{display:block;padding-inline-start:70px;position:relative;min-height:34px}
+pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:44px;text-align:right;color:#4a4156}
+pre span.l.cur{background:rgba(214,196,229,.07)}
+.k{color:#b79bff}.t{color:#f0a8c0}.s{color:#e9cf9a}.n{color:#f0a8c0}.c{color:#7c748a}.f{color:#9fd3ff}
+.caret{display:inline-block;width:11px;height:25px;background:#d6c4e5;vertical-align:-4px;margin-inline-start:1px}
+.pv{position:relative;background:#08060b;border-inline-start:1px solid #241c2e}
+.pv canvas{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);border-radius:14px;background:#000}
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><i></i><span class="tab on">cafe.jsx</span><span class="tab">beans.jsx</span><b>LIVE PREVIEW</b></div>
+<div class="main"><pre id="code"></pre></div>
+<script>
+const SRC = `// cafe.jsx — حبّة · قهوة مختصة
+const theme = {
+  blue: '#1f3fbf',
+  sun:  '#ffc94a',
+  bean: '#3a2417',
+};
+
+export function Hero() {
+  return (
+    <section className="hero">
+      <Roast day="الأحد" />
+      <h1>قهوتك محمّصة هذا الأسبوع</h1>
+      <Button to="/menu">اطلب مشروبك</Button>
+    </section>
+  );
+}`;
+const Q = new URLSearchParams(location.search), CPS = +(Q.get('cps') || 70);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const RX = /(\/\/.*$)|('[^']*'|"[^"]*")|\b(const|export|function|return)\b|(<\/?[A-Za-z]+|\/>|>)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\(|=)/gm;
+function paint(line) { let out = '', i = 0, m; RX.lastIndex = 0; while ((m = RX.exec(line))) { out += esc(line.slice(i, m.index)); const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 't' : m[5] ? 'n' : 'f'; out += `<span class="${cls}">${esc(m[0])}</span>`; i = m.index + m[0].length; } return (out + esc(line.slice(i))).replace(/[\u0600-\u06FF][\u0600-\u06FF\s·—]*[\u0600-\u06FF]|[\u0600-\u06FF]/g, (w) => `<bdi>${w}</bdi>`); }
+const code = document.getElementById('code');
+document.fonts.load('21px CodeAr', 'حبّة');
+const t0 = performance.now();
+function frame() {
+  const t = Math.max(0, (performance.now() - t0) / 1000), n = Math.floor(t * CPS), shown = SRC.slice(0, n), lines = shown.split('\n'), done = n >= SRC.length;
+  code.innerHTML = lines.map((l, i) => `<span class="l${i === lines.length - 1 && !done ? ' cur' : ''}">${paint(l)}${i === lines.length - 1 && (done ? Math.floor(t * 2) % 2 === 0 : true) ? '<span class="caret"></span>' : ''}</span>`).join('');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

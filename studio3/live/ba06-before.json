@@ -1,0 +1,2 @@
+{"name": "ba06-before", "url": "/studio3/live/price-ask/", "w": 390, "h": 844, "dpr": 2, "fps": 60, "dur": 7.0, "pre": 0.1, "wait": 1500, "settle": 0.5, "bar": 58, "cursor": false,
+ "scroll": [[0, 0], [1.2, 0], [3.2, 260, "sine"], [7.0, 300, "sine"]]}

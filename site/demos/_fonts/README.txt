@@ -1,0 +1,23 @@
+Fonts from Fontsource (Google Fonts), all SIL Open Font License 1.1 — free for commercial use, self-hosted.
+lalezar
+reem-kufi
+lemonada
+markazi-text
+baloo-bhaijaan-2
+aref-ruqaa
+marhey
+rubik
+amiri
+italiana
+el-messiri
+tajawal
+noto-kufi-arabic
+almarai
+fraunces
+readex-pro
+noto-naskh-arabic
+bodoni-moda
+changa
+cairo
+alexandria
+vazirmatn

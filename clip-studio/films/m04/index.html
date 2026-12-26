@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Al;src:local('Alexandria');font-weight:100 900}
+@font-face{font-family:Marhey;src:url(fonts/marhey-arabic-600-normal.woff2)}@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2)}@font-face{font-family:Baloo;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0410}
+body{font-family:Al,Alexandria;color:#f8f6f1;position:relative}
+.full{position:absolute;inset:0;overflow:hidden}.abs{position:absolute}.ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.25}
+#cam{perspective:2100px;perspective-origin:50% 50%}#w{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.c{position:absolute;width:300px;height:533px;border-radius:16px;background-size:cover;background-position:top;box-shadow:0 10px 26px rgba(20,24,34,.22);will-change:transform}
+.c.d{box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.sc{position:absolute;top:0;bottom:0;left:0}#dk{width:1500px;background:linear-gradient(90deg,#07080e 0,#07080e 86%,rgba(7,8,14,.90) 95%,rgba(20,26,40,.62) 100%)}
+#bar{--g:190,232,255;width:0}#bar.red{--g:255,70,52}#bar i{position:absolute;top:0;bottom:0;display:block}
+#bar .a{left:0;width:620px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(var(--g),.62) 14%,rgba(var(--g),.22) 48%,rgba(var(--g),0));mix-blend-mode:normal}
+#bar .b{left:-330px;width:330px;background:linear-gradient(270deg,rgba(var(--g),.55),rgba(var(--g),.14) 40%,rgba(var(--g),0))}
+#bar .c1{left:-11px;width:22px;background:#fff;box-shadow:0 0 34px 10px rgba(var(--g),1),0 0 120px 40px rgba(var(--g),.75)}
+</style><body>
+<div id="bg0" class="full" style="background:radial-gradient(circle at 50% 46%,#e9ebef,#cfd3da)"></div>
+<div id="bg1" class="full" style="background:radial-gradient(circle at 50% 46%,#2a1240,#0a0410 70%)"></div>
+<div id="cam" class="full"><div id="w"></div></div>
+<div id="stamp" class="abs" style="left:50px;top:640px;width:980px"><img src="img/stamp.png" style="width:980px;display:block"></div>
+<div id="scr" class="full"></div>
+<div id="top" class="abs" style="left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(9,3,16,.97),rgba(9,3,16,.93) 52%,rgba(9,3,16,.55) 78%,rgba(9,3,16,0))"></div><div id="W" class="full"></div>
+<div id="dk" class="sc"></div><div id="bar" class="sc"><i class="a"></i><i class="b"></i><i class="c1"></i></div><div id="F" class="full"><div class="abs" style="inset:0;background:radial-gradient(circle at 50% 42%,rgba(110,58,176,.55),transparent 58%)"></div><img id="logo" class="abs" src="img/logo.svg" style="width:760px;left:160px;top:700px"><div class="ln" id="f1" style="top:950px;font-size:84px;font-weight:300"></div></div>
+<div id="flash" class="full"></div>
+<script src="../mbase.js"></script><script src="film.js"></script></body></html>

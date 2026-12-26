@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مَيْس — صالون نسائي</title>
+<meta name="description" content="نموذج تصميم لصالون نسائي: قائمة خدمات بالأسعار والمدة، حجز موعد بخطوات، وباقات عرايس. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a2545">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/hair-s.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/lemonada.css">
+<link rel="stylesheet" href="../_fonts/vazirmatn.css">
+<style>
+:root{--plum:#4a2545;--lilac:#efe6f2;--coral:#e86f5a;--ink:#2a1828;--mute:#7a6a78;--line:rgba(74,37,69,.14);
+  --kit-bg:#fffafc;--kit-fg:#2a1828;--kit-accent:#4a2545;--kit-accent-fg:#fff;--kit-line:rgba(74,37,69,.14);--kit-font:"Vazirmatn",sans-serif;--kit-radius:28px}
+body{background:#fffafc;color:var(--ink);font:400 16.5px/1.85 "Vazirmatn",sans-serif}
+.wrap{width:min(1220px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Lemonada",sans-serif;font-weight:600;line-height:1.35}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--plum);color:#fff;font-weight:600}
+.btn.c{background:var(--coral)}
+.btn.o{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,250,252,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:76px}
+.logo{font:700 30px/1 "Lemonada";color:var(--plum);display:flex;align-items:baseline;gap:4px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.top nav{display:flex;gap:24px;margin-inline-start:auto}
+.top nav a[aria-current]{color:var(--coral)}
+.bk{position:relative}
+.bk [data-n]{position:absolute;top:-4px;inset-inline-end:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--coral);color:#fff;font-size:12px;line-height:22px;text-align:center}
+@media (max-width:860px){.top nav{display:none}.top .bk{margin-inline-start:auto;min-height:46px;padding:0 18px}}
+.mtab{display:none}
+@media (max-width:860px){.mtab{display:flex;gap:6px;overflow-x:auto;padding:4px 18px 12px;position:sticky;top:76px;z-index:49;background:#fffafc;scrollbar-width:none}.mtab a{flex:none;padding:6px 16px;border-radius:99px;background:var(--lilac);font-size:14px}.mtab a[aria-current]{background:var(--plum);color:#fff}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center;padding-block:30px 70px}
+.hero h1{font-size:clamp(36px,4.8vw,66px);color:var(--plum)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:18px;color:var(--mute);margin:18px 0 26px;max-width:40ch}
+.hero .fr{position:relative;aspect-ratio:4/5}
+.hero .fr img{position:absolute;object-fit:cover}
+.hero .a{inset:0 0 14% 18%;width:82%;height:86%;border-radius:999px 999px 30px 30px}
+.hero .b{width:42%;aspect-ratio:1;bottom:0;inset-inline-end:0;border-radius:50%;border:8px solid #fffafc}
+.hero .tag{position:absolute;top:12%;inset-inline-end:-2%;background:#fff;padding:12px 18px;border-radius:20px;box-shadow:0 20px 40px -20px rgba(74,37,69,.4);font-size:14px;line-height:1.5}
+.hero .tag b{display:block;font:600 16px Lemonada;color:var(--plum)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.quick a{padding:8px 16px;border-radius:99px;background:var(--lilac);font-size:14.5px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero .fr{max-width:440px;width:100%;margin-inline:auto;order:-1}.hero .tag{inset-inline-end:0}}
+.sec{padding-block:clamp(60px,8vw,100px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(28px,3.4vw,42px);color:var(--plum)}
+.sh p{color:var(--mute);max-width:46ch}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{display:grid;gap:12px;text-align:center}
+.cat .im{aspect-ratio:3/4;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--lilac)}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.cat:hover .im img{transform:scale(1.06)}
+.cat .im svg{width:60%;height:100%;margin:auto;display:block;color:var(--plum)}
+.cat b{font:600 17px Lemonada}
+.cat small{color:var(--mute);display:block;margin-top:-10px}
+@media (max-width:860px){.cats{grid-template-columns:repeat(3,1fr)}.cats .cat:nth-child(n+4){display:none}}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps3 div{background:var(--lilac);border-radius:28px;padding:26px;counter-increment:s}
+.steps3 div::before{content:counter(s,arabic-indic);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--plum);color:#fff;font:600 18px Lemonada;margin-bottom:14px}
+.steps3 h3{font-size:19px}
+.steps3 p{color:var(--mute);font-size:15px}
+@media (max-width:860px){.steps3{grid-template-columns:1fr}}
+.bride{display:grid;grid-template-columns:1fr 1fr;background:var(--plum);color:#fff;border-radius:36px;overflow:hidden}
+.bride img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.bride .t{padding:clamp(28px,5vw,60px);display:grid;align-content:center;gap:16px}
+.bride h2{font-size:clamp(28px,3.4vw,42px)}
+.bride p{opacity:.82}
+@media (max-width:860px){.bride{grid-template-columns:1fr}.bride img{min-height:240px}}
+/* services */
+.ph{padding-block:30px 10px}
+.ph h1{font-size:clamp(32px,4vw,52px);color:var(--plum)}
+.ph p{color:var(--mute)}
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px}
+.stabs button{min-height:44px;padding:0 18px;border-radius:99px;background:var(--lilac);font-weight:500}
+.stabs button[aria-selected=true]{background:var(--plum);color:#fff}
+.slay{display:grid;grid-template-columns:1fr 320px;gap:30px;align-items:start;padding-bottom:100px}
+.svc{display:grid;gap:10px}
+.sv{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:24px;background:#fff;border:1.5px solid var(--line);transition:border-color .2s}
+.sv h3{font:600 16.5px Vazirmatn}
+.sv p{color:var(--mute);font-size:14.5px}
+.sv .m{display:flex;gap:14px;font-size:14px;color:var(--mute);margin-top:4px}
+.sv .m b{color:var(--plum);font-weight:700}
+.sv .add{width:46px;height:46px;border-radius:50%;background:var(--lilac);color:var(--plum);display:grid;place-items:center;font-size:22px;transition:background .2s,transform .2s}
+.sv.on{border-color:var(--plum)}
+.sv.on .add{background:var(--plum);color:#fff;transform:rotate(45deg)}
+.sum{position:sticky;top:96px;background:var(--lilac);border-radius:28px;padding:22px;display:grid;gap:12px}
+.sum h3{font-size:18px;color:var(--plum)}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.sum li{display:flex;justify-content:space-between;gap:8px}
+.sum .tt{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-weight:700}
+@media (max-width:900px){.slay{grid-template-columns:1fr}.sum{position:fixed;top:auto;bottom:10px;inset-inline:10px;z-index:55;padding:12px 16px;grid-template-columns:1fr auto;align-items:center;box-shadow:0 20px 40px -10px rgba(74,37,69,.4);background:#fff}.sum h3,.sum ul{display:none}.sum .tt{border:0;padding:0;flex-direction:column;font-size:14px}.sum .btn{min-height:46px}.sum.empty{display:none}}
+/* booking */
+.bk-wrap{display:grid;grid-template-columns:1fr 340px;gap:30px;padding-block:20px 100px;align-items:start}
+.blk{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;margin-bottom:16px}
+.blk h2{font-size:20px;color:var(--plum);display:flex;gap:10px;align-items:center}
+.blk h2 span{width:32px;height:32px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-size:15px}
+.pros{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pro{display:grid;justify-items:center;gap:6px;padding:14px 8px;border-radius:22px;border:1.5px solid var(--line);text-align:center;font-size:14px;line-height:1.4}
+.pro i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:600 20px Lemonada;font-style:normal;color:#fff}
+.pro small{color:var(--mute)}
+.pro[aria-pressed=true]{border-color:var(--plum);background:var(--lilac)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.days button{flex:none;width:68px;padding:10px 0;border-radius:20px;border:1.5px solid var(--line);display:grid;justify-items:center;line-height:1.3;font-size:13px}
+.days button b{font:600 20px Lemonada}
+.days button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.times button{min-height:44px;border-radius:14px;border:1.5px solid var(--line);font-size:14.5px}
+.times button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.fi{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:16px;padding:0 14px;background:#fff;font:400 16px Vazirmatn}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:900px){.bk-wrap{grid-template-columns:1fr}.pros{grid-template-columns:repeat(2,1fr)}}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:100px}
+.tier{border:1.5px solid var(--line);border-radius:30px;padding:28px;display:grid;gap:14px;align-content:start;background:#fff}
+.tier.hi{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tier h3{font-size:22px}
+.tier .p{font:700 34px Lemonada}
+.tier .p small{font:400 15px Vazirmatn;opacity:.7}
+.tier ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
+.tier.hi .btn{background:var(--coral)}
+@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#d9cbd6;padding:50px 0 80px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="ميس، الرئيسية">مَيْس<i></i></a>
+  <nav aria-label="القائمة"><a href="#/services/hair">الخدمات</a><a href="#/bride">العرايس</a><a href="#/book">الحجز</a></nav>
+  <a class="btn bk" href="#/book">احجزي موعد <span data-n hidden></span></a>
+</div></header>
+<nav class="mtab" aria-label="تنقل الجوال" data-kit-hide><a href="#/">الرئيسية</a><a href="#/services/hair">الخدمات</a><a href="#/bride">العرايس</a><a href="#/book">الحجز</a></nav>
+
+<main>
+<section data-view="home">
+  <div class="wrap hero" data-shot="2600">
+    <div>
+      <h1 data-k>وقتك لك،<br>والباقي <em>علينا</em></h1>
+      <p data-k style="--d:.08s">صالون نسائي في حي الروضة بجدة. شعر، مكياج، بشرة وأظافر، بمواعيد مضبوطة وبدون انتظار.</p>
+      <div data-k style="--d:.14s;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/book">احجزي موعدك</a><a class="btn o" href="#/services/hair">شوفي الأسعار</a></div>
+      <div class="quick" data-k style="--d:.2s"><a href="#/services/hair">قص وصبغة</a><a href="#/services/skin">تنظيف بشرة</a><a href="#/services/nails">مناكير</a><a href="#/bride">مكياج عروس</a></div>
+    </div>
+    <div class="fr" data-k style="--d:.1s"><img class="a" src="img/hair-s.webp" alt="شعر طويل مموج بعد التصفيف" width="760" height="1140" fetchpriority="high"><img class="b" src="img/flat-s.webp" alt="فرش وأدوات مكياج" width="760" height="507">
+      <div class="tag"><b>أقرب موعد</b>اليوم ٤:٣٠ م</div></div>
+  </div>
+  <div class="wrap" data-shot>
+    <div class="sh" data-k><h2>خدماتنا</h2><a class="btn o" href="#/services/hair">كل الخدمات</a></div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><h2>الحجز بثلاث خطوات</h2></div>
+    <div class="steps3"><div data-k><h3>اختاري الخدمة</h3><p>كل خدمة مكتوب سعرها ومدتها.</p></div><div data-k style="--d:.06s"><h3>اختاري المختصة والوقت</h3><p>تشوفين الأوقات المتاحة فعليًا.</p></div><div data-k style="--d:.12s"><h3>تأكيد برسالة</h3><p>يوصلك تذكير قبل الموعد بساعتين.</p></div></div>
+  </div>
+  <div class="wrap" data-shot><div class="bride" data-k>
+    <img src="img/makeup-s.webp" alt="فنانة مكياج تضع أحمر الشفاه" loading="lazy" width="760" height="507">
+    <div class="t"><h2>يوم عرسك يبدأ عندنا</h2><p>باقات عرايس تشمل التجربة المسبقة، الشعر، المكياج، والعناية بالبشرة قبل الزواج.</p><div><a class="btn c" href="#/bride">باقات العرايس</a></div></div>
+  </div></div>
+  <div style="height:90px"></div>
+</section>
+
+<section data-view="services" data-title="الخدمات">
+  <div class="wrap ph"><h1>الخدمات والأسعار</h1><p>الأسعار شاملة الضريبة. اختاري أكثر من خدمة واحجزيها مرة وحدة.</p>
+    <div class="stabs" role="tablist" aria-label="الأقسام" id="stabs"></div></div>
+  <div class="wrap slay">
+    <div class="svc" id="svc" data-shot="2400" role="tabpanel"></div>
+    <aside class="sum" id="sum" aria-live="polite"><h3>اختياراتك</h3><ul id="suml"></ul><div class="tt"><span id="sumd"></span><span id="sump"></span></div><a class="btn" href="#/book">كملي الحجز</a></aside>
+  </div>
+</section>
+
+<section data-view="book" data-title="الحجز">
+  <div class="wrap ph"><h1>احجزي موعدك</h1><p>الحجز مجاني، والإلغاء متاح قبل الموعد بـ٦ ساعات.</p></div>
+  <form class="wrap bk-wrap" id="bf" data-demo="book" data-shot="3000">
+    <div>
+      <div class="blk"><h2><span>١</span>الخدمات</h2><div id="bsv"></div></div>
+      <div class="blk"><h2><span>٢</span>المختصة</h2><div class="pros" id="pros" role="group" aria-label="المختصة"></div></div>
+      <div class="blk"><h2><span>٣</span>اليوم والوقت</h2><div class="days" id="days" role="group" aria-label="اليوم"></div><div class="times" id="times" role="group" aria-label="الوقت"></div></div>
+      <div class="blk"><h2><span>٤</span>بياناتك</h2><div class="two"><input class="fi" name="n" required placeholder="الاسم" aria-label="الاسم" autocomplete="name"><input class="fi" name="ph" required placeholder="05xxxxxxxx" inputmode="tel" aria-label="رقم الجوال" autocomplete="tel"></div><textarea class="fi" name="note" rows="2" style="padding:12px 14px" placeholder="ملاحظة (اختياري)" aria-label="ملاحظة"></textarea></div>
+    </div>
+    <aside class="sum" style="position:sticky;bottom:auto;inset:auto;box-shadow:none;background:var(--lilac);display:grid;grid-template-columns:1fr"><h3 style="display:block">ملخص الموعد</h3><ul id="bsum" style="display:grid"></ul><div class="tt" style="flex-direction:row;border-top:1px solid var(--line);padding-top:10px"><span>الإجمالي</span><span id="btot"></span></div><button class="btn" type="submit">تأكيد الحجز</button><small style="color:var(--mute)">الدفع في الصالون. نموذج عرض، ما يتم حجز فعلي.</small></aside>
+  </form>
+</section>
+
+<section data-view="bride" data-title="العرايس">
+  <div class="wrap ph" style="padding-bottom:30px"><h1>باقات العرايس</h1><p>كل الباقات تشمل جلسة تجربة قبل الزواج بأسبوعين.</p></div>
+  <div class="wrap tiers" id="tiers" data-shot="2000"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">مَيْس<i></i></span><p style="margin-top:10px">صالون خيالي ضمن نماذج تصميم elyaweb. الأسعار للعرض.</p></div><div>السبت – الخميس · ١٠ ص – ١٠ م<br>الجمعة · ٤ م – ١١ م</div></div></footer>
+
+<script>window.KIT={id:'salon',name:'مَيْس',tag:'صالون نسائي: خدمات بالأسعار والمدة، حجز بخطوات، باقات عرايس',cart:false,tour:['#/','#/services/hair','#/book'],forms:{}};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const dur = m => m >= 60 ? `${ar(Math.floor(m/60))} س${m%60 ? ' و' + ar(m%60) + ' د' : ''}` : `${ar(m)} د`;
+const nails = '<svg viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 130V60a10 10 0 0120 0v-8a10 10 0 0120 0v78"/><rect x="34" y="52" width="12" height="16" rx="6" fill="#e86f5a" stroke="none"/><rect x="54" y="44" width="12" height="16" rx="6" fill="#e86f5a" stroke="none"/></svg>';
+const C = {
+ hair:{n:'الشعر',img:'hair',s:[['قص وتشذيب',45,120,'قص مع غسيل وتجفيف.'],['سشوار',40,90,'تصفيف ناعم أو مموج.'],['صبغة كاملة',120,380,'صبغة بلون واحد من الجذور للأطراف.'],['هايلايت / بالياج',180,650,'تفتيح تدريجي بمظهر طبيعي.'],['بروتين وكيراتين',150,700,'للشعر المجعد والتالف، يدوم ٣ أشهر.']]},
+ makeup:{n:'المكياج',img:'makeup',s:[['مكياج سهرة',60,350,'مكياج كامل مع رموش.'],['مكياج ناعم',45,250,'لوك طبيعي للمناسبات الصغيرة.'],['رسم حواجب',20,60,'تحديد وتشكيل بالخيط.']]},
+ skin:{n:'البشرة',img:'facial',s:[['تنظيف بشرة عميق',75,320,'تنظيف، تقشير، ماسك، وترطيب.'],['هيدرافيشل',60,450,'نضارة فورية وترطيب عميق.'],['ماسك ذهبي',40,180,'ماسك مهدئ قبل المناسبات.']]},
+ nails:{n:'الأظافر',svg:nails,s:[['مناكير',40,90,'تنظيف وتشكيل مع طلاء عادي.'],['باديكير',50,120,'عناية بالقدم مع مساج.'],['جل',60,160,'طلاء جل يدوم ٣ أسابيع.']]},
+ tools:{n:'باقات',img:'brushes',s:[['باقة الجمعة',120,420,'سشوار + مكياج ناعم + مناكير.'],['باقة الدلع',180,690,'تنظيف بشرة + بروتين + باديكير.']]},
+};
+const sel = new Map(JSON.parse(sessionStorage.getItem('salon-sel') || '[]'));
+const save = () => { sessionStorage.setItem('salon-sel', JSON.stringify([...sel])); const n = D.querySelector('.bk [data-n]'); n.hidden = !sel.size; n.textContent = ar(sel.size); };
+const tot = () => [...sel.values()].reduce((a,s) => [a[0]+s[1], a[1]+s[2]], [0,0]);
+$('#cats').innerHTML = Object.entries(C).map(([k,c]) => `<a class="cat" href="#/services/${k}" data-k><div class="im">${c.img ? `<img src="img/${c.img}-s.webp" alt="" loading="lazy" width="760" height="1000">` : c.svg}</div><b>${c.n}</b><small>من ${ar(Math.min(...c.s.map(s => s[2])))} ر.س</small></a>`).join('');
+let cur = 'hair';
+function services(k){
+  if (C[k]) cur = k;
+  $('#stabs').innerHTML = Object.entries(C).map(([k,c]) => `<button type="button" role="tab" aria-selected="${k===cur}" data-c="${k}">${c.n}</button>`).join('');
+  $('#svc').innerHTML = C[cur].s.map((s,i) => { const id = cur + i, on = sel.has(id); return `<div class="sv ${on?'on':''}"><div><h3>${s[0]}</h3><p>${s[3]}</p><div class="m"><b>${ar(s[2])} ر.س</b><span>${dur(s[1])}</span></div></div><button class="add" type="button" data-s="${id}" aria-pressed="${on}" aria-label="${on?'شيلي':'أضيفي'} ${s[0]}">+</button></div>`; }).join('');
+  summary();
+}
+function summary(){
+  const [m,p] = tot();
+  $('#suml').innerHTML = sel.size ? [...sel.values()].map(s => `<li><span>${s[0]}</span><span>${ar(s[2])}</span></li>`).join('') : '<li style="color:var(--mute)">ما اخترتي شي للحين</li>';
+  $('#sumd').textContent = sel.size ? `${ar(sel.size)} خدمات · ${dur(m)}` : 'المدة';
+  $('#sump').textContent = ar(p) + ' ر.س';
+  $('#sum').classList.toggle('empty', !sel.size);
+}
+$('#stabs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) location.hash = '#/services/' + b.dataset.c; });
+$('#svc').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const id = b.dataset.s, s = C[id.replace(/\d+$/,'')].s[+id.match(/\d+$/)[0]]; sel.has(id) ? sel.delete(id) : sel.set(id, s); save(); services(); });
+/* booking */
+const PROS = [['أي مختصة','أقرب وقت','#c9b8c7'],['هيا','شعر وصبغات','#4a2545'],['لمى','مكياج','#e86f5a'],['جود','بشرة وأظافر','#8a6a3a']];
+let pro = 0, day = 0, time = '';
+const dn = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+$('#pros').innerHTML = PROS.map((p,i) => `<button class="pro" type="button" data-p="${i}" aria-pressed="${!i}"><i style="background:${p[2]}">${i ? p[0][0] : '★'}</i><b>${p[0]}</b><small>${p[1]}</small></button>`).join('');
+function days(){ const t = new Date(); $('#days').innerHTML = Array.from({length:10}, (_,i) => { const d = new Date(t); d.setDate(t.getDate()+i); return `<button type="button" data-d="${i}" aria-pressed="${i===day}"><span>${i ? i === 1 ? 'بكرة' : dn[d.getDay()] : 'اليوم'}</span><b>${ar(d.getDate())}</b></button>`; }).join(''); }
+function times(){ const sl = ['١٠:٠٠ ص','١١:٠٠ ص','١٢:٣٠ م','٢:٠٠ م','٣:٣٠ م','٤:٣٠ م','٦:٠٠ م','٧:٣٠ م','٩:٠٠ م']; $('#times').innerHTML = sl.map((s,i) => { const busy = ((i * 7 + day * 3 + pro * 5) % 4 === 0) || (day === 0 && i < 4); if (busy && time === s) time = ''; return `<button type="button" ${busy ? 'disabled aria-label="' + s + ' محجوز"' : ''} aria-pressed="${time === s}">${s}</button>`; }).join(''); }
+function bsum(){
+  const [m,p] = tot();
+  $('#bsv').innerHTML = sel.size ? `<ul style="margin:0;padding-inline-start:18px">${[...sel.values()].map(s => `<li>${s[0]} · ${dur(s[1])}</li>`).join('')}</ul><a href="#/services/hair" style="color:var(--coral);font-weight:600">عدّلي الخدمات</a>` : `<p style="color:var(--mute)">ما اخترتي خدمة. <a href="#/services/hair" style="color:var(--coral);font-weight:600">اختاري من القائمة</a></p>`;
+  const d = $('#days [aria-pressed=true]');
+  $('#bsum').innerHTML = `<li><span>الخدمات</span><span>${ar(sel.size)}</span></li><li><span>المدة</span><span>${dur(m)}</span></li><li><span>المختصة</span><span>${PROS[pro][0]}</span></li><li><span>الموعد</span><span>${d ? d.textContent.replace(/(\D+)(\S+)$/,'$1 $2') : ''}${time ? ' · ' + time : ''}</span></li>`;
+  $('#btot').textContent = ar(p) + ' ر.س';
+}
+$('#pros').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pro = +b.dataset.p; $('#pros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); times(); bsum(); });
+$('#days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; day = +b.dataset.d; days(); times(); bsum(); });
+$('#times').addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (!b) return; time = b.textContent; times(); bsum(); });
+KIT.forms.book = () => { if (!sel.size) return Kit.toast('اختاري خدمة وحدة على الأقل'); if (!time) return Kit.toast('اختاري الوقت'); Kit.modal(`<h3>انحجز موعدك</h3><p>${PROS[pro][0]} · ${time}</p><p style="color:var(--mute)">هذا نموذج عرض. في الموقع الحقيقي توصلك رسالة تأكيد وتذكير.</p><button class="kit-btn" type="button" data-close>تمام</button>`, {label:'تم الحجز'}); };
+/* bride */
+$('#tiers').innerHTML = [['ناعمة',1800,['جلسة تجربة','مكياج العروس','تسريحة','رموش']],['مَيْس',3200,['جلسة تجربة','مكياج وتسريحة','تنظيف بشرة قبل الزواج','مناكير وباديكير','مرافقة في القاعة ساعتين'],1],['الملكية',5200,['كل ما في باقة مَيْس','بروتين للشعر','٣ جلسات بشرة','مكياج للأم والأخت','مرافقة طوال الحفل']]].map(t => `<div class="tier ${t[3]?'hi':''}" data-k><h3>${t[0]}</h3><div class="p">${ar(t[1])} <small>ر.س</small></div><ul>${t[2].map(x => `<li>${x}</li>`).join('')}</ul><button class="btn ${t[3]?'':'o'}" type="button" data-tier="${t[0]}">اطلبي موعد استشارة</button></div>`).join('');
+$('#tiers').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (b) Kit.toast(`انطلب موعد استشارة لباقة ${b.dataset.tier} (نموذج)`); });
+save(); days(); times();
+Kit.on('route', (v, p) => { if (v === 'services') services(p[0]); if (v === 'book') { times(); bsum(); } });
+})();
+</script>
+</body>
+</html>

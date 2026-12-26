@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya — coffee steam from zero (studio prop, filmed for a clip)</title>
+<!-- Studio prop: the steam CSS of the café example ("قهوة اليوم" on /demos/cafe/) typed on a fixed schedule; the preview below takes
+     each step once its lines are written. go() starts the clock (the filming script calls it at 0 s). Never shipped. -->
+<style>
+@font-face{font-family:"CodeAr";src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(/site/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0c0910;color:#e9e4ef;font:24px/38px "CodeAr","DejaVu Sans Mono",monospace;overflow:hidden}
+.bar{height:58px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#120e18;border-bottom:1px solid #241c2e}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3145}
+.tab{margin-inline-start:14px;padding:0 16px;height:58px;display:flex;align-items:center;font-size:18px;color:#8d8498}
+.tab.on{color:#f3eef8;border-bottom:2px solid #d6c4e5;background:#171220}
+.bar b{margin-inline-start:auto;font:500 16px/1 "DejaVu Sans",sans-serif;color:#8d8498;letter-spacing:.04em}
+.bar b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#7ddc9a;margin-inline-end:8px}
+.main{display:grid;grid-template-rows:520px 1fr;height:calc(100% - 58px)}
+pre{font:inherit;padding:24px 0 0;white-space:pre;overflow:hidden;counter-reset:l}
+pre span.l{display:block;padding-inline-start:66px;position:relative;min-height:38px}
+pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:46px;text-align:right;color:#4a4156}
+pre span.l.cur{background:rgba(214,196,229,.07)}
+.k{color:#b79bff}.s{color:#e9cf9a}.n{color:#f0a8c0}.c{color:#7c748a}.f{color:#9fd3ff}
+.caret{display:inline-block;width:12px;height:28px;background:#d6c4e5;vertical-align:-6px;margin-inline-start:1px}
+.pv{position:relative;background:#08060b;border-top:1px solid #241c2e;display:grid;place-items:center}
+.cup{position:relative;width:500px;aspect-ratio:4/5;border-radius:34px;overflow:hidden;background:#6b4a33;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.cup img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.tag{position:absolute;top:18px;font:600 17px/1 Plex;padding:8px 14px;border-radius:999px;direction:rtl}
+.tag.ex{left:18px;background:rgba(20,10,4,.72);color:#fff8ef}
+.tag.td{right:18px;background:#ffc94a;color:#141a33}
+/* the steam, as in the café example; before each step is typed it is missing */
+.steam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:filter .45s,opacity .6s}
+.steam path{fill:none;stroke:#fff;stroke-width:4.2;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .6s ease-out,opacity .2s}
+.steam.s1 path:nth-child(1),.steam.s4 path{opacity:1;stroke-dashoffset:0}
+.steam.s2{filter:blur(5px)}
+.steam.s3 path:nth-child(1),.steam.s4 path{animation:rise 3.6s ease-in-out infinite}
+.steam.s3 path:nth-child(1){animation-delay:-1.1s}   /* the first wisp starts mid-rise, so the change shows at once */
+.steam.s4 path:nth-child(2){animation-delay:-1.2s}
+.steam.s4 path:nth-child(3){animation-delay:-2.4s}
+.steam.s5{opacity:.6}
+@keyframes rise{0%{opacity:0;transform:translateY(8%) scale(.9,.8)}30%{opacity:1}75%{opacity:.55}100%{opacity:0;transform:translateY(-14%) scale(1.15,1.1)}}
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><i></i><span class="tab on">steam.css</span><span class="tab">index.html</span><b>LIVE PREVIEW</b></div>
+<div class="main"><pre id="code"></pre><div class="pv"><div class="cup"><img src="/site/demos/cafe/img/black-s.webp" alt=""><span class="tag ex">مثال</span><span class="tag td">قهوة اليوم</span>
+  <svg class="steam" id="st" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M43 62c-6-8 6-13 0-21s6-13 0-21s5-10 0-14"/><path pathLength="100" d="M51 60c6-8-6-13 0-21s-6-13 0-21s-5-10 0-14"/><path pathLength="100" d="M59 62c-6-8 6-13 0-21s6-13 0-21s5-10 0-14"/></svg></div></div></div>
+<script>
+// [text, typed from s, typed until s, step class added once it is typed (at "until" + 0.15 s)]
+const PARTS = [
+  ['/* بخار القهوة — من الصفر */\n.steam path {\n  stroke: #fff;\n  stroke-width: 4;\n}\n', 0.0, 1.0, 's1'],
+  ['.steam { filter: blur(5px); }\n', 2.0, 2.65, 's2'],
+  ['.steam path {\n  animation: rise 3.6s infinite;\n}\n', 3.25, 3.95, 's3'],
+  ['path:nth-child(2) { animation-delay: -1.2s }\npath:nth-child(3) { animation-delay: -2.4s }\n', 4.3, 5.15, 's4'],
+  ['.steam { opacity: .6; }', 5.75, 6.2, 's5'],
+];
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const RX = /(\/\*.*?\*\/)|(#[0-9a-f]{3,8}\b)|(\.[a-z-]+(?::[a-z-]+\(\d\))?|path(?::[a-z-]+\(\d\))?)(?=\s*\{)|(-?\b\d*\.?\d+(?:px|s)?)\b|\b([a-z-]+)(?=:)/gm;
+function paint(line) { let out = '', i = 0, m; RX.lastIndex = 0; while ((m = RX.exec(line))) { if (!m[0]) { RX.lastIndex++; continue; } out += esc(line.slice(i, m.index)); const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="${cls}">${esc(m[0])}</span>`; i = m.index + m[0].length; } return out + esc(line.slice(i)); }
+const code = document.getElementById('code'), st = document.getElementById('st'); let t0 = null;
+function typed(t) { let s = ''; for (const [txt, a, b] of PARTS) { if (t >= b) s += txt; else { if (t > a) s += txt.slice(0, Math.floor(txt.length * (t - a) / (b - a))); break; } } return s; }
+function frame() {
+  const t = t0 === null ? -1 : (performance.now() - t0) / 1000, shown = typed(t), lines = shown.split('\n'), done = shown.length === PARTS.map((p) => p[0]).join('').length;
+  code.innerHTML = lines.map((l, i) => `<span class="l${i === lines.length - 1 && !done ? ' cur' : ''}">${paint(l)}${i === lines.length - 1 && (done ? Math.floor(t * 2) % 2 === 0 : true) ? '<span class="caret"></span>' : ''}</span>`).join('');
+  st.setAttribute('class', ['steam', ...PARTS.filter((p) => t >= p[2] + 0.15).map((p) => p[3])].join(' '));
+  requestAnimationFrame(frame);
+}
+window.go = () => { t0 = performance.now(); };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

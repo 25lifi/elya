@@ -1,0 +1,5 @@
+{"name": "cafe-dark", "url": "/demos/cafe/?hq=1", "w": 390, "h": 844, "dpr": 2, "fps": 60, "dur": 9.8, "pre": 0.1, "wait": 3200, "settle": 1.2, "bar": 58, "scheme0": "light",
+ "css": ".kit-fab{display:none!important}",
+ "scroll": [[0, 0], [1.6, 0], [4.4, 900, "sine"], [4.8, 900], [6.8, 1900, "sine"], [7.2, 1900], [9.8, 2250, "sine"]],
+ "swipes": [[1.6, 2.4, 0.6, 0.74, 0.42], [4.8, 5.6, 0.6, 0.74, 0.42]],
+ "scheme": [[0.95, "dark"], [7.25, "light"]]}

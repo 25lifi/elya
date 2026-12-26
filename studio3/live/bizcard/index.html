@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>elyaweb — a business card for the salon example (studio prop, cut into layers for a clip)</title>
+<!-- Studio prop: the business card of the fictional salon «مَيْس» (the /demos/salon/ example), drawn once so a clip can cut it into
+     its parts (logo, colours, services, WhatsApp) and fly each part into its place on the site. Never shipped. -->
+<style>
+@font-face{font-family:Lemonada;src:url(/site/demos/_fonts/lemonada-arabic-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Vazir;src:url(/site/demos/_fonts/vazirmatn-arabic-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Vazir;src:url(/site/demos/_fonts/vazirmatn-arabic-700-normal.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+body{padding:40px;font:500 17px/1.5 Vazir,sans-serif;color:#2a1828}
+.card{position:relative;width:600px;height:340px;border-radius:24px;background:#efe6f2;overflow:hidden}
+.card::before{content:"";position:absolute;left:-120px;bottom:-150px;width:340px;height:340px;border-radius:50%;background:#4a2545}
+.card::after{content:"";position:absolute;left:150px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:#e86f5a;opacity:.9}
+.p{position:absolute;background:#efe6f2;border-radius:16px;padding:6px 12px}
+#logo{top:34px;right:34px;font:600 62px/1.25 Lemonada;color:#4a2545;padding:0 14px 6px}
+#logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e86f5a;margin-inline-start:6px;vertical-align:4px}
+#tag{top:128px;right:44px;color:#7a6a78;font-size:17px;background:none;padding:0}
+#svc{top:186px;right:34px;font-weight:700;font-size:18px;color:#2a1828}
+#svc span{color:#e86f5a;padding:0 6px}
+#wa{top:250px;right:34px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#4a2545}
+#wa b{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+#dots{top:36px;left:34px;display:flex;gap:10px;padding:10px 12px}
+#dots i{width:30px;height:30px;border-radius:50%}
+/* cut mode: one part alone on a transparent page, or the card without its parts */
+body.solo .card{background:transparent}body.solo .card::before,body.solo .card::after,body.solo .p{visibility:hidden}body.solo .p.on{visibility:visible}
+body.base .p:not(#tag){visibility:hidden}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="p" id="logo">مَيْس<i></i></div>
+  <div class="p" id="tag">صالون نسائي · جدة</div>
+  <div class="p" id="dots"><i style="background:#4a2545"></i><i style="background:#e86f5a"></i><i style="background:#fff;box-shadow:inset 0 0 0 2px #d8c8de"></i></div>
+  <div class="p" id="svc">شعر<span>·</span>مكياج<span>·</span>بشرة<span>·</span>أظافر</div>
+  <div class="p" id="wa"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></b>احجزي عبر واتساب</div>
+</div>
+</body>
+</html>

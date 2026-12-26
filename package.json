@@ -1,0 +1,19 @@
+{
+  "name": "elya-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Élya digital design studio — static bilingual website and demo gallery",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "brand": "node tools/brand.js",
+    "test": "node tests/run.js",
+    "serve": "python3 -m http.server -d site 8080",
+    "zip": "mkdir -p dist && cd site && rm -f ../dist/elya-site.zip && zip -qr ../dist/elya-site.zip . -x '.*'",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.0.0"
+  },
+  "license": "UNLICENSED"
+}

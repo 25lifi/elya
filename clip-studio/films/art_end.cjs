@@ -1,0 +1,5 @@
+// the closing picture for a phone's screen: the logo and @elyaweb.  node films/art_end.cjs out.png "#background" "#logo" "#handle" [height for 390 wide] [logo width]
+const { chromium } = require('playwright'); const fs = require('fs'); const [out, bg, lc, hc, VH = '858', LW = '318'] = process.argv.slice(2); const G = JSON.parse(fs.readFileSync(__dirname + '/art/logo.json'));
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: +VH }, deviceScaleFactor: 4 });
+  await p.setContent(`<style>*{margin:0}body{background:${bg};height:${VH}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font:600 27px Alexandria;color:${hc}}</style><svg viewBox="0 0 ${G.w} ${G.h}" width="${LW}">${G.shapes.map(s => `<path fill="${lc}" fill-rule="evenodd" d="${[s.pts, ...s.holes].map(l => 'M' + l.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('')}"/>`).join('')}</svg><div>@elyaweb</div>`);
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); await p.screenshot({ path: out }); await b.close(); })();

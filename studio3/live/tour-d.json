@@ -1,0 +1,4 @@
+{"name": "tour-d", "url": "/?hq", "w": 1024, "h": 576, "dpr": 1.5, "fps": 60, "dur": 25.4, "pre": 0.1, "wait": 2600, "settle": 1.2, "desktop": true, "cur0": [0.6, 0.8],
+ "scroll": [[0, 0], [2.6, 0], [4.0, "sel:#w-dar+0", "sine"], [4.4, "sel:#w-dar+0"], [8.6, "sel:#w-dar+1150", "sine"], [10.0, "sel:#w-athar+0", "sine"], [10.4, "sel:#w-athar+0"], [14.6, "sel:#w-athar+1150", "sine"], [16.2, "sel:.say-t@0.55", "sine"], [18.2, "sel:.say-t@0.18", "sine"], [19.8, "sel:#offer-rows@0.2", "sine"], [21.8, "sel:#offer-rows@0.2"], [23.4, "sel:.end-t@0.3", "sine"], [25.4, "sel:.end-t@0.3"]],
+ "ptr": [[1.0, 0.3, 0.42], [2.3, 0.52, 0.6], [9.4, 0.5, 0.6], [15.4, 0.48, 0.6], [20.5, 0.72, 0.4, 0.5], [21.0, 0.66, 0.58, 0.4], [21.6, 0.7, 0.78, 0.4], [23.2, 0.5, 0.5]],
+ "taps": [[5.4, "[data-sofa=navy]"], [6.7, "[data-sofa=pink]", 0.45], [11.4, "[data-scent=rose]"], [12.7, "[data-scent=oud]", 0.45], [24.5, "~.sec.end a.btn.ghost", 0.7]]}

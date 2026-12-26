@@ -1,0 +1,10 @@
+{"cps": 52, "gap": 0.32, "start": 0.55,
+ "steps": [
+  {"file": "menu.html", "code": "<header class=\"top\">\n  <h1>جمر</h1>\n  <p>مطبخ على الحطب</p>\n</header>", "show": "top"},
+  {"file": "menu.html", "code": "<nav class=\"tabs\">\n  <a>الكل</a> <a>من الحطب</a> <a>الحلى</a>\n</nav>", "show": "tabs"},
+  {"file": "menu.html", "code": "<article class=\"dish\">\n  <img src=\"chicken.webp\">\n  <h3>دجاج على الجمر</h3>\n  <b>٩٥ ر.س</b>\n</article>", "show": "dish"},
+  {"file": "style.css", "code": ".dish {\n  border-radius: 18px;\n  box-shadow: 0 8px 24px #0008;\n}", "show": "round"},
+  {"file": "menu.html", "code": "<!-- more dishes -->\n<article class=\"dish\">…</article>", "show": "more"},
+  {"file": "menu.html", "code": "<a class=\"wa\" href=\"wa.me/…\">\n  اطلب بالواتساب\n</a>", "show": "wa"},
+  {"file": "style.css", "code": ".wa {\n  position: sticky;\n  bottom: 12px;\n}", "show": "sticky"}],
+ "full": 0.5}

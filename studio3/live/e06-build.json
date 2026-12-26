@@ -1,0 +1,1 @@
+{"name": "e06-build", "url": "/demos/burger/", "pre": 1.5, "dur": 8.21, "scroll": [[0, 3950], [9, 3950]], "taps": [[0.844, "#build button.opt:has-text(\"لحمة ثانية\")"], [1.673, "#build button.opt:has-text(\"جبن زيادة\")"], [2.075, "#build button.opt:has-text(\"هالبينو\")"], [4.704, "#build button.opt:has-text(\"طماطم\")"]]}

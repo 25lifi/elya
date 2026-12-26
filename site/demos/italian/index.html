@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لومي — أوستيريا إيطالية</title>
+<meta name="description" content="نموذج تصميم لموقع مطعم إيطالي فاخر: منيو تفاعلي بالصور، حجز طاولة، وقصة المطبخ. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f3b26">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/hero-s.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/el-messiri.css">
+<link rel="stylesheet" href="../_fonts/bodoni-moda.css">
+<link rel="stylesheet" href="../_fonts/tajawal.css">
+<style>
+:root{--olive:#2f3b26;--olive2:#e6e9dc;--red:#9b2f22;--ink:#1f1c18;--mute:#6b665c;--paper:#fff;--stone:#f2f0ea;--line:rgba(31,28,24,.12);
+  --kit-bg:#fff;--kit-fg:#1f1c18;--kit-accent:#9b2f22;--kit-accent-fg:#fff;--kit-line:rgba(31,28,24,.12);--kit-font:"Tajawal",sans-serif;--kit-radius:999px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.8 "Tajawal",sans-serif}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"El Messiri",serif;font-weight:600;line-height:1.3}
+p{margin:0}
+.it{font-family:"Bodoni Moda",serif;font-style:normal;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--red);color:#fff;font-weight:500;transition:background .25s}
+.btn:hover{background:#7d2419}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--olive);color:#eef0e6}
+.top .wrap{display:flex;align-items:center;height:72px;gap:30px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font:500 30px/1 "Bodoni Moda",serif;letter-spacing:.06em}
+.logo span{font:500 14px "El Messiri";opacity:.8}
+.top nav{display:flex;gap:28px;margin-inline-start:auto;font-size:15.5px}
+.top nav a{opacity:.75}.top nav a:hover,.top nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px;background:#eef0e6;color:var(--olive)}
+.mb{display:none;width:44px;height:44px;place-items:center}
+@media (max-width:860px){.top nav{display:none}.mb{display:grid;margin-inline-start:auto}.top .btn{display:none}
+ .top nav.on{display:flex;flex-direction:column;position:absolute;top:72px;inset-inline:0;background:var(--olive);padding:6px 20px 20px;gap:0}
+ .top nav.on a{opacity:1;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:19px}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--stone)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero .t{display:grid;gap:24px}
+.hero .it{font-size:clamp(22px,2.4vw,30px);color:var(--red)}
+.hero h1{font-size:clamp(46px,6vw,88px);line-height:1.15}
+.hero p{color:var(--mute);max-width:40ch;font-size:18px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 34px;margin:12px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.hero dt{font-size:13.5px;color:var(--mute)}.hero dd{margin:0;font-weight:500}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.arch{aspect-ratio:1/1;max-height:62vh;width:100%}.hero dl{grid-template-columns:1fr 1fr 1fr;gap:4px 16px}}
+.band{background:var(--olive);color:#eef0e6;overflow:hidden;white-space:nowrap}
+.band div{display:inline-flex;gap:46px;padding:18px 0;font:400 22px "Bodoni Moda";animation:mq 40s linear infinite}
+.band span{opacity:.85}
+@keyframes mq{to{transform:translateX(50%)}}
+.sec{padding-block:clamp(70px,9vw,130px)}
+.st{text-align:center;max-width:720px;margin:0 auto 54px;display:grid;gap:12px}
+.st .it{color:var(--red);font-size:22px}
+.st h2{font-size:clamp(36px,4.6vw,60px)}
+.st p{color:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trio article{display:grid;gap:14px}
+.trio .arch{aspect-ratio:3/4}
+.trio h3{font-size:25px}
+.trio p{color:var(--mute);font-size:15.5px}
+.trio .pr{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+@media (max-width:860px){.trio{grid-template-columns:1fr}.trio .arch{aspect-ratio:4/3;border-radius:200px 200px 0 0}}
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--stone)}
+.split img{width:100%;height:100%;object-fit:cover;min-height:440px}
+.split .t{padding:clamp(30px,6vw,90px);display:grid;align-content:center;gap:20px}
+.split h2{font-size:clamp(34px,4vw,54px)}
+.split p{color:var(--mute)}
+.split ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.split li{display:flex;gap:12px;align-items:baseline}
+.split li b{font:500 20px "Bodoni Moda";color:var(--red);min-width:34px}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split img{min-height:300px}}
+/* menu */
+.mh{background:var(--olive);color:#eef0e6;padding-block:clamp(50px,7vw,90px) 0;text-align:center}
+.mh .it{font-size:24px;opacity:.85}
+.mh h1{font-size:clamp(50px,8vw,100px)}
+.courses{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:30px}
+.courses button{min-height:52px;padding:0 20px;font-size:16px;border-radius:14px 14px 0 0;color:#dfe3d2}
+.courses button span{display:block;font:400 12.5px "Bodoni Moda";opacity:.7;line-height:1}
+.courses button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.menu{display:grid;grid-template-columns:1fr 420px;gap:60px;padding-block:50px 110px;align-items:start}
+.dishes{display:grid}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:22px 0;border-bottom:1px solid var(--line);text-align:start;width:100%;cursor:pointer;transition:padding .3s}
+.dish:hover,.dish.on{padding-inline-start:14px}
+.dish.on h3{color:var(--red)}
+.dish h3{font-size:22px;transition:color .2s}
+.dish .itn{font:400 15px "Bodoni Moda";color:var(--mute)}
+.dish .p{font:500 19px "Tajawal";grid-row:1/3;grid-column:2;align-self:center}
+.dish p{grid-column:1/-1;color:var(--mute);font-size:15px;margin-top:4px}
+.dish .tg{grid-column:1/-1;display:flex;gap:6px;margin-top:6px}
+.dish .tg span{font-size:12.5px;padding:0 10px;border-radius:99px;background:var(--olive2);color:var(--olive);line-height:24px}
+.prev{position:sticky;top:100px;display:grid;gap:18px}
+.prev .arch{aspect-ratio:4/5}
+.prev .arch img{transition:opacity .35s}
+.prev h3{font-size:26px}
+.prev p{color:var(--mute);font-size:15.5px}
+.prev .row{display:flex;justify-content:space-between;align-items:center}
+.prev .row b{font-size:22px;font-weight:500}
+@media (max-width:960px){.menu{grid-template-columns:1fr}.prev{display:none}}
+.dm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:999px 999px 0 0}
+/* reserve */
+.rv{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px);padding-block:clamp(40px,6vw,80px) 110px;align-items:start}
+.rv .arch{aspect-ratio:3/4;position:sticky;top:100px}
+.rv h1{font-size:clamp(40px,5vw,66px)}
+.rv form{display:grid;gap:26px;margin-top:26px}
+.lbl{font-size:14.5px;color:var(--mute);margin-bottom:10px;display:block}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days label{position:relative}
+.days input{position:absolute;opacity:0;inset:0}
+.days span{display:grid;place-items:center;min-height:68px;border-radius:16px;border:1px solid var(--line);font-size:11.5px;line-height:1.3;text-align:center;cursor:pointer;color:var(--mute)}
+.days span b{font:500 20px "Bodoni Moda";color:var(--ink)}
+.days input:checked+span{background:var(--olive);border-color:var(--olive);color:#dfe3d2}
+.days input:checked+span b{color:#fff}
+.days input:disabled+span{opacity:.35;cursor:not-allowed}
+.days input:focus-visible+span,.times input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times label{position:relative}
+.times input{position:absolute;opacity:0;inset:0}
+.times span{display:inline-grid;place-items:center;min-height:46px;min-width:84px;padding:0 14px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-family:"Bodoni Moda"}
+.times input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+.times input:disabled+span{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inp{display:grid;gap:6px}
+.inp span{font-size:14.5px;color:var(--mute)}
+.inp input,.inp select{min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:#fff;font-size:16px}
+.inp input:focus,.inp select:focus{outline:2px solid var(--olive);outline-offset:1px}
+@media (max-width:860px){.rv{grid-template-columns:1fr}.rv .arch{position:static;aspect-ratio:16/10;border-radius:300px 300px 0 0}.g2{grid-template-columns:1fr}.days span{min-height:60px}}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;padding-block:clamp(40px,6vw,90px)}
+.story p+p{margin-top:16px}
+.story p{color:var(--mute)}
+.story h1{font-size:clamp(40px,5vw,66px);margin-bottom:20px}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+footer{background:var(--olive);color:#dfe3d2;padding:60px 0 90px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 10px;font:500 15px "Tajawal";color:#fff}
+footer a,footer li{display:block;opacity:.8;padding:2px 0;font-size:15px}
+footer ul{list-style:none;padding:0;margin:0}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="لومي، الرئيسية"><b>LUME</b><span>لومي</span></a>
+  <nav id="nav" aria-label="القائمة"><a href="#/">الرئيسية</a><a href="#/menu">المنيو</a><a href="#/story">مطبخنا</a><a href="#/reserve">الحجز</a></nav>
+  <a class="btn" href="#/reserve">احجز طاولة</a>
+  <button class="mb" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></button>
+</div></header>
+
+<main>
+<section data-view="home">
+  <div class="wrap hero" data-shot="2800">
+    <div class="arch" data-k><picture><source media="(max-width:760px)" srcset="img/hero-s.webp"><img src="img/hero.webp" alt="سباغيتي بالمحار مع شريحة ليمون على طاولة خشبية" width="1600" height="2400" fetchpriority="high"></picture></div>
+    <div class="t">
+      <span class="it" data-k>Osteria · Jeddah</span>
+      <h1 data-k style="--d:.08s">باستا تُصنع كل صباح، وفرن حطب لا ينطفئ</h1>
+      <p data-k style="--d:.16s">أوستيريا صغيرة في حي الشاطئ بجدة. نعجن الباستا بأيدينا، ونجيب الطماطم والجبن من جنوب إيطاليا.</p>
+      <div class="row" data-k style="--d:.24s"><a class="btn" href="#/reserve">احجز طاولتك</a><a class="btn o" href="#/menu">شاهد المنيو</a></div>
+      <dl data-k style="--d:.32s"><div><dt>الغداء</dt><dd>١:٠٠ – ٤:٣٠</dd></div><div><dt>العشاء</dt><dd>٧:٠٠ – ١٢:٠٠</dd></div><div><dt>الطاولات</dt><dd>١٨ فقط</dd></div></dl>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true"><div><span>Antipasti</span><span>·</span><span>Primi</span><span>·</span><span>Pizza</span><span>·</span><span>Secondi</span><span>·</span><span>Dolci</span><span>·</span><span>Antipasti</span><span>·</span><span>Primi</span><span>·</span><span>Pizza</span><span>·</span><span>Secondi</span><span>·</span><span>Dolci</span><span>·</span><span>Antipasti</span><span>·</span><span>Primi</span><span>·</span><span>Pizza</span><span>·</span><span>Secondi</span><span>·</span><span>Dolci</span><span>·</span><span>Antipasti</span><span>·</span><span>Primi</span><span>·</span><span>Pizza</span></div></div>
+
+  <div class="wrap sec" data-shot>
+    <div class="st" data-k><span class="it">I classici</span><h2>ثلاثة أطباق يطلبها كل زائر</h2><p>من منيو يتغير مع الموسم، هذي الأطباق ثابتة من أول يوم.</p></div>
+    <div class="trio">
+      <article data-k><a class="arch" href="#/menu/primi"><img src="img/tagliatelle-s.webp" alt="تالياتيلي باللحم في مقلاة" loading="lazy" width="760" height="507"></a><h3>تالياتيلي بالراغو</h3><p>راغو لحم بقري مطهو ٦ ساعات، باستا بيض طازجة، وبارميزان معتق ٢٤ شهر.</p><div class="pr"><span>٩٢ ر.س</span><button class="btn o" style="min-height:42px;padding:0 18px" type="button" data-dish="tagliatelle">التفاصيل</button></div></article>
+      <article data-k style="--d:.08s"><a class="arch" href="#/menu/pizza"><img src="img/pizza-s.webp" alt="بيتزا مارغريتا بالريحان" loading="lazy" width="760" height="507"></a><h3>مارغريتا على الحطب</h3><p>عجينة مختمرة ٤٨ ساعة، طماطم سان مارزانو، موتزاريلا فيور دي لاتي، وريحان.</p><div class="pr"><span>٦٨ ر.س</span><button class="btn o" style="min-height:42px;padding:0 18px" type="button" data-dish="margherita">التفاصيل</button></div></article>
+      <article data-k style="--d:.16s"><a class="arch" href="#/menu/dolci"><img src="img/tiramisu-s.webp" alt="قطعة تيراميسو بالكاكاو" loading="lazy" width="760" height="1140"></a><h3>تيراميسو البيت</h3><p>ماسكاربوني، إسبريسو من محمصة محلية، وبسكويت سافوياردي نخبزه بأنفسنا.</p><div class="pr"><span>٤٦ ر.س</span><button class="btn o" style="min-height:42px;padding:0 18px" type="button" data-dish="tiramisu">التفاصيل</button></div></article>
+    </div>
+  </div>
+
+  <div class="split" data-shot>
+    <img src="img/fresh.webp" alt="باستا طازجة مع طماطم وثوم وفطر" loading="lazy" width="1600" height="1067" data-k>
+    <div class="t" data-k>
+      <span class="it" style="color:var(--red);font-size:22px">Fatto a mano</span>
+      <h2>من العجين إلى الطاولة في ساعات</h2>
+      <p>كل صباح الساعة ٧ يبدأ المطبخ بعجن الباستا. ما نستخدم باستا مجففة إلا في طبق واحد، ونقولك عنه.</p>
+      <ul><li><b>48</b>ساعة تخمير لعجينة البيتزا</li><li><b>9</b>أنواع باستا طازجة في الأسبوع</li><li><b>420°</b>حرارة فرن الحطب</li></ul>
+    </div>
+  </div>
+</section>
+
+<section data-view="menu" data-title="المنيو">
+  <div class="mh"><div class="wrap"><span class="it">Il Menù</span><h1>المنيو</h1><div class="courses" id="courses" role="group" aria-label="أقسام المنيو"></div></div></div>
+  <div class="wrap menu" data-shot="3000">
+    <div class="dishes" id="dishes"></div>
+    <aside class="prev" id="prev" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section data-view="reserve" data-title="الحجز">
+  <div class="wrap rv">
+    <div class="arch"><img src="img/room.webp" alt="صالة المطعم بإضاءة دافئة" loading="lazy" width="1600" height="1067"></div>
+    <div>
+      <span class="it" style="color:var(--red);font-size:22px">Prenota</span>
+      <h1>احجز طاولتك</h1>
+      <p style="color:var(--mute);margin-top:8px">الحجز متاح لأسبوعين قادمين. نغلق يوم الأحد.</p>
+      <form data-demo="reserve" id="rf">
+        <div><span class="lbl">اليوم</span><div class="days" id="days"></div></div>
+        <div><span class="lbl">الوقت</span><div class="times" id="times"></div></div>
+        <div class="g2">
+          <label class="inp"><span>عدد الأشخاص</span><select name="g"><option>شخص</option><option selected>شخصين</option><option>٣ أشخاص</option><option>٤ أشخاص</option><option>٥ أشخاص</option><option>٦ أشخاص</option></select></label>
+          <label class="inp"><span>المناسبة</span><select name="o"><option value="">بدون</option><option>عيد ميلاد</option><option>ذكرى</option><option>عشاء عمل</option></select></label>
+          <label class="inp"><span>الاسم</span><input name="n" required autocomplete="off"></label>
+          <label class="inp"><span>الجوال</span><input name="p" required inputmode="tel" pattern="05[0-9]{8}" placeholder="05xxxxxxxx" autocomplete="off"></label>
+        </div>
+        <div><button class="btn" type="submit">تأكيد الحجز</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section data-view="story" data-title="مطبخنا">
+  <div class="wrap story">
+    <div data-k><span class="it" style="color:var(--red);font-size:22px">La nostra cucina</span><h1>مطبخ بسيط، مكونات ممتازة</h1>
+      <p>الطبخ الإيطالي الحقيقي ما يعتمد على كثرة المكونات. ثلاث أو أربع مواد ممتازة تكفي، والباقي وقت وصبر.</p>
+      <p>نستورد الطماطم وزيت الزيتون والأجبان من موردين صغار في كامبانيا وبوليا، ونشتري الخضار والأعشاب من مزارع الطائف.</p>
+      <p>المطبخ مفتوح، والفرن في منتصف الصالة. تقدر تجلس على البار وتشوف البيتزا وهي تنخبز.</p></div>
+    <div class="arch" data-k style="--d:.1s;aspect-ratio:4/5"><img src="img/serve.webp" alt="يد تقدم طبق باستا" loading="lazy" width="1600" height="2400"></div>
+  </div>
+  <div class="wrap sec" style="padding-top:20px"><div class="trio">
+    <article data-k><div class="arch"><img src="img/pizza2-s.webp" alt="بيتزا مقطعة مع طماطم وأعشاب" loading="lazy" width="760" height="507"></div><h3>فرن الحطب</h3><p>فرن نابولي بُني في المطعم، يخبز البيتزا في ٩٠ ثانية.</p></article>
+    <article data-k style="--d:.08s"><div class="arch"><img src="img/spaghetti-s.webp" alt="طبقان من السباغيتي" loading="lazy" width="760" height="1140"></div><h3>باستا اليوم</h3><p>شكل باستا جديد كل يوم، يكتب على اللوح عند المدخل.</p></article>
+    <article data-k style="--d:.16s"><div class="arch"><img src="img/farfalle-s.webp" alt="سلطة فارفالي بالطماطم والريحان" loading="lazy" width="760" height="507"></div><h3>غداء خفيف</h3><p>منيو غداء من طبقين بـ ٧٩ ر.س، من الأحد للخميس.</p></article>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="logo"><b>LUME</b><span>لومي</span></div><p style="margin-top:14px;opacity:.8">مطعم خيالي ضمن نماذج تصميم elyaweb.</p></div>
+  <div><h4>الأوقات</h4><ul><li>الغداء ١:٠٠ – ٤:٣٠</li><li>العشاء ٧:٠٠ – ١٢:٠٠</li><li>مغلق يوم الأحد</li></ul></div>
+  <div><h4>روابط</h4><a href="#/menu">المنيو</a><a href="#/reserve">الحجز</a><a href="#/story">مطبخنا</a></div>
+</div></footer>
+
+<script>window.KIT={id:'italian',name:'لومي',tag:'موقع مطعم إيطالي: منيو تفاعلي وحجز',cart:false,tour:['#/','#/menu','#/reserve']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const C = {
+ antipasti:['Antipasti','المقبلات',[['burrata','بوراتا وطماطم','Burrata e pomodori','بوراتا من بوليا، طماطم كرزية، زيت زيتون وريحان.',62,['نباتي'],'farfalle'],['carpaccio','كارباتشيو لحم','Carpaccio di manzo','شرائح لحم رقيقة، جرجير، بارميزان وليمون.',68,[],'fresh'],['arancini','أرانشيني','Arancini','كرات رز بالزعفران محشوة موتزاريلا.',44,['نباتي'],'fresh']]],
+ primi:['Primi','الباستا',[['tagliatelle','تالياتيلي بالراغو','Tagliatelle al ragù','راغو لحم بقري ٦ ساعات، بارميزان ٢٤ شهر.',92,[],'tagliatelle'],['vongole','سباغيتي بالمحار','Spaghetti alle vongole','محار طازج، ثوم، فلفل حار، بقدونس.',118,['بحري'],'hero'],['cacio','كاتشو إي بيبي','Cacio e pepe','جبن بيكورينو وفلفل أسود مطحون، فقط.',74,['نباتي'],'spaghetti'],['penne','بيني أرابياتا','Penne all’arrabbiata','صلصة طماطم حارة بالثوم. الباستا المجففة الوحيدة عندنا.',64,['نباتي','حار'],'penne']]],
+ pizza:['Pizza','البيتزا',[['margherita','مارغريتا','Margherita','سان مارزانو، فيور دي لاتي، ريحان.',68,['نباتي'],'pizza'],['diavola','ديافولا','Diavola','سجق بقري حار، موتزاريلا، عسل بالفلفل.',84,['حار'],'pizza2'],['funghi','فونغي','Funghi','فطر بري، كريمة الكمأة، زعتر.',88,['نباتي'],'pizza2']]],
+ secondi:['Secondi','الأطباق الرئيسية',[['branzino','قاروص مشوي','Branzino','سمك قاروص كامل، ليمون، خضار مشوية.',145,['بحري'],'serve'],['ossobuco','أوسوبوكو','Ossobuco','ساق عجل مطهو ببطء مع ريزوتو الزعفران.',168,[],'tagliatelle']]],
+ dolci:['Dolci','الحلى',[['tiramisu','تيراميسو البيت','Tiramisù','ماسكاربوني، إسبريسو، سافوياردي.',46,['نباتي'],'tiramisu'],['pannacotta','بانا كوتا','Panna cotta','فانيلا مدغشقر وصلصة توت.',38,['نباتي'],'tiramisu']]]
+};
+const ALL = {}; Object.values(C).forEach(c => c[2].forEach(d => ALL[d[0]] = d));
+let cur = 'antipasti', sel = null;
+function prev(d){ $('#prev').innerHTML = `<div class="arch"><img src="img/${d[6]}-s.webp" alt="${d[1]}" width="760" height="950"></div><div><span class="it" style="color:var(--red)">${d[2]}</span><h3>${d[1]}</h3></div><p>${d[3]}</p><div class="row"><b>${ar(d[4])} ر.س</b><a class="btn" href="#/reserve" style="min-height:44px">احجز وجرّبه</a></div>`; }
+function menu(c){
+  if (c && C[c]) cur = c;
+  $('#courses').innerHTML = Object.entries(C).map(([k,v]) => `<button type="button" data-c="${k}" aria-pressed="${k===cur}"><span>${v[0]}</span>${v[1]}</button>`).join('');
+  const L = C[cur][2];
+  $('#dishes').innerHTML = L.map((d,i) => `<button type="button" class="dish ${i===0?'on':''}" data-d="${d[0]}"><h3>${d[1]}</h3><span class="p">${ar(d[4])}</span><span class="itn">${d[2]}</span><p>${d[3]}</p>${d[5].length ? `<span class="tg">${d[5].map(t => `<span>${t}</span>`).join('')}</span>` : ''}</button>`).join('');
+  prev(L[0]);
+}
+$('#courses').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) history.replaceState(null,'','#/menu/'+b.dataset.c), menu(b.dataset.c); });
+$('#dishes').addEventListener('mouseover', e => { const b = e.target.closest('[data-d]'); if (b && matchMedia('(hover:hover)').matches){ D.querySelectorAll('.dish').forEach(x => x.classList.toggle('on', x === b)); prev(ALL[b.dataset.d]); } });
+function dish(id){ const d = ALL[id]; if (!d) return; Kit.modal(`<div class="dm"><img src="img/${d[6]}-s.webp" alt="" width="760" height="570"><div style="padding-top:18px"><span class="it" style="color:var(--red)">${d[2]}</span><h3>${d[1]}</h3><p>${d[3]}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b style="font-size:22px">${ar(d[4])} ر.س</b><a class="kit-btn" href="#/reserve" style="display:inline-grid;place-items:center">احجز طاولة</a></div></div></div>`, {label:d[1]}); }
+D.addEventListener('click', e => { const b = e.target.closest('[data-dish]'); if (b) dish(b.dataset.dish); const d = e.target.closest('.dish'); if (d && !matchMedia('(hover:hover)').matches) dish(d.dataset.d); else if (d) { D.querySelectorAll('.dish').forEach(x => x.classList.toggle('on', x === d)); prev(ALL[d.dataset.d]); } });
+/* reservation */
+const dn = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const T = ['١:٠٠','٢:٠٠','٣:٣٠','٧:٠٠','٨:٠٠','٨:٣٠','٩:٣٠','١٠:١٥'];
+function days(){
+  const t = new Date(); let h = '';
+  for (let i = 0; i < 14; i++){ const d = new Date(t); d.setDate(t.getDate()+i); const sun = d.getDay() === 0;
+    h += `<label><input type="radio" name="d" value="${d.toISOString().slice(0,10)}" ${sun?'disabled':''} ${i===1&&!sun||i===2&&new Date(t.getTime()+86400000).getDay()===0?'checked':''}><span>${['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][d.getDay()]}<b>${d.getDate()}</b></span></label>`; }
+  $('#days').innerHTML = h; times();
+}
+function times(){ const v = (D.querySelector('[name=d]:checked')||{}).value || ''; const s = +v.slice(-1) || 1;
+  $('#times').innerHTML = T.map((x,i) => { const full = (i*3 + s) % 5 === 0; return `<label><input type="radio" name="t" value="${x}" ${full?'disabled':''} ${i===4&&!full?'checked':''}><span>${x}</span></label>`; }).join(''); }
+$('#days').addEventListener('change', times);
+KIT.forms = { reserve(f, fd){ const d = new Date(fd.get('d')); Kit.modal(`<h3>Grazie! حجزك قيد التأكيد</h3><p>${dn[d.getDay()]} ${d.getDate()} الساعة ${fd.get('t') || '—'}، ${fd.get('g')}. في الموقع الحقيقي تصلك رسالة تأكيد. (نموذج تصميم، لم يُرسل شيء)</p><button class="kit-btn" type="button" data-close>تمام</button>`); f.reset(); days(); } };
+days();
+const mb = $('.mb'), nav = $('#nav');
+mb.addEventListener('click', () => { const o = !nav.classList.contains('on'); nav.classList.toggle('on', o); mb.setAttribute('aria-expanded', o); });
+Kit.on('route', (v, p) => { nav.classList.remove('on'); mb.setAttribute('aria-expanded', false); if (v === 'menu') menu(p[0]); });
+})();
+</script>
+</body>
+</html>

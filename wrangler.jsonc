@@ -1,0 +1,7 @@
+// Cloudflare Pages (free plan, static files only, no server code).
+// Deploy:  npx wrangler pages deploy site --project-name elyaweb-studio --branch main
+{
+  "name": "elyaweb-studio",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./site"
+}

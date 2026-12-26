@@ -1,0 +1,61 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>build</title><style>
+@font-face{font-family:A;src:url(/site/demos/_fonts/alexandria-arabic-400-normal.woff2)}@font-face{font-family:A;font-weight:700;src:url(/site/demos/_fonts/alexandria-arabic-700-normal.woff2)}
+@font-face{font-family:R;src:url(/site/demos/_fonts/amiri-arabic-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0d0a12;font-family:A,system-ui}
+#ed{position:absolute;left:0;right:0;top:0;height:292px;background:#15111d;border-bottom:1px solid #2a2236;transition:none}
+.tb{display:flex;gap:2px;background:#0f0c15;height:32px;direction:ltr;padding-left:6px}.tb span{font:500 11px ui-monospace,Menlo,Consolas,monospace;color:#8a7fa0;padding:9px 12px 0;border-radius:8px 8px 0 0}
+.tb span.on{background:#15111d;color:#f1e6ff}.tb i{font-style:normal;color:#e8c58c;margin-right:6px}
+#code{direction:ltr;position:absolute;top:32px;left:0;right:0;bottom:0;overflow:hidden;padding:8px 10px 0 0;font:12.2px/1.62 "DejaVu Sans Mono",ui-monospace,Menlo,monospace;color:#e9e3f2;white-space:pre}
+#lines{position:absolute;left:0;right:0;transition:none}.ln{display:flex}.ln u{text-decoration:none;width:30px;text-align:right;color:#4d4460;padding-right:10px;flex:none}
+.tg{color:#ff7ab6}.at{color:#9ad1ff}.st{color:#ffd27a}.cm{color:#6f6585}.pr{color:#9ad1ff}.vl{color:#ffd27a}
+.car{display:inline-block;width:2px;height:15px;background:#e8c58c;vertical-align:-3px;margin-left:1px}
+#pv{position:absolute;left:10px;right:10px;top:302px;bottom:10px;border-radius:22px;overflow:hidden;background:#14110e;border:1px solid #ffffff1f;direction:rtl}
+#pv .lab{position:absolute;top:8px;left:10px;z-index:9;font:500 10px A;color:#fff;background:#000a;border-radius:10px;padding:3px 9px;opacity:.85}
+.rib{background:#2a0f3a;color:#eadcf7;font-size:9px;text-align:center;padding:4px 6px}
+#pin{padding:0 12px 70px}
+.x{opacity:0;transform:translateY(14px) scale(.97)}.x.on{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 10px;border-bottom:1px solid #ffffff18}.top h1{font-family:R;color:#cfa55b;font-size:30px;line-height:1}.top p{color:#b9ad9c;font-size:10px}
+.top .bag{width:30px;height:30px;border:1px solid #ffffff30;border-radius:9px}
+.tabs{display:flex;gap:16px;padding:10px 2px;font-size:12px;color:#b9ad9c;border-bottom:1px solid #ffffff12}.tabs a:first-child{color:#fff;border-bottom:2px solid #cfa55b;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dish{background:#1f1a15;padding:0 0 9px;overflow:hidden;transition:border-radius .5s,box-shadow .5s}.dish.r{border-radius:18px;box-shadow:0 8px 24px #0008}
+.dish .im{height:92px;background:#333 center/cover}.dish h3{font-size:12px;color:#f6efe4;padding:8px 9px 2px;font-weight:700}.dish b{display:block;padding:0 9px;color:#cfa55b;font-size:11px}
+.wa{position:absolute;left:12px;right:12px;bottom:12px;background:#25d366;color:#05230f;text-align:center;font-weight:700;font-size:13px;border-radius:14px;padding:11px;box-shadow:0 8px 20px #0008}
+.wa.stk{animation:pulse 1.2s ease 1}@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+</style></head><body>
+<div id="ed"><div class="tb"><span id="t1" class="on"><i>◇</i>menu.html</span><span id="t2"><i>#</i>style.css</span></div><div id="code"><div id="lines"></div></div></div>
+<div id="pv"><div class="rib">نموذج تصميم من elyaweb · علامة وأسعار خيالية للعرض</div><div id="pin">
+ <div class="top x" id="s-top"><div><h1>جمر</h1><p>مطبخ على الحطب</p></div><span class="bag"></span></div>
+ <div class="tabs x" id="s-tabs"><a>الكل</a><a>من الحطب</a><a>الحلى</a></div>
+ <div class="grid"><div class="dish x" id="s-dish"><div class="im" style="background-image:url(/site/demos/restaurant/img/plate-s.webp)"></div><h3>دجاج على الجمر</h3><b>٩٥ ر.س</b></div>
+  <div class="dish x m"><div class="im" style="background-image:url(/site/demos/restaurant/img/dessert-s.webp)"></div><h3>كنافة بالقشطة</h3><b>٥٨ ر.س</b></div>
+  <div class="dish x m"><div class="im" style="background-image:url(/site/demos/restaurant/img/hero-s.webp)"></div><h3>ريب آي على السمر</h3><b>٢٢٥ ر.س</b></div>
+  <div class="dish x m"><div class="im" style="background-image:url(/site/demos/restaurant/img/chef-s.webp)"></div><h3>كبسة الجمر</h3><b>١٣٥ ر.س</b></div></div>
+</div><a class="wa x" id="s-wa">اطلب بالواتساب</a></div>
+<script>
+fetch('steps.json').then(r=>r.json()).then(P=>{
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ function hl(s){ // a small highlighter: tags, attributes, strings, comments, css props
+  if(/^\s*<!--/.test(s))return '<span class="cm">'+esc(s)+'</span>';
+  if(/^[.#a-z]/i.test(s.trim())&&!s.includes('<')){return esc(s).replace(/^(\s*)([\w-]+)(:)/,'$1<span class="pr">$2</span>$3').replace(/: (.+);/,': <span class="vl">$1</span>;')}
+  return esc(s).replace(/(&lt;\/?)(\w+)|( )([\w-]+)(=)|("[^"]*")/g,(m,a1,a2,b1,b2,b3,c)=>a2?a1+'<span class="tg">'+a2+'</span>':b2?b1+'<span class="at">'+b2+'</span>'+b3:'<span class="st">'+c+'</span>')}
+ // the schedule: each step types at cps, then waits gap; its preview piece shows when typed
+ let t=P.start;const S=P.steps.map(s=>{const a=t;t+=s.code.length/P.cps;const o={...s,a,b:t};t+=P.gap;return o});const END=t;
+ const files={'menu.html':[], 'style.css':[]};const L=document.getElementById('lines'),ED=document.getElementById('ed'),PV=document.getElementById('pv');
+ const show={top:()=>on('s-top'),tabs:()=>on('s-tabs'),dish:()=>on('s-dish'),round:()=>document.querySelectorAll('.dish').forEach(d=>d.classList.add('r')),
+  more:()=>document.querySelectorAll('.dish.m').forEach((d,i)=>setTimeout(()=>d.classList.add('on'),i*90)),wa:()=>on('s-wa'),sticky:()=>document.getElementById('s-wa').classList.add('stk')};
+ function on(id){document.getElementById(id).classList.add('on')}
+ const done=new Set();let t0=null;
+ function fr(now){if(t0==null)t0=now;const tt=(now-t0)/1000;let cur=null;
+  for(const s of S){if(tt>=s.b&&!done.has(s)){done.add(s);show[s.show]()}if(tt>=s.a&&tt<s.b+P.gap)cur=s}
+  // the text of the current file: every finished step of it plus the part of the current step typed so far
+  const f=cur?cur.file:'menu.html';document.getElementById('t1').className=f==='menu.html'?'on':'';document.getElementById('t2').className=f==='style.css'?'on':'';
+  let txt=[];for(const s of S){if(s.file!==f)continue;if(tt>=s.b)txt.push(s.code);else if(tt>=s.a){txt.push(s.code.slice(0,Math.floor((tt-s.a)*P.cps)));break}}
+  const lines=txt.join('\n\n').split('\n');L.innerHTML=lines.map((x,i)=>'<div class="ln"><u>'+(i+1)+'</u><span>'+hl(x)+(i===lines.length-1?'<span class="car"></span>':'')+'</span></div>').join('');
+  const lh=12.2*1.62,vis=13;L.style.top=(-Math.max(0,lines.length-vis)*lh)+'px';
+  // after the last step: the editor slides away and the preview takes the whole screen
+  const u=Math.min(1,Math.max(0,(tt-END-0.15)/P.full)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  ED.style.transform='translateY('+(-e*292)+'px)';PV.style.top=(302-302*e)+'px';PV.style.left=PV.style.right=(10-10*e)+'px';PV.style.bottom=(10-10*e)+'px';PV.style.borderRadius=(22-22*e)+'px';
+  requestAnimationFrame(fr)}
+ requestAnimationFrame(fr);window.__END=END;});
+</script></body></html>

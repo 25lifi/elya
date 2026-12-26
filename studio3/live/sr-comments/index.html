@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya — comments to first screen (studio prop for the series clip)</title>
+<!-- Studio prop: a generic comments sheet under an elyaweb post. A comment is typed and sent, elyaweb answers, and the first
+     screen of a demo (نبض, the gym demo, filmed from the real page) slides up. Driven by studio3/live.js; never shipped. -->
+<style>
+@font-face{font-family:"Alx";src:url(/site/assets/fonts/alexandria-arabic-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Alx";src:url(/site/assets/fonts/alexandria-arabic-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Alx";src:url(/site/assets/fonts/alexandria-arabic-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Alx";src:url(/site/assets/fonts/alexandria-latin-500-normal.woff2) format("woff2");font-weight:500;unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d0612;color:#f8f6f1;font:400 16px/1.6 "Alx",sans-serif}
+.post{position:absolute;inset:0 0 auto;height:34%;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#3a1650 0%,#14041c 70%)}
+.post .lg{font:500 54px/1 "Alx";letter-spacing:-.01em;color:#e8c58c;text-shadow:0 0 30px rgba(232,197,140,.35)}
+.post p{position:absolute;bottom:26px;inset-inline:20px;font-size:14px;color:rgba(248,246,241,.8)}
+.post p b{color:#e8c58c;font-weight:500}
+.sheet{position:absolute;inset:auto 0 0;height:66%;background:#1a0d22;border-radius:22px 22px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.sheet h2{font:500 15px/1 "Alx";text-align:center;padding:16px 0 12px;color:rgba(248,246,241,.85);border-bottom:1px solid rgba(248,246,241,.08)}
+.list{flex:1;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.hint{margin:auto;text-align:center;color:rgba(248,246,241,.45);font-size:14px;line-height:1.9}
+.it{display:flex;gap:10px;align-items:flex-start;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 15px/1 "Alx";background:#3a2547;color:#f8f6f1}
+.av.e{background:#e8c58c;color:#14041c;font-size:19px}
+.it .nm{font-size:13px;color:rgba(248,246,241,.55);display:flex;gap:8px;align-items:center}
+.it .tx{font-size:16px;color:#f8f6f1}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(248,246,241,.1);color:rgba(248,246,241,.7)}
+.tag.g{background:rgba(232,197,140,.16);color:#e8c58c}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 14px 26px;border-top:1px solid rgba(248,246,241,.08)}
+.bar input{flex:1;height:44px;border-radius:22px;border:1px solid rgba(248,246,241,.14);background:#120818;color:#f8f6f1;padding:0 16px;font:400 16px "Alx";outline:none}
+.bar input::placeholder{color:rgba(248,246,241,.4)}
+.bar button{width:44px;height:44px;border-radius:50%;border:0;background:#e8c58c;color:#14041c;display:grid;place-items:center}
+.site{position:absolute;inset:0;transform:translateY(105%);transition:transform .75s cubic-bezier(.7,0,.2,1);background:#000}
+.site.on{transform:none}
+.site img{width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="post"><div class="lg">elyaweb</div><p>سلسلة جديدة: <b>أصمم أول شاشة لمشروعك</b>… اكتب نوع مشروعك ومدينتك</p></div>
+<div class="sheet">
+  <h2>التعليقات</h2>
+  <div class="list" id="list"><p class="hint" id="hint">اكتب نوع مشروعك ومدينتك<br>وأختار منها مشاريع أصمم لها أول شاشة</p></div>
+  <form class="bar" id="f"><span class="av">أ</span><input id="c" placeholder="أضف تعليق…" autocomplete="off"><button id="send" type="submit" aria-label="إرسال"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button></form>
+</div>
+<div class="site" id="site"><img src="gym-first.jpg" alt=""></div>
+<script>
+const list = document.getElementById('list'), c = document.getElementById('c');
+const item = (av, cls, name, tag, text) => { const d = document.createElement('div'); d.className = 'it';
+  d.innerHTML = `<span class="av ${cls}">${av}</span><div><p class="nm">${name} <span class="tag ${cls ? 'g' : ''}">${tag}</span></p><p class="tx"></p></div>`;
+  d.querySelector('.tx').textContent = text; list.append(d); };
+document.getElementById('f').addEventListener('submit', (e) => { e.preventDefault(); if (!c.value.trim()) return;
+  document.getElementById('hint')?.remove(); item('أ', '', 'أنت', 'مثال', c.value); c.value = ''; c.blur(); });
+window.reply = () => item('e', 'e', 'elyaweb', 'تصميم عرض', 'اخترت مشروعك… وهذي أول شاشة له');
+window.open1 = () => document.getElementById('site').classList.add('on');
+</script>
+</body>
+</html>

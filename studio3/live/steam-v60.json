@@ -1,0 +1,2 @@
+{"name": "steam-v60", "url": "/studio3/live/steam/index.html", "w": 720, "h": 1280, "dpr": 1.5, "fps": 60, "dur": 8.0, "pre": 0, "wait": 2500, "desktop": true,
+ "js": [[0, "go()"]]}

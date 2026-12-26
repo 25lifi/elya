@@ -1,0 +1,4 @@
+{"name": "t-cur-d", "url": "/?hq", "w": 1280, "h": 720, "dpr": 1, "fps": 60, "dur": 2.4, "pre": 0.1, "wait": 2600, "settle": 1.5, "desktop": true,
+ "css": ".nav,.mbar{display:none!important}.world-pin{padding-top:0!important}",
+ "scroll": [[0, "sel:#w-dar+0"], [0.3, "sel:#w-dar+0"], [2.4, "sel:#w-dar+500", "sine"]],
+ "taps": [[1.0, "[data-sofa=navy]"], [1.9, "[data-sofa=pink]", 0.4]]}

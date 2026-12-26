@@ -1,0 +1,4 @@
+{"name": "worlds-m", "url": "/?hq", "w": 390, "h": 844, "dpr": 1.5, "fps": 30, "dur": 16, "pre": 0.1, "wait": 2600, "settle": 1.5,
+ "css": ".nav,.mbar{display:none!important}.world-pin{padding-top:26px!important}",
+ "scroll": [[0, "sel:#w-athar+0"], [0.5, "sel:#w-athar+0"], [7.0, "sel:#w-athar+1380", "sine"], [8.6, "sel:#w-dar+0", "sine"], [9.0, "sel:#w-dar+0"], [15.2, "sel:#w-dar+1380", "sine"], [16, "sel:#w-dar+1400"]],
+ "taps": [[3.2, "[data-scent=rose]"], [5.4, "[data-scent=amber]"], [11.4, "[data-sofa=navy]"], [13.4, "[data-sofa=champagne]"]]}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ركيزة — للمقاولات العامة</title>
+<meta name="description" content="نموذج تصميم لشركة مقاولات: المشاريع بالتفاصيل ومراحل التنفيذ، الخدمات، وحاسبة تقدير تكلفة مع طلب عرض سعر. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151515">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/tower.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/changa.css">
+<link rel="stylesheet" href="../_fonts/almarai.css">
+<style>
+:root{--blk:#151515;--con:#e4e1da;--or:#ff6a13;--ink:#151515;--mute:#6a6863;--line:rgba(21,21,21,.14);
+  --kit-bg:#fff;--kit-fg:#151515;--kit-accent:#ff6a13;--kit-accent-fg:#151515;--kit-line:rgba(21,21,21,.14);--kit-font:"Almarai",sans-serif;--kit-radius:0px}
+body{background:#fff;color:var(--ink);font:400 16.5px/1.8 "Almarai",sans-serif}
+.wrap{width:min(1320px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Changa",sans-serif;font-weight:700;line-height:1.15}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;background:var(--or);color:var(--blk);font-weight:800;clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn.k{background:var(--blk);color:#fff}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;clip-path:none}
+.top{position:sticky;top:0;z-index:50;background:var(--blk);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px Changa;letter-spacing:.02em}
+.logo svg{width:30px}
+.top nav{display:flex;gap:28px;font-weight:700;font-size:15px}
+.top nav a{opacity:.75}
+.top nav a:hover,.top nav a[aria-current]{opacity:1;color:var(--or)}
+.top .btn{margin-inline-start:auto;min-height:46px}
+@media (max-width:900px){.top nav{display:none}}
+.mnav{display:none}
+@media (max-width:900px){.mnav{display:flex;overflow-x:auto;background:var(--blk);padding:0 18px 12px;gap:6px;scrollbar-width:none;position:sticky;top:72px;z-index:49}.mnav a{flex:none;color:#fff;padding:6px 14px;font-size:14px;border:1px solid rgba(255,255,255,.2)}.mnav a[aria-current]{background:var(--or);color:var(--blk);border-color:var(--or)}}
+/* hero */
+.hero{background:var(--blk);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;min-height:min(84vh,760px)}
+.hero .t{display:grid;align-content:center;gap:24px;padding-block:50px;position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7vw,112px);letter-spacing:-.01em}
+.hero h1 span{color:var(--or)}
+.hero p{font-size:18.5px;opacity:.75;max-width:42ch}
+.hero .im{position:relative;margin-inline-end:calc((100vw - min(1320px,100vw - 36px)) / -2)}
+.hero .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.05)}
+.hero .im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 60%,var(--blk))}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--or) 0 18px,var(--blk) 18px 36px)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .im{height:300px;order:-1;margin-inline:-18px}.hero .im::before{background:linear-gradient(0deg,var(--blk),transparent 50%)}}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.caps div{padding:30px 24px;border-inline-start:1px solid var(--line);display:grid;gap:4px}
+.caps div:first-child{border:0}
+.caps b{font:700 22px Changa}
+.caps span{color:var(--mute);font-size:15px}
+@media (max-width:900px){.caps{grid-template-columns:1fr 1fr}.caps div:nth-child(3){border-inline-start:0}.caps div:nth-child(n+3){border-top:1px solid var(--line)}}
+.sec{padding-block:clamp(60px,8vw,110px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{font-size:clamp(34px,4.6vw,64px)}
+.sh p{color:var(--mute);max-width:46ch}
+.eyebrow{font:700 14px Changa;color:var(--or);letter-spacing:.08em;display:block;margin-bottom:8px}
+.projs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pj{position:relative;display:grid;color:#fff;overflow:hidden;min-height:440px;background:var(--blk)}
+.pj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s,opacity .4s;opacity:.85}
+.pj:hover img{transform:scale(1.04);opacity:.7}
+.pj .c{position:relative;align-self:end;padding:26px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);display:grid;gap:6px}
+.pj h3{font-size:30px}
+.pj .m{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;opacity:.85}
+.pj .st{position:absolute;top:16px;inset-inline-start:16px;background:var(--or);color:var(--blk);font:700 13px Changa;padding:4px 12px}
+.pj .st.d{background:#fff}
+.pj:first-child{grid-row:span 2;min-height:100%}
+.projs.all .pj:first-child{grid-row:auto;min-height:440px}
+@media (max-width:860px){.projs{grid-template-columns:1fr}.pj{min-height:340px}.pj:first-child{grid-row:auto;min-height:340px}}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--blk)}
+.sv{padding:30px 26px 34px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.sv:nth-child(3n+1){border-inline-start:0}
+.sv i{font:700 15px Changa;color:var(--or);font-style:normal}
+.sv h3{font-size:26px}
+.sv p{color:var(--mute)}
+.sv ul{margin:6px 0 0;padding-inline-start:18px;color:var(--mute);font-size:15px}
+@media (max-width:900px){.svcs{grid-template-columns:1fr}.sv{border-inline-start:0}}
+.band{background:var(--con);display:grid;grid-template-columns:1fr 1fr}
+.band img{width:100%;height:100%;object-fit:cover;min-height:400px}
+.band .t{padding:clamp(28px,5vw,70px);display:grid;align-content:center;gap:18px}
+.band h2{font-size:clamp(32px,4vw,54px)}
+@media (max-width:860px){.band{grid-template-columns:1fr}.band img{min-height:240px}}
+.hse{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--blk);color:#fff}
+.hse div{padding:28px 24px;border-inline-start:1px solid rgba(255,255,255,.12)}
+.hse div:first-child{border:0}
+.hse b{display:block;font:700 20px Changa;color:var(--or);margin-bottom:6px}
+.hse span{opacity:.75;font-size:15px}
+@media (max-width:900px){.hse{grid-template-columns:1fr 1fr}.hse div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.hse div:nth-child(3){border-inline-start:0}}
+/* projects page */
+.ph{background:var(--blk);color:#fff;padding-block:50px 40px}
+.ph h1{font-size:clamp(40px,6vw,84px)}
+.ph p{opacity:.7;margin-top:8px}
+.fl{display:flex;gap:0;flex-wrap:wrap;margin:30px 0;border:2px solid var(--blk);width:max-content;max-width:100%}
+.fl button{min-height:46px;padding:0 20px;font-weight:800;border-inline-start:2px solid var(--blk)}
+.fl button:first-child{border:0}
+.fl button[aria-pressed=true]{background:var(--blk);color:#fff}
+/* project detail */
+.pd-hero{position:relative;min-height:62vh;display:grid;align-items:end;color:#fff;background:var(--blk)}
+.pd-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.pd-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 65%)}
+.pd-hero .wrap{position:relative;z-index:1;padding-bottom:40px;display:grid;gap:10px}
+.pd-hero h1{font-size:clamp(40px,6vw,86px)}
+.spec{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--blk)}
+.spec div{padding:22px;border-inline-start:1px solid var(--line)}
+.spec div:first-child{border:0}
+.spec small{display:block;color:var(--mute);font-size:13px}
+.spec b{font:700 22px Changa}
+@media (max-width:900px){.spec{grid-template-columns:1fr 1fr}.spec div{border-top:1px solid var(--line)}.spec div:nth-child(odd){border-inline-start:0}.spec div:last-child{grid-column:1/-1}}
+.pdb{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);padding-block:60px 100px}
+.pdb h2{font-size:32px;margin-bottom:18px}
+.phase{display:grid;gap:18px}
+.phase div{display:grid;gap:6px}
+.phase .h{display:flex;justify-content:space-between;font-weight:800}
+.bar{height:10px;background:var(--con);position:relative;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--or);transform-origin:right;animation:grow 1.2s cubic-bezier(.2,.7,.1,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.phase small{color:var(--mute)}
+@media (max-width:860px){.pdb{grid-template-columns:1fr}}
+/* quote */
+.q{display:grid;grid-template-columns:1fr 400px;gap:clamp(24px,4vw,50px);padding-block:50px 100px;align-items:start}
+.qs{display:grid;gap:30px}
+.qs fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.qs legend{font:700 22px Changa;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.qs legend span{width:34px;height:34px;background:var(--blk);color:#fff;display:grid;place-items:center;font-size:16px}
+.opt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt label{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:grid;gap:4px;padding:16px;border:2px solid var(--line);cursor:pointer;min-height:100%;line-height:1.4;font-weight:700}
+.opt span small{font-weight:400;color:var(--mute)}
+.opt input:checked+span{border-color:var(--blk);background:var(--blk);color:#fff}
+.opt input:checked+span small{color:#cfcfcf}
+.opt input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.rng{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.rng input{width:100%;accent-color:var(--or)}
+.rng output{font:700 26px Changa;min-width:110px;text-align:center;border:2px solid var(--blk);padding:4px 10px}
+.qr{position:sticky;top:100px;background:var(--blk);color:#fff;padding:28px;display:grid;gap:16px}
+.qr .v{font:700 clamp(30px,3vw,40px) Changa;color:var(--or);line-height:1.2}
+.qr dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.qr dt{opacity:.6}
+.qr dd{margin:0;text-align:end}
+.fi{width:100%;min-height:50px;border:2px solid var(--line);padding:0 14px;background:#fff;font:400 16px Almarai;color:var(--ink)}
+.qr .fi{background:#222;border-color:#333;color:#fff}
+@media (max-width:960px){.q{grid-template-columns:1fr}.qr{position:relative;top:0}.opt{grid-template-columns:1fr 1fr}}
+footer{background:var(--blk);color:#bbb;padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="ركيزة، الرئيسية"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 27V9l12-6 12 6v18h-7V14H10v13z" fill="#ff6a13"/></svg>ركيزة</a>
+  <nav aria-label="القائمة"><a href="#/projects">المشاريع</a><a href="#/services">الخدمات</a><a href="#/quote">قدّر تكلفة مشروعك</a></nav>
+  <a class="btn" href="#/quote">اطلب عرض سعر</a>
+</div></header>
+<nav class="mnav" aria-label="تنقل الجوال" data-kit-hide><a href="#/">الرئيسية</a><a href="#/projects">المشاريع</a><a href="#/services">الخدمات</a><a href="#/quote">عرض سعر</a></nav>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2600"><div class="wrap">
+    <div class="t">
+      <h1 data-k>نبني على<br><span>أساس واضح</span></h1>
+      <p data-k style="--d:.08s">مقاولات عامة للمشاريع السكنية والتجارية في المنطقة الشرقية. جدول زمني ملزم، وتقارير أسبوعية بالصور.</p>
+      <div data-k style="--d:.14s;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#/quote">قدّر تكلفة مشروعك</a><a class="btn o" href="#/projects">شوف المشاريع</a></div>
+    </div>
+    <div class="im"><img src="img/tower.webp" alt="أبراج زجاجية من زاوية منخفضة" width="1600" height="1067" fetchpriority="high"></div>
+  </div></div>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap caps" data-shot><div data-k><b>تصميم وتنفيذ</b><span>من المخطط لين التسليم</span></div><div data-k><b>هيكل وتشطيب</b><span>عظم أو تسليم مفتاح</span></div><div data-k><b>ترميم</b><span>للمباني القائمة</span></div><div data-k><b>صيانة</b><span>عقود سنوية</span></div></div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><div><span class="eyebrow">مشاريع</span><h2>أعمالنا</h2></div><a class="btn k" href="#/projects">كل المشاريع</a></div>
+    <div class="projs" id="hp"></div>
+  </div>
+  <div class="band" data-shot><img src="img/plan.webp" alt="مهندس يراجع مخططات على طاولة" loading="lazy" width="1600" height="1067"><div class="t" data-k><span class="eyebrow">كيف نشتغل</span><h2>تعرف كل شي قبل ما نحط أول حجر</h2><p style="color:var(--mute)">جدول كميات مفصل، جدول زمني بمراحل، وعقد واضح يحدد كل بند. وخلال التنفيذ يوصلك تقرير أسبوعي بالصور ونسبة الإنجاز.</p><div><a class="btn k" href="#/services">تفاصيل الخدمات</a></div></div></div>
+  <div class="hse" data-shot><div><b>السلامة أولًا</b><span>خطة سلامة لكل موقع</span></div><div><b>مواد معتمدة</b><span>من موردين مرخصين</span></div><div><b>ضمان</b><span>على الهيكل والعزل</span></div><div><b>تقارير</b><span>أسبوعية بالصور</span></div></div>
+</section>
+
+<section data-view="projects" data-title="المشاريع">
+  <div class="ph"><div class="wrap"><h1>المشاريع</h1><p>مشاريع خيالية لأغراض العرض.</p></div></div>
+  <div class="wrap"><div class="fl" id="fl" role="group" aria-label="القطاع"></div><div class="projs all" id="ap" data-shot="3000"></div><div style="height:100px"></div></div>
+</section>
+
+<section data-view="p" data-title="تفاصيل المشروع"><div id="pd"></div></section>
+
+<section data-view="services" data-title="الخدمات">
+  <div class="ph"><div class="wrap"><h1>الخدمات</h1><p>نشتغل مع الأفراد والشركات والجهات.</p></div></div>
+  <div class="wrap sec" data-shot="2600"><div class="svcs">
+    <div class="sv" data-k><i>٠١</i><h3>بناء سكني</h3><p>فلل وعمائر سكنية، عظم أو تسليم مفتاح.</p><ul><li>استخراج الرخص</li><li>إشراف هندسي</li><li>تشطيب كامل</li></ul></div>
+    <div class="sv" data-k><i>٠٢</i><h3>مباني تجارية</h3><p>معارض، مكاتب، ومراكز تجارية.</p><ul><li>هياكل خرسانية ومعدنية</li><li>واجهات زجاج وكلادينج</li></ul></div>
+    <div class="sv" data-k><i>٠٣</i><h3>مستودعات</h3><p>هياكل حديدية بمساحات واسعة.</p><ul><li>تصميم إنشائي</li><li>أرضيات صناعية</li></ul></div>
+    <div class="sv" data-k><i>٠٤</i><h3>ترميم</h3><p>تقوية الهياكل وتجديد المباني القديمة.</p><ul><li>معالجة الشروخ</li><li>عزل مائي وحراري</li></ul></div>
+    <div class="sv" data-k><i>٠٥</i><h3>تشطيبات</h3><p>داخلية وخارجية بمواد مختارة معك.</p><ul><li>جبس وبويات</li><li>أرضيات ورخام</li></ul></div>
+    <div class="sv" data-k><i>٠٦</i><h3>صيانة</h3><p>عقود صيانة دورية للمباني.</p><ul><li>كهرباء وسباكة</li><li>تكييف</li></ul></div>
+  </div></div>
+</section>
+
+<section data-view="quote" data-title="قدّر تكلفة مشروعك">
+  <div class="ph"><div class="wrap"><h1>قدّر تكلفة مشروعك</h1><p>تقدير مبدئي خلال دقيقة. العرض النهائي بعد زيارة الموقع.</p></div></div>
+  <form class="wrap q" id="qf" data-demo="quote" data-shot="3000">
+    <div class="qs">
+      <fieldset><legend><span>١</span>نوع المشروع</legend><div class="opt" id="o-type"></div></fieldset>
+      <fieldset><legend><span>٢</span>نطاق العمل</legend><div class="opt" id="o-scope"></div></fieldset>
+      <fieldset><legend><span>٣</span>مساحة البناء الإجمالية</legend><div class="rng"><input type="range" name="area" id="area" min="200" max="5000" step="50" value="600" aria-label="المساحة بالمتر المربع"><output id="areaO"></output></div></fieldset>
+      <fieldset><legend><span>٤</span>مستوى التشطيب</legend><div class="opt" id="o-fin"></div></fieldset>
+    </div>
+    <aside class="qr" aria-live="polite">
+      <small style="opacity:.6">التكلفة التقديرية</small><div class="v" id="est"></div>
+      <dl id="qd"></dl>
+      <p style="font-size:13px;opacity:.6">أرقام توضيحية للنموذج، مو عرض سعر.</p>
+      <input class="fi" name="n" required placeholder="الاسم / الشركة" aria-label="الاسم أو الشركة">
+      <input class="fi" name="ph" required placeholder="رقم الجوال" inputmode="tel" aria-label="رقم الجوال">
+      <button class="btn" type="submit">أرسل طلب عرض السعر</button>
+    </aside>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">ركيزة</span><p style="margin-top:8px">شركة مقاولات خيالية ضمن نماذج تصميم elyaweb.</p></div><nav style="display:flex;gap:20px;flex-wrap:wrap" aria-label="روابط"><a href="#/projects">المشاريع</a><a href="#/services">الخدمات</a><a href="#/quote">عرض سعر</a></nav></div></footer>
+
+<script>window.KIT={id:'build',name:'ركيزة',tag:'شركة مقاولات: مشاريع بمراحل التنفيذ وحاسبة تقدير تكلفة',cart:false,tour:['#/','#/projects','#/quote'],forms:{quote:()=>Kit.toast('وصل طلبك (نموذج). في الموقع الحقيقي يتواصل معك مهندس المبيعات.')}};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const P = [
+ {id:'tower',n:'برج الواحة',sec:'تجاري',img:'tower',city:'الخبر',area:'٢٤٬٠٠٠ م²',fl:'١٨ دور',yr:'٢٠٢٥',st:'مكتمل',dur:'٢٦ شهر',ph:[['الأعمال الإنشائية',100],['الواجهات',100],['التشطيبات',100],['التسليم',100]],d:'برج مكاتب بواجهة زجاجية مزدوجة لتقليل الحرارة، مع مواقف تحت الأرض.'},
+ {id:'arch',n:'مركز المعرفة',sec:'حكومي',img:'arch',city:'الدمام',area:'٩٬٥٠٠ م²',fl:'٤ أدوار',yr:'٢٠٢٦',st:'تحت التنفيذ',dur:'١٨ شهر',ph:[['الأعمال الإنشائية',100],['الهيكل المعدني',85],['الواجهات',40],['التشطيبات',10]],d:'مبنى ثقافي بكتل معلقة وهيكل معدني، يحتوي مكتبة وقاعات تدريب.'},
+ {id:'site',n:'مجمع الريف السكني',sec:'سكني',img:'site',city:'الظهران',area:'٣١٬٠٠٠ م²',fl:'٤٢ فيلا',yr:'٢٠٢٧',st:'تحت التنفيذ',dur:'٢٤ شهر',ph:[['الحفر والأساسات',100],['الأعمال الإنشائية',55],['البنية التحتية',30],['التشطيبات',0]],d:'مجمع فلل مع حدائق ومسارات مشي، والبنية التحتية كاملة داخل المجمع.'},
+ {id:'crew',n:'مستودعات الميناء',sec:'صناعي',img:'crew',city:'الجبيل',area:'١٢٬٠٠٠ م²',fl:'٣ عنابر',yr:'٢٠٢٤',st:'مكتمل',dur:'١٠ أشهر',ph:[['الأساسات',100],['الهيكل الحديدي',100],['الأرضيات الصناعية',100],['التسليم',100]],d:'عنابر تخزين بهيكل حديدي وأرضيات تتحمل الرافعات الشوكية.'},
+];
+const pj = x => `<a class="pj" href="#/p/${x.id}" data-k><img src="img/${x.img}-s.webp" alt="${x.n}" loading="lazy" width="760" height="507"><span class="st ${x.st==='مكتمل'?'d':''}">${x.st}</span><div class="c"><h3>${x.n}</h3><div class="m"><span>${x.sec}</span><span>${x.city}</span><span>${x.area}</span></div></div></a>`;
+$('#hp').innerHTML = P.slice(0,3).map(pj).join('');
+let sec = 'الكل';
+function projects(){ $('#fl').innerHTML = ['الكل','سكني','تجاري','حكومي','صناعي'].map(s => `<button type="button" aria-pressed="${s===sec}">${s}</button>`).join(''); $('#ap').innerHTML = P.filter(x => sec === 'الكل' || x.sec === sec).map(pj).join(''); Kit.reveal(); }
+$('#fl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sec = b.textContent; projects(); } });
+function detail(id){
+  const x = P.find(y => y.id === id) || P[0], i = P.indexOf(x), nx = P[(i+1) % P.length];
+  $('#pd').innerHTML = `<div class="pd-hero" data-shot><img src="img/${x.img}.webp" alt="" width="1600" height="1067"><div class="wrap"><span class="eyebrow">${x.sec} · ${x.city}</span><h1>${x.n}</h1></div></div>
+  <div class="wrap spec"><div><small>المساحة</small><b>${x.area}</b></div><div><small>الحجم</small><b>${x.fl}</b></div><div><small>مدة التنفيذ</small><b>${x.dur}</b></div><div><small>سنة التسليم</small><b>${x.yr}</b></div><div><small>الحالة</small><b style="color:${x.st==='مكتمل'?'inherit':'var(--or)'}">${x.st}</b></div></div>
+  <div class="wrap pdb"><div><h2>عن المشروع</h2><p style="color:var(--mute);font-size:18px">${x.d}</p><p style="color:var(--mute);margin-top:14px">التنفيذ تم حسب كود البناء السعودي، مع إشراف هندسي يومي وتقارير أسبوعية للمالك.</p><div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/quote">مشروع مشابه؟ اطلب تقدير</a><a class="btn o" href="#/p/${nx.id}">المشروع التالي</a></div></div>
+  <div><h2>مراحل التنفيذ</h2><div class="phase">${x.ph.map(p => `<div><div class="h"><span>${p[0]}</span><span>${ar(p[1])}٪</span></div><div class="bar" role="progressbar" aria-valuenow="${p[1]}" aria-valuemin="0" aria-valuemax="100" aria-label="${p[0]}"><i style="width:${p[1]}%"></i></div></div>`).join('')}</div></div></div>`;
+}
+/* quote */
+const TY = [['فيلا سكنية','',1700],['عمارة سكنية','',1500],['مبنى تجاري','',1900],['مستودع','',1100]];
+const SC = [['عظم فقط','هيكل خرساني',.55],['عظم + تشطيب','تسليم مفتاح',1],['ترميم','مبنى قائم',.42],['تشطيب فقط','على هيكل جاهز',.48]];
+const FN = [['اقتصادي','',.85],['متوسط','',1],['فاخر','',1.35],['فاخر جدًا','',1.7]];
+const radio = (id, name, arr, def) => $('#' + id).innerHTML = arr.map((x,i) => `<label><input type="radio" name="${name}" value="${i}" ${i===def?'checked':''}><span>${x[0]}${x[1] ? `<small>${x[1]}</small>` : ''}</span></label>`).join('');
+radio('o-type','t',TY,0); radio('o-scope','s',SC,1); radio('o-fin','f',FN,1);
+function est(){
+  const f = new FormData($('#qf')), t = TY[f.get('t')], s = SC[f.get('s')], fn = FN[f.get('f')], a = +f.get('area');
+  const v = a * t[2] * s[2] * (s[0] === 'عظم فقط' ? 1 : fn[2]);
+  const r = n => n >= 1e6 ? ar(+(n/1e6).toFixed(1)) + ' مليون' : ar(Math.round(n/1000)) + ' ألف';
+  $('#areaO').textContent = ar(a) + ' م²';
+  $('#est').textContent = `${r(v*.9)} – ${r(v*1.1)} ر.س`;
+  const months = Math.max(3, Math.round(a / (t[0] === 'مستودع' ? 900 : 180) * s[2] + 2));
+  $('#qd').innerHTML = `<dt>المشروع</dt><dd>${t[0]}</dd><dt>النطاق</dt><dd>${s[0]}</dd><dt>التشطيب</dt><dd>${s[0] === 'عظم فقط' ? '—' : fn[0]}</dd><dt>المدة المتوقعة</dt><dd>${ar(months)} شهر تقريبًا</dd>`;
+}
+$('#qf').addEventListener('input', est); est();
+projects();
+Kit.on('route', (v, p) => { if (v === 'p') detail(p[0]); });
+})();
+</script>
+</body>
+</html>

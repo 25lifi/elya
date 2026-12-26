@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Élya — button from zero (studio prop, filmed for a clip)</title>
+<!-- Studio prop: CSS for an order button typed on the page clock; the preview beside it takes each step once its line is written.
+     The preview is a fictional example page ("مثال"). Never shipped. -->
+<style>
+@font-face{font-family:"CodeAr";src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(/site/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Alex;src:url(/site/assets/fonts/alexandria-arabic-300-normal.woff2) format('woff2');font-weight:300}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0c0910;color:#e9e4ef;font:19px/31px "CodeAr","DejaVu Sans Mono",monospace;overflow:hidden}
+.bar{height:46px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#120e18;border-bottom:1px solid #241c2e}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3145}
+.tab{margin-inline-start:14px;padding:0 16px;height:46px;display:flex;align-items:center;font-size:15px;color:#8d8498}
+.tab.on{color:#f3eef8;border-bottom:2px solid #d6c4e5;background:#171220}
+.bar b{margin-inline-start:auto;font:500 14px/1 "DejaVu Sans",sans-serif;color:#8d8498;letter-spacing:.04em}
+.bar b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ddc9a;margin-inline-end:8px}
+.main{display:grid;grid-template-columns:680px 1fr;height:calc(100% - 46px)}
+pre{font:inherit;padding:22px 0 0;counter-reset:l;white-space:pre;overflow:hidden}
+pre span.l{display:block;padding-inline-start:64px;position:relative;min-height:31px}
+pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:44px;text-align:right;color:#4a4156}
+pre span.l.cur{background:rgba(214,196,229,.07)}
+.k{color:#b79bff}.s{color:#e9cf9a}.n{color:#f0a8c0}.c{color:#7c748a}.f{color:#9fd3ff}
+.caret{display:inline-block;width:10px;height:22px;background:#d6c4e5;vertical-align:-4px;margin-inline-start:1px}
+.pv{position:relative;background:#08060b;border-inline-start:1px solid #241c2e;display:grid;place-items:center}
+.ph{width:330px;height:600px;border-radius:38px;background:#f6efe6;overflow:hidden;position:relative;direction:rtl;font-family:Plex;color:#3a2418;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ph .img{height:330px;background:url(/site/demos/sweets/img/cake.webp) center/cover}
+.ph h3{font-family:Alex;font-weight:300;font-size:30px;padding:22px 24px 6px}
+.ph p{padding:0 24px;font-size:15px;opacity:.7}
+.ex{position:absolute;top:16px;left:16px;background:rgba(58,36,24,.82);color:#fff8ef;font-size:13px;padding:3px 10px;border-radius:999px}
+#b{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);white-space:nowrap;border:1px dashed #b9a99a;color:#3a2418;background:transparent;
+   font-family:serif;font-size:16px;padding:6px 10px;border-radius:0;transition:all .45s cubic-bezier(.2,.8,.2,1)}
+#b.s1{font:600 22px Plex;border-style:solid;border-color:transparent}
+#b.s2{background:#6d2bd9;color:#fff}
+#b.s3{border-radius:999px;padding:18px 44px}
+#b.s4{box-shadow:0 14px 30px rgba(109,43,217,.42)}
+#b.s5{transform:translateX(-50%) scale(.94)}
+.step{position:absolute;top:26px;right:30px;font:600 24px Plex;color:#d6c4e5;opacity:.85;direction:rtl}
+/* portrait (filmed for a vertical clip): the code on top, big; the example page below it */
+@media (orientation:portrait){
+  html,body{font:27px/42px "CodeAr","DejaVu Sans Mono",monospace}
+  .bar{height:58px}.tab{height:58px;font-size:18px}.bar b{font-size:16px}
+  .main{grid-template-columns:1fr;grid-template-rows:500px 1fr;height:calc(100% - 58px)}
+  pre{padding-top:26px}pre span.l{padding-inline-start:70px;min-height:42px}pre span.l::before{width:48px}
+  .caret{width:13px;height:30px;vertical-align:-6px}
+  .pv{border-inline-start:0;border-top:1px solid #241c2e}
+  .ph{transform:scale(1.13);transform-origin:50% 50%}
+  .step{font-size:26px!important}
+}
+</style>
+</head>
+<body>
+<div class="bar"><i></i><i></i><i></i><span class="tab on">order-button.css</span><span class="tab">index.html</span><b>LIVE PREVIEW</b></div>
+<div class="main"><pre id="code"></pre><div class="pv"><div class="step" id="st"></div><div class="ph"><span class="ex">مثال</span><div class="img"></div><h3>كيكة الشوكولاتة</h3><p>تكفي ٨ أشخاص</p><span id="b">اطلب الحين</span></div></div></div>
+<script>
+// [text, step class applied once this piece is typed, label]
+const PARTS = [
+  ['/* زر الطلب — من الصفر */\n.order {\n', 0, ''],
+  ['  font: 600 22px Plex;\n', 's1', '١ الخط'],
+  ['  background: #6d2bd9;\n  color: #fff;\n', 's2', '٢ اللون'],
+  ['  border-radius: 999px;\n  padding: 18px 44px;\n', 's3', '٣ الشكل'],
+  ['  box-shadow: 0 14px 30px #6d2bd96b;\n}\n', 's4', '٤ الظل'],
+  ['.order:active { scale: .94; }', 's5', '٥ الضغطة'],
+];
+const SRC = PARTS.map((p) => p[0]).join(''), Q = new URLSearchParams(location.search), CPS = +(Q.get('cps') || 34), HOLD = 0.35;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const RX = /(\/\*.*?\*\/)|(#[0-9a-f]{3,8}\b)|(\.[a-z-]+(?::[a-z]+)?)(?=\s*\{)|\b(\d+(?:\.\d+)?(?:px)?)\b|\b([a-z-]+)(?=:)/gm;
+function paint(line) { let out = '', i = 0, m; RX.lastIndex = 0; while ((m = RX.exec(line))) { out += esc(line.slice(i, m.index)); const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'f'; out += `<span class="${cls}">${esc(m[0])}</span>`; i = m.index + m[0].length; } return out + esc(line.slice(i)); }
+const ends = []; { let n = 0; for (const p of PARTS) { n += p[0].length; ends.push(n); } }
+const code = document.getElementById('code'), b = document.getElementById('b'), st = document.getElementById('st'), t0 = performance.now();
+function frame() {
+  const t = Math.max(0, (performance.now() - t0) / 1000), n = Math.floor(t * CPS), shown = SRC.slice(0, n), lines = shown.split('\n'), done = n >= SRC.length;
+  code.innerHTML = lines.map((l, i) => `<span class="l${i === lines.length - 1 && !done ? ' cur' : ''}">${paint(l)}${i === lines.length - 1 && (done ? Math.floor(t * 2) % 2 === 0 : true) ? '<span class="caret"></span>' : ''}</span>`).join('');
+  const cls = [], tEnd = (k) => ends[k] / CPS + HOLD; let label = '';
+  PARTS.forEach((p, k) => { if (p[1] && t >= tEnd(k)) { cls.push(p[1]); label = p[2]; } });
+  if (t >= tEnd(PARTS.length - 1) + 0.45) cls.splice(cls.indexOf('s5'), 1);   // the press lets go
+  b.className = cls.join(' '); st.textContent = label;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

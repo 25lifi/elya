@@ -1,0 +1,6 @@
+{"fps": 30, "w": 1080, "h": 1920, "scale": 100, "samples": 6, "noise": 0.08, "format": "png", "world": 0.25, "bounces": 3, "diffuse": 1, "glossy": 2, "transparent": 2, "denoise": "HIGH",
+ "kit": "phone", "dur": 3.0, "look": {"mint": "#e8c58c", "blue": "#a76ddd"},
+ "screen": "footage/elya/perfume-m", "screen_from": 0.0, "screen_skip": 4.6, "screen_glow": 1.0,
+ "turn": [[0, -38, 26, -14], [0.8, 4, 4, -2], [3.0, -6, 2, 1]], "float": [[0, -0.7], [0.8, 0.0], [3.0, 0.06]],
+ "cam": {"keys": [[0, 0, 2, 3.2, 0, 0, 0.16, 50], [3.0, 4, 3, 2.85, 0, 0, 0.16, 50]], "fstop": 2.8, "focus": [[0, 0, -0.1, 0]]},
+ "anchors": {"chips": {"obj": "pscreen", "uv": [0.5, 0.744]}, "top": {"obj": "pscreen", "uv": [0.5, 0.15]}}}

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مَسكن — عقارات الرياض</title>
+<meta name="description" content="نموذج تصميم لمكتب عقاري: بحث وفلترة العقارات، صفحة تفاصيل بالصور، حاسبة تمويل، وطلب معاينة. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2420">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/villa.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/alexandria.css">
+<link rel="stylesheet" href="../_fonts/tajawal.css">
+<style>
+:root{--ink:#1c2420;--stone:#efece6;--terra:#b5532f;--mute:#6b706c;--line:rgba(28,36,32,.12);--w:#fff;
+  --kit-bg:#fff;--kit-fg:#1c2420;--kit-accent:#b5532f;--kit-accent-fg:#fff;--kit-line:rgba(28,36,32,.12);--kit-font:"Tajawal",sans-serif;--kit-radius:6px}
+body{background:var(--w);color:var(--ink);font:400 16.5px/1.75 "Tajawal",sans-serif}
+.wrap{width:min(1300px,100% - 36px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Alexandria",sans-serif;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:6px;background:var(--terra);color:#fff;font-weight:700}
+.btn.d{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px "Alexandria"}
+.logo svg{width:32px}
+.top nav{display:flex;gap:26px;font-weight:500}
+.top nav a[aria-current]{color:var(--terra)}
+.top .r{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.fav{position:relative;width:46px;height:46px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center}
+.fav b{position:absolute;top:-6px;inset-inline-end:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--terra);color:#fff;font-size:11px;line-height:20px;text-align:center}
+@media (max-width:860px){.top nav{display:none}.top .btn{display:none}}
+.tabs-m{display:none}
+@media (max-width:860px){.tabs-m{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .tabs-m a{display:grid;justify-items:center;padding:8px 0 10px;font-size:12px;color:var(--mute)}.tabs-m a[aria-current]{color:var(--terra)}.tabs-m svg{width:22px;height:22px}
+ body{padding-bottom:64px}.kit-fab{bottom:80px!important}}
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,18,16,.85),rgba(14,18,16,.1) 60%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(30px,6vh,60px);display:grid;gap:22px}
+.hero h1{font-size:clamp(38px,5.4vw,76px);max-width:14ch}
+.hero p{font-size:18px;opacity:.85;max-width:44ch}
+.search{background:#fff;color:var(--ink);border-radius:8px;padding:10px;display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:8px;align-items:center;max-width:980px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.seg{display:flex;background:var(--stone);border-radius:6px;padding:4px}
+.seg button{min-height:42px;padding:0 18px;border-radius:4px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.sel{display:grid;padding:4px 12px;border-inline-start:1px solid var(--line)}
+.sel span{font-size:12px;color:var(--mute)}
+.sel select{border:0;background:none;font:700 16px Tajawal;padding:0;min-height:30px;color:var(--ink)}
+@media (max-width:860px){.search{grid-template-columns:1fr 1fr}.search .seg{grid-column:1/-1}.search .seg button{flex:1}.sel{border:1px solid var(--line);border-radius:6px}.search .btn{grid-column:1/-1}.sel.dist{grid-column:1/-1}}
+.sec{padding-block:clamp(56px,8vw,100px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(28px,3.4vw,44px)}
+.sh p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.lc{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .3s}
+.lc:hover{box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.lc .im{position:relative;aspect-ratio:3/2;overflow:hidden}
+.lc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.lc:hover .im img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:#fff;padding:3px 10px;border-radius:4px;font-size:13px;font-weight:700}
+.badge.r{background:var(--terra);color:#fff}
+.hb{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink)}
+.hb[aria-pressed=true]{color:var(--terra)}
+.hb[aria-pressed=true] path{fill:currentColor}
+.lc .b{padding:16px 18px 18px;display:grid;gap:6px}
+.lc .pr{font:700 22px "Alexandria"}
+.lc .pr small{font:400 14px Tajawal;color:var(--mute)}
+.lc h3{font:500 16px Tajawal}
+.lc .loc{color:var(--mute);font-size:14.5px}
+.specs{display:flex;gap:16px;padding-top:10px;margin-top:4px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.specs span{display:flex;gap:6px;align-items:center}
+.specs svg{width:18px;height:18px}
+.dists{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dists a{position:relative;aspect-ratio:1/1.1;border-radius:8px;overflow:hidden;color:#fff;display:grid;align-items:end;padding:18px}
+.dists img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dists a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 55%)}
+.dists span{position:relative;z-index:1;font:600 20px Alexandria}
+.dists small{display:block;font:400 14px Tajawal;opacity:.85}
+@media (max-width:860px){.dists{grid-template-columns:1fr 1fr}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;background:var(--stone);border-radius:10px;padding:clamp(26px,4vw,50px)}
+.why h3{font-size:20px;margin-bottom:6px}
+.why p{color:var(--mute)}
+.why i{display:block;font:700 15px Alexandria;color:var(--terra);margin-bottom:10px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+/* list */
+.lh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-block:30px 18px}
+.lh h1{font-size:clamp(26px,3vw,38px)}
+.lh p{color:var(--mute)}
+.lay{display:grid;grid-template-columns:280px 1fr;gap:30px;padding-bottom:100px;align-items:start}
+.filters{position:sticky;top:90px;display:grid;gap:20px;border:1px solid var(--line);border-radius:8px;padding:20px}
+.filters h3{font:700 15px Tajawal;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 14px;border-radius:6px;border:1px solid var(--line);font-size:14.5px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--terra)}
+.lay .grid{grid-template-columns:repeat(2,1fr)}
+.tools{display:flex;gap:8px;align-items:center}
+.tools select,.fi{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fff;font:500 15px Tajawal;width:100%}
+.view{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.view button{min-height:42px;padding:0 14px;font-size:14px}
+.view button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mapv{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#e8e4da}
+.mapv svg.base{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(50%,-100%);background:var(--ink);color:#fff;padding:4px 10px;border-radius:6px;font:700 13px Alexandria;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.pin::after{content:"";position:absolute;bottom:-5px;inset-inline-end:calc(50% - 5px);border:5px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.pin:hover,.pin:focus-visible{background:var(--terra)}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:8px}
+.ftog{display:none}
+@media (max-width:900px){.lay{grid-template-columns:1fr}.filters{position:relative;top:0;display:none}.filters.open{display:grid}.ftog{display:inline-flex}.lay .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.lay .grid{grid-template-columns:1fr}}
+/* detail */
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:min(62vh,560px);margin-top:20px}
+.gal button{border-radius:8px;overflow:hidden;position:relative}
+.gal button:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .more{position:absolute;inset-inline-start:12px;bottom:12px;background:#fff;padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px}
+@media (max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:420px}.gal button:first-child{grid-column:1/3;grid-row:auto}}
+.det{display:grid;grid-template-columns:1fr 380px;gap:clamp(24px,4vw,60px);padding-block:30px 100px;align-items:start}
+.det h1{font-size:clamp(26px,3vw,38px)}
+.det .pr{font:700 clamp(28px,3vw,36px) Alexandria;color:var(--terra)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;margin:22px 0}
+.kv div{padding:16px;border-inline-start:1px solid var(--line)}
+.kv div:first-child{border:0}
+.kv small{display:block;color:var(--mute);font-size:13px}
+.kv b{font:600 20px Alexandria}
+@media (max-width:620px){.kv{grid-template-columns:1fr 1fr}.kv div:nth-child(3){border-inline-start:0}.kv div:nth-child(n+3){border-top:1px solid var(--line)}}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:12px 0 26px}
+.feat li{display:flex;gap:8px;align-items:center}
+.feat li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--terra)}
+.det h2{font-size:22px;margin-top:10px}
+.side{position:sticky;top:90px;display:grid;gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px}
+.box h3{font-size:18px}
+.box label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.calc output{font:700 26px Alexandria;color:var(--ink)}
+.agent{display:flex;gap:12px;align-items:center}
+.agent i{width:48px;height:48px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font:700 18px Alexandria;font-style:normal}
+@media (max-width:960px){.det{grid-template-columns:1fr}.side{position:relative;top:0}}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slots button{min-height:40px;border:1px solid var(--line);border-radius:6px;font-size:14px}
+.slots button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lb{display:grid;gap:10px;padding:14px}
+.lb img{width:100%;max-height:70vh;object-fit:contain;border-radius:6px;background:#000}
+.lb .n{display:flex;justify-content:space-between;align-items:center}
+/* sell */
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);padding-block:40px 100px;align-items:start}
+.sell h1{font-size:clamp(32px,4vw,54px)}
+.sell .im{border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.sell .im img{width:100%;height:100%;object-fit:cover}
+.sell form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est{background:var(--stone);border-radius:8px;padding:18px}
+.est b{font:700 28px Alexandria;color:var(--terra)}
+@media (max-width:860px){.sell{grid-template-columns:1fr}.sell .im{aspect-ratio:16/10}}
+footer{background:var(--ink);color:#c9cec9;padding:50px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <a class="logo" href="#/" aria-label="مسكن، الرئيسية"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15L16 5l12 10v12H4z" fill="#b5532f"/><path d="M12 27v-8h8v8" fill="#fff"/></svg>مَسكن</a>
+  <nav aria-label="القائمة"><a href="#/list/buy">للبيع</a><a href="#/list/rent">للإيجار</a><a href="#/sell">اعرض عقارك</a></nav>
+  <div class="r"><a class="fav" href="#/list/fav" aria-label="المفضلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-8-5-8-11a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg><b id="favc" hidden>0</b></a><a class="btn d" href="#/sell">قيّم عقارك مجانًا</a></div>
+</div></header>
+<nav class="tabs-m" aria-label="تنقل الجوال" data-kit-hide>
+  <a href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7v10H3z"/></svg>الرئيسية</a>
+  <a href="#/list/buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>ابحث</a>
+  <a href="#/sell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>اعرض عقارك</a>
+</nav>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2600">
+    <img src="img/villa.webp" alt="فيلا حديثة بواجهة بيضاء ومسبح" width="1600" height="1067" fetchpriority="high">
+    <div class="wrap">
+      <h1 data-k>بيتك الجاي في الرياض، نختصر عليك البحث</h1>
+      <p data-k style="--d:.08s">عقارات شمال الرياض، كلها معاينة من فريقنا وموثقة بالصور والمساحات الفعلية.</p>
+      <form class="search" id="hs" data-k style="--d:.16s">
+        <div class="seg" role="group" aria-label="نوع العرض"><button type="button" aria-pressed="true" data-deal="buy">شراء</button><button type="button" aria-pressed="false" data-deal="rent">إيجار</button></div>
+        <label class="sel dist"><span>الحي</span><select name="d"><option value="">كل الأحياء</option></select></label>
+        <label class="sel"><span>النوع</span><select name="t"><option value="">الكل</option><option>فيلا</option><option>شقة</option><option>دوبلكس</option><option>تاون هاوس</option></select></label>
+        <label class="sel"><span>الغرف</span><select name="b"><option value="0">أي عدد</option><option value="3">٣+</option><option value="4">٤+</option><option value="5">٥+</option></select></label>
+        <button class="btn" type="submit">ابحث</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><div><h2>أحدث العروض</h2><p>تنضاف عروض جديدة كل أسبوع.</p></div><a class="btn o" href="#/list/buy">كل العقارات</a></div>
+    <div class="grid" id="latest"></div>
+  </div>
+  <div class="wrap" data-shot>
+    <div class="sh" data-k><h2>تصفّح حسب الحي</h2></div>
+    <div class="dists" id="dists"></div>
+  </div>
+  <div class="wrap sec" data-shot><div class="why">
+    <div data-k><i>٠١</i><h3>معاينة قبل النشر</h3><p>ما ننشر عقار ما شفناه. الصور والمساحات من زيارتنا.</p></div>
+    <div data-k style="--d:.06s"><i>٠٢</i><h3>سعر واضح</h3><p>السعر المكتوب هو السعر، والعمولة مذكورة في كل إعلان.</p></div>
+    <div data-k style="--d:.12s"><i>٠٣</i><h3>مستشار واحد</h3><p>من أول معاينة لين الإفراغ، تتعامل مع شخص واحد يعرف طلبك.</p></div>
+  </div></div>
+</section>
+
+<section data-view="list" data-title="العقارات">
+  <div class="wrap lh"><div><h1 id="lt">عقارات للبيع</h1><p id="lc"></p></div>
+    <div class="tools"><button class="btn o ftog" type="button" id="ftog" aria-expanded="false">الفلاتر</button>
+      <label><span class="sr">ترتيب</span><select id="sort"><option value="new">الأحدث</option><option value="lo">السعر: الأقل</option><option value="hi">السعر: الأعلى</option><option value="ar">المساحة</option></select></label>
+      <div class="view" role="group" aria-label="طريقة العرض"><button type="button" aria-pressed="true" data-v="grid">شبكة</button><button type="button" aria-pressed="false" data-v="map">خريطة</button></div></div>
+  </div>
+  <div class="wrap lay">
+    <aside class="filters" id="filters" aria-label="الفلاتر">
+      <div><h3>العرض</h3><div class="chips" data-f="deal"><button type="button" data-v="buy">بيع</button><button type="button" data-v="rent">إيجار</button></div></div>
+      <div><h3>نوع العقار</h3><div class="chips" data-f="type"><button type="button" data-v="">الكل</button><button type="button" data-v="فيلا">فيلا</button><button type="button" data-v="شقة">شقة</button><button type="button" data-v="دوبلكس">دوبلكس</button><button type="button" data-v="تاون هاوس">تاون هاوس</button></div></div>
+      <div><h3>غرف النوم</h3><div class="chips" data-f="beds"><button type="button" data-v="0">أي</button><button type="button" data-v="3">٣+</button><button type="button" data-v="4">٤+</button><button type="button" data-v="5">٥+</button></div></div>
+      <div><h3>أعلى سعر: <span id="maxl"></span></h3><input type="range" id="max" aria-label="أعلى سعر"></div>
+      <div><h3><label for="fd">الحي</label></h3><select class="fi" id="fd"><option value="">كل الأحياء</option></select></div>
+      <button class="btn o" type="button" id="reset">مسح الفلاتر</button>
+    </aside>
+    <div id="results" data-shot="2600"></div>
+  </div>
+</section>
+
+<section data-view="p" data-title="تفاصيل العقار"><div class="wrap" id="pd"></div></section>
+
+<section data-view="sell" data-title="اعرض عقارك">
+  <div class="wrap sell" data-shot="2600">
+    <div style="display:grid;gap:20px"><h1>تبي تبيع أو تأجر؟ نقيّم عقارك مجانًا</h1><p style="color:var(--mute);font-size:18px">عبّ البيانات وتطلع لك قيمة تقديرية مبدئية، بعدها نتواصل لمعاينة فعلية.</p><div class="im"><img src="img/living-s.webp" alt="صالة معيشة حديثة بإضاءة طبيعية" loading="lazy" width="760" height="507"></div></div>
+    <form id="sf" data-demo="sell">
+      <div class="seg" role="group" aria-label="نوع العرض" id="sdeal"><button type="button" aria-pressed="true" style="flex:1">بيع</button><button type="button" aria-pressed="false" style="flex:1">إيجار</button></div>
+      <div class="two"><label><span class="sr">نوع العقار</span><select class="fi" name="t" id="st"><option value="5200">فيلا</option><option value="6100">شقة</option><option value="5600">دوبلكس</option><option value="5400">تاون هاوس</option></select></label><label><span class="sr">الحي</span><select class="fi" name="d" id="sd"></select></label></div>
+      <div class="two"><label><span class="sr">المساحة</span><input class="fi" type="number" name="a" id="sa" value="400" min="80" max="3000" inputmode="numeric" aria-label="المساحة م²"></label><label><span class="sr">عمر العقار</span><select class="fi" name="age" id="sg"><option value="1">جديد</option><option value=".93">١–٥ سنوات</option><option value=".85">٥–١٠ سنوات</option><option value=".75">أكثر من ١٠</option></select></label></div>
+      <div class="est" aria-live="polite"><small style="color:var(--mute)">القيمة التقديرية المبدئية</small><br><b id="est"></b><p style="font-size:13px;color:var(--mute);margin-top:4px">رقم توضيحي للنموذج، مو تقييم معتمد.</p></div>
+      <div class="two"><input class="fi" name="n" required placeholder="الاسم" aria-label="الاسم" autocomplete="name"><input class="fi" name="ph" required placeholder="05xxxxxxxx" inputmode="tel" aria-label="الجوال" autocomplete="tel"></div>
+      <button class="btn" type="submit">اطلب معاينة مجانية</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><span class="logo">مَسكن</span><p style="margin-top:8px">مكتب عقاري خيالي ضمن نماذج تصميم elyaweb. العقارات والأسعار للعرض فقط.</p></div><nav style="display:flex;gap:20px" aria-label="روابط"><a href="#/list/buy">للبيع</a><a href="#/list/rent">للإيجار</a><a href="#/sell">اعرض عقارك</a></nav></div></footer>
+
+<script>window.KIT={id:'estate',name:'مَسكن',tag:'مكتب عقاري: بحث وفلاتر، خريطة، تفاصيل بالصور وحاسبة تمويل',cart:false,tour:['#/','#/list/buy','#/p/malqa'],forms:{sell:()=>Kit.toast('وصل طلبك. في الموقع الحقيقي يتواصل معك المستشار خلال يوم عمل.')}};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const money = (p, deal) => deal === 'rent' ? `${ar(p)} <small>ر.س / سنة</small>` : (p >= 1e6 ? `${ar(+(p/1e6).toFixed(2))} <small>مليون ر.س</small>` : `${ar(p)} <small>ر.س</small>`);
+const DIST = {'الملقا':[62,30],'النرجس':[48,14],'حطين':[78,40],'العارض':[30,10],'الياسمين':[40,34],'الصحافة':[50,46],'القيروان':[70,20],'الربيع':[30,52]};
+const L = [
+ {id:'malqa',t:'فيلا',deal:'buy',p:4850000,a:525,bd:6,ba:7,d:'الملقا',img:'villa',g:['villa','pool','living','wood'],age:'جديدة',f:['مسبح خاص','مصعد','غرفة سائق','ملحق خارجي','تكييف مركزي','ضمانات ١٠ سنوات'],n:'فيلا مودرن بواجهة حجر'},
+ {id:'narjis',t:'فيلا',deal:'buy',p:3950000,a:450,bd:5,ba:6,d:'النرجس',img:'pool',g:['pool','garden','lounge','wood'],age:'سنتين',f:['مسبح','حديقة','غرفة خادمة','مجلس رجال منفصل','موقف لسيارتين'],n:'فيلا مع مسبح وحديقة'},
+ {id:'hittin',t:'دوبلكس',deal:'buy',p:2650000,a:360,bd:5,ba:5,d:'حطين',img:'modern',g:['modern','garden','living','kitchen'],age:'جديد',f:['حوش أمامي','سطح خاص','مطبخ مجهز','مدخلين'],n:'دوبلكس زاوية على شارعين'},
+ {id:'arid',t:'فيلا',deal:'buy',p:3300000,a:400,bd:5,ba:6,d:'العارض',img:'night',g:['night','pool','lounge','living'],age:'جديدة',f:['إضاءة واجهات','نظام منزل ذكي','مسبح','مصعد'],n:'فيلا بتصميم معاصر'},
+ {id:'yasmin',t:'شقة',deal:'buy',p:980000,a:165,bd:3,ba:3,d:'الياسمين',img:'tower',g:['tower','flat','kitchen','lounge'],age:'٣ سنوات',f:['دور أول','مدخل خاص','موقف مظلل','مطبخ راكب'],n:'شقة عوائل بمدخل خاص'},
+ {id:'sahafa',t:'شقة',deal:'rent',p:72000,a:190,bd:3,ba:3,d:'الصحافة',img:'lounge',g:['lounge','kitchen','flat','living'],age:'جديدة',f:['مفروشة بالكامل','نادي رياضي','أمن ٢٤ ساعة','مسبح مشترك'],n:'شقة مفروشة في مجمع'},
+ {id:'qairawan',t:'تاون هاوس',deal:'buy',p:1850000,a:280,bd:4,ba:4,d:'القيروان',img:'wood',g:['wood','garden','living','flat'],age:'جديد',f:['حديقة خاصة','سطح','غرفة غسيل','قريب من الخدمات'],n:'تاون هاوس بتشطيب خشبي'},
+ {id:'rabie',t:'شقة',deal:'rent',p:58000,a:150,bd:3,ba:2,d:'الربيع',img:'living',g:['living','lounge','flat','wood'],age:'سنة',f:['دور أرضي','حوش صغير','مكيفات سبليت','قريبة من المترو'],n:'شقة أرضية مع حوش'},
+];
+const favs = new Set(JSON.parse(sessionStorage.getItem('estate-fav') || '[]'));
+const favUI = () => { const b = $('#favc'); b.hidden = !favs.size; b.textContent = ar(favs.size); sessionStorage.setItem('estate-fav', JSON.stringify([...favs])); };
+const heart = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-8-5-8-11a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg>';
+const sp = { bd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 18v-7h18v7M3 14h18M6 11V7h5v4"/></svg>', ba:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4zM6 12V5a2 2 0 014 0"/></svg>', a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5V4"/></svg>' };
+const card = x => `<article class="lc" data-k><a class="im" href="#/p/${x.id}"><img src="img/${x.img}-s.webp" alt="${x.n} في حي ${x.d}" loading="lazy" width="760" height="507"><span class="badge ${x.deal==='rent'?'r':''}">${x.deal==='rent'?'للإيجار':'للبيع'}</span></a><button class="hb" type="button" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="أضف ${x.n} للمفضلة">${heart}</button>
+  <a class="b" href="#/p/${x.id}"><div class="pr">${money(x.p, x.deal)}</div><h3>${x.n}</h3><div class="loc">${x.t} · حي ${x.d}، الرياض</div><div class="specs"><span>${sp.bd}${ar(x.bd)} غرف</span><span>${sp.ba}${ar(x.ba)} دورات</span><span>${sp.a}${ar(x.a)} م²</span></div></a></article>`;
+D.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (!b) return; e.preventDefault(); const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); D.querySelectorAll(`[data-fav="${id}"]`).forEach(x => x.setAttribute('aria-pressed', favs.has(id))); favUI(); Kit.toast(favs.has(id) ? 'انضاف للمفضلة' : 'انشال من المفضلة'); if (location.hash.includes('fav')) list(); });
+$('#latest').innerHTML = L.slice(0,6).map(card).join('');
+const dimg = {'الملقا':'villa','النرجس':'pool','حطين':'modern','العارض':'night'};
+$('#dists').innerHTML = Object.entries(dimg).map(([d,i]) => `<a href="#/list/buy" data-dist="${d}" data-k><img src="img/${i}-s.webp" alt="" loading="lazy" width="760" height="507"><span>${d}<small>${ar(L.filter(x=>x.d===d).length)} عقار</small></span></a>`).join('');
+const dopts = Object.keys(DIST).map(d => `<option>${d}</option>`).join('');
+D.querySelectorAll('select[name=d]').forEach(s => s.insertAdjacentHTML('beforeend', dopts)); $('#fd').insertAdjacentHTML('beforeend', dopts); $('#sd').innerHTML = dopts;
+/* filter state */
+const F = {deal:'buy', type:'', beds:0, max:0, dist:'', sort:'new', view:'grid', fav:false};
+let hdeal = 'buy';
+$('#hs .seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hdeal = b.dataset.deal; $('#hs .seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#hs').addEventListener('submit', e => { e.preventDefault(); const fd = new FormData(e.target); Object.assign(F, {type:fd.get('t'), beds:+fd.get('b'), dist:fd.get('d'), max:0}); location.hash = '#/list/' + hdeal; });
+D.addEventListener('click', e => { const a = e.target.closest('[data-dist]'); if (a) Object.assign(F, {dist:a.dataset.dist, type:'', beds:0, max:0}); });
+function bounds(){ const xs = L.filter(x => x.deal === F.deal).map(x => x.p); return [Math.min(...xs), Math.max(...xs)]; }
+function syncF(){
+  D.querySelectorAll('.chips').forEach(c => { const k = c.dataset.f; c.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v) === String(F[k]))); });
+  const [lo, hi] = bounds(), r = $('#max'); const step = F.deal === 'rent' ? 1000 : 50000;
+  r.min = Math.floor(lo/step)*step; r.max = Math.ceil(hi/step)*step; r.step = step; if (!F.max || F.max > +r.max || F.max < +r.min) F.max = +r.max; r.value = F.max;
+  $('#maxl').innerHTML = money(F.max, F.deal); $('#fd').value = F.dist; $('#sort').value = F.sort;
+}
+function list(){
+  syncF();
+  let xs = F.fav ? L.filter(x => favs.has(x.id)) : L.filter(x => x.deal === F.deal && (!F.type || x.t === F.type) && x.bd >= F.beds && x.p <= F.max && (!F.dist || x.d === F.dist));
+  xs = [...xs].sort((a,b) => F.sort === 'lo' ? a.p - b.p : F.sort === 'hi' ? b.p - a.p : F.sort === 'ar' ? b.a - a.a : 0);
+  $('#lt').textContent = F.fav ? 'المفضلة' : (F.deal === 'rent' ? 'عقارات للإيجار' : 'عقارات للبيع') + (F.dist ? ` في ${F.dist}` : '');
+  $('#lc').textContent = `${ar(xs.length)} عقار`;
+  if (!xs.length) { $('#results').innerHTML = `<div class="empty">${F.fav ? 'ما أضفت شي للمفضلة للحين. اضغط على القلب في أي عقار.' : 'ما فيه نتائج بهالفلاتر. جرّب توسّع السعر أو تغير الحي.'}</div>`; return; }
+  if (F.view === 'map') {
+    const roads = '<path d="M0 30 H100 M0 62 H100 M24 0 V100 M58 0 V100 M86 0 V100" stroke="#fff" stroke-width="2.4"/><path d="M0 85 Q40 70 100 88" stroke="#f6d27a" stroke-width="3.5" fill="none"/><rect x="34" y="40" width="14" height="14" rx="2" fill="#cfe0c3"/><rect x="66" y="68" width="12" height="10" rx="2" fill="#cfe0c3"/>';
+    $('#results').innerHTML = `<div class="mapv"><svg class="base" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${roads}</svg>${xs.map(x => { const [l,t] = DIST[x.d]; return `<a class="pin" href="#/p/${x.id}" style="right:${l}%;top:${t + 18}%" aria-label="${x.n}، ${x.d}">${x.deal==='rent' ? ar(Math.round(x.p/1000)) + ' ألف' : ar(+(x.p/1e6).toFixed(1)) + ' م'}</a>`; }).join('')}</div><p style="font-size:13px;color:var(--mute);margin-top:8px">خريطة توضيحية للنموذج. في الموقع الحقيقي تُربط بخرائط جوجل.</p>`;
+  } else $('#results').innerHTML = `<div class="grid">${xs.map(card).join('')}</div>`;
+  Kit.reveal();
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('.chips button'); if (!b) return; const k = b.parentElement.dataset.f; F[k] = k === 'beds' ? +b.dataset.v : b.dataset.v; F.fav = false; if (k === 'deal') { F.max = 0; location.hash = '#/list/' + F.deal; return; } list(); });
+$('#max').addEventListener('input', e => { F.max = +e.target.value; list(); });
+$('#fd').addEventListener('change', e => { F.dist = e.target.value; list(); });
+$('#sort').addEventListener('change', e => { F.sort = e.target.value; list(); });
+$('#reset').addEventListener('click', () => { Object.assign(F, {type:'', beds:0, max:0, dist:''}); list(); });
+D.querySelector('.view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; F.view = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); });
+$('#ftog').addEventListener('click', e => { const o = $('#filters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
+/* detail */
+function detail(id){
+  const x = L.find(y => y.id === id) || L[0];
+  const rent = x.deal === 'rent';
+  $('#pd').innerHTML = `<div class="gal" data-shot>${x.g.slice(0,3).map((g,i) => `<button type="button" data-lb="${i}" aria-label="افتح الصورة ${ar(i+1)}"><img src="img/${g}${i?'-s':''}.webp" alt="" width="${i?760:1600}" height="${i?507:1067}">${i===2?`<span class="more">كل الصور (${ar(x.g.length)})</span>`:''}</button>`).join('')}</div>
+  <div class="det"><div>
+    <p style="color:var(--mute)">${x.t} ${rent?'للإيجار':'للبيع'} · حي ${x.d}، الرياض</p><h1>${x.n}</h1><div class="pr">${money(x.p, x.deal)}</div>
+    <div class="kv"><div><small>المساحة</small><b>${ar(x.a)} م²</b></div><div><small>غرف النوم</small><b>${ar(x.bd)}</b></div><div><small>دورات المياه</small><b>${ar(x.ba)}</b></div><div><small>العمر</small><b>${x.age}</b></div></div>
+    <h2>عن العقار</h2><p style="margin-top:8px;color:var(--mute)">${x.n} في حي ${x.d}، قريب من الطرق الرئيسية والمدارس. التشطيب ممتاز والتوزيع عملي للعوائل. زرناه بأنفسنا وصورناه بحالته الحالية.</p>
+    <h2>المميزات</h2><ul class="feat" style="list-style:none;padding:0">${x.f.map(f => `<li>${f}</li>`).join('')}</ul>
+    <h2>الموقع</h2><div class="mapv" style="aspect-ratio:16/7;margin-top:10px"><svg class="base" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H100 M0 75 H100 M30 0 V100 M70 0 V100" stroke="#fff" stroke-width="3"/></svg><span class="pin" style="right:50%;top:58%">حي ${x.d}</span></div>
+  </div>
+  <aside class="side">
+    ${rent ? `<div class="box"><h3>الدفعات</h3><p style="color:var(--mute)">دفعتين في السنة: ${ar(x.p/2)} ر.س لكل دفعة. العمولة ٢٫٥٪.</p></div>` : `<form class="box calc" id="calc"><h3>حاسبة التمويل التقريبية</h3>
+      <label>الدفعة الأولى: <span id="dpl"></span><input type="range" name="dp" min="10" max="50" value="10" step="5"></label>
+      <label>المدة: <span id="yl"></span><input type="range" name="y" min="5" max="25" value="20" step="5"></label>
+      <div>القسط الشهري التقريبي<br><output id="mo"></output></div><p style="font-size:12.5px;color:var(--mute)">بنسبة ربح افتراضية ٤٫٥٪ سنويًا. للتوضيح فقط.</p></form>`}
+    <form class="box" data-demo="view"><h3>احجز معاينة</h3><div class="agent"><i>ر</i><div><b>ريم السالم</b><br><small style="color:var(--mute)">مستشارة عقارية (اسم خيالي)</small></div></div>
+      <div class="slots" role="group" aria-label="اليوم">${['بكرة','الأحد','الإثنين'].map((d,i) => `<button type="button" aria-pressed="${!i}">${d}</button>`).join('')}</div>
+      <select class="fi" name="t" aria-label="الوقت"><option>٤:٠٠ م</option><option>٥:٣٠ م</option><option>٧:٠٠ م</option></select>
+      <input class="fi" name="ph" required placeholder="رقم جوالك" inputmode="tel" aria-label="رقم الجوال">
+      <button class="btn" type="submit">أكد موعد المعاينة</button></form>
+    <button class="btn o" type="button" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}">${heart} حفظ في المفضلة</button>
+  </aside></div>
+  <div class="sh"><h2>عقارات مشابهة</h2></div><div class="grid" style="padding-bottom:90px">${L.filter(y => y.id !== x.id && y.deal === x.deal).slice(0,3).map(card).join('')}</div>`;
+  const c = $('#calc');
+  if (c) { const run = () => { const fd = new FormData(c), dp = +fd.get('dp'), y = +fd.get('y'); const P = x.p * (1 - dp/100), r = .045/12, n = y*12; const m = P * r / (1 - Math.pow(1 + r, -n)); $('#dpl').textContent = `${ar(dp)}٪ (${ar(Math.round(x.p*dp/100))} ر.س)`; $('#yl').textContent = `${ar(y)} سنة`; $('#mo').textContent = ar(Math.round(m)) + ' ر.س'; }; c.addEventListener('input', run); run(); }
+  $('#pd').querySelectorAll('.slots button').forEach(b => b.addEventListener('click', () => b.parentElement.querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z === b))));
+  $('#pd').querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => lightbox(x, +b.dataset.lb)));
+  Kit.reveal();
+}
+function lightbox(x, i){
+  const m = Kit.modal(`<div class="lb"><img alt="" id="lbi"><div class="n"><button class="kit-btn" type="button" id="lp">السابقة</button><span id="lbn"></span><button class="kit-btn" type="button" id="ln">التالية</button></div></div>`, {label:'صور ' + x.n, cls:'wide'});
+  const show = () => { m.querySelector('#lbi').src = `img/${x.g[i]}.webp`; m.querySelector('#lbi').alt = `صورة ${i+1} من ${x.n}`; m.querySelector('#lbn').textContent = `${ar(i+1)} / ${ar(x.g.length)}`; };
+  m.querySelector('#lp').onclick = () => { i = (i + x.g.length - 1) % x.g.length; show(); };
+  m.querySelector('#ln').onclick = () => { i = (i + 1) % x.g.length; show(); };
+  show();
+}
+KIT.forms.view = () => Kit.toast('انحجز موعدك (نموذج). في الموقع الحقيقي توصلك رسالة تأكيد.');
+/* sell */
+$('#sdeal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#sdeal').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); est(); });
+const DM = {'الملقا':1.25,'حطين':1.2,'النرجس':1.05,'العارض':1,'الياسمين':1,'الصحافة':.98,'القيروان':1.02,'الربيع':.95};
+function est(){ const rent = $('#sdeal button[aria-pressed=true]').textContent === 'إيجار'; const v = +$('#st').value * (+$('#sa').value || 0) * DM[$('#sd').value] * +$('#sg').value; const lo = rent ? v * .055 : v * .93, hi = rent ? v * .065 : v * 1.07; const r = n => ar(Math.round(n / (rent ? 1000 : 10000)) * (rent ? 1000 : 10000)); $('#est').textContent = `${r(lo)} – ${r(hi)} ر.س${rent ? ' سنويًا' : ''}`; }
+$('#sf').addEventListener('input', est); est();
+favUI();
+Kit.on('route', (v, p) => {
+  if (v === 'list') { if (p[0] === 'fav') F.fav = true; else { F.fav = false; if (p[0] && p[0] !== F.deal) { F.deal = p[0]; F.max = 0; } } list(); }
+  if (v === 'p') detail(p[0]);
+});
+})();
+</script>
+</body>
+</html>

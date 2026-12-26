@@ -1,0 +1,88 @@
+:root{--red:#e23a1c;--yel:#ffc93c;--ink:#141110;--cream:#fff3df}
+html{background:var(--red)}
+body{font:600 17px/1.7 "Cairo",system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 1px 1px,rgba(0,0,0,.13) 1.2px,transparent 1.6px) 0 0/14px 14px,var(--red)}
+::selection{background:var(--yel);color:var(--ink)}
+.nav{position:fixed;z-index:20;inset-block-start:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,64px)}
+.brand{font:400 34px/1 "Lalezar",sans-serif;background:var(--yel);color:var(--ink);padding:4px 18px 8px;border-radius:14px;transform:rotate(-4deg);box-shadow:5px 5px 0 var(--ink);transition:transform .3s}
+.brand:hover{transform:rotate(3deg) scale(1.06)}
+.nav nav{display:flex;gap:6px;background:var(--ink);padding:6px;border-radius:99px}
+.nav nav a{padding:8px 18px;border-radius:99px;font-size:15px;transition:background .25s,color .25s}.nav nav a:hover{background:var(--yel);color:var(--ink)}
+.pill{padding:10px 26px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:800;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.pill:active{transform:translate(4px,4px);box-shadow:none}
+
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px clamp(18px,6vw,90px) 60px}
+.hero-in{max-width:760px}
+.tag{display:inline-block;background:var(--ink);color:var(--yel);padding:6px 16px;border-radius:8px;font-size:14px;transform:rotate(2deg)}
+.hero h1{display:grid;margin-top:8px}
+.hero h1 span{display:block}
+.hero h1 .big{font:400 clamp(120px,24vw,400px)/.82 "Lalezar",sans-serif;color:var(--yel);text-shadow:8px 8px 0 var(--ink);letter-spacing:-.01em}
+.hero h1 .sub{font:400 clamp(34px,5vw,80px)/1.1 "Lalezar",sans-serif;margin-top:18px}
+.lede{max-width:420px;margin-top:16px;font-size:18px}
+.cta{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:16px;background:var(--ink);color:var(--cream);font:400 24px/1 "Lalezar",sans-serif;box-shadow:6px 6px 0 var(--yel);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--yel)}.btn:active{transform:translate(6px,6px);box-shadow:none}
+.btn.line{background:transparent;border:3px solid var(--ink);color:var(--ink);box-shadow:none}
+.btn.xl{font-size:38px;padding:22px 56px;background:var(--yel);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+
+.strip{position:relative;z-index:2;background:var(--yel);color:var(--ink);padding:12px 0 16px;transform:rotate(-2deg) scale(1.04);box-shadow:0 8px 0 var(--ink);direction:ltr}
+.strip .w{font:400 clamp(30px,4.4vw,60px)/1 "Lalezar",sans-serif;white-space:nowrap}.strip .s{color:var(--red)}
+
+.eyebrow{display:inline-block;font:400 20px/1 "Lalezar",sans-serif;color:var(--ink);background:var(--yel);padding:5px 14px 8px;border-radius:8px;transform:rotate(-2deg);margin-bottom:18px}
+.layers{position:relative;height:100svh;display:grid;align-items:center;padding:0 clamp(18px,6vw,90px)}
+.layers-in{max-width:520px}
+.now{animation:slam .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{from{opacity:0;transform:translateY(40px) rotate(3deg) scale(.9)}}
+.idx{font:400 30px/1 "Lalezar",sans-serif;color:var(--yel)}.idx small{font-size:18px;opacity:.7}
+.layers h2{font:400 clamp(64px,9vw,150px)/1 "Lalezar",sans-serif;text-shadow:5px 5px 0 var(--ink)}
+.now p{font-size:20px;max-width:380px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.steps li{padding:5px 14px;border-radius:99px;border:2px solid rgba(20,17,16,.5);color:rgba(20,17,16,.7);font-size:14px;transition:all .3s}
+.steps li.done{background:rgba(20,17,16,.25);color:var(--cream);border-color:transparent}
+.steps li.on{background:var(--ink);color:var(--yel);border-color:var(--ink);transform:scale(1.1) rotate(-2deg)}
+.bar{position:absolute;inset-block-end:0;inset-inline:0;height:10px;background:var(--yel);transform:scaleX(var(--p,0));transform-origin:right}
+
+.build{position:relative;min-height:140svh;display:grid;align-items:center;padding:12svh clamp(18px,6vw,90px)}
+.build-in{max-width:520px}
+.build h2,.menu h2{font:400 clamp(44px,6vw,96px)/1.05 "Lalezar",sans-serif;margin-bottom:24px;text-shadow:4px 4px 0 var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:rgba(20,17,16,.22);border:3px solid transparent;text-align:start;transition:all .2s cubic-bezier(.2,1.4,.4,1)}
+.opt i{width:22px;height:22px;border-radius:7px;border:3px solid var(--cream);flex:none;transition:all .2s}
+.opt span{flex:1}.opt b{font-size:13px;opacity:.85}
+.opt.on{background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg)}
+.opt.on i{background:var(--red);border-color:var(--ink)}
+.total{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:26px;flex-wrap:wrap}
+.total small{display:block;font-size:14px}
+.total strong{display:inline-block;font:400 76px/.9 "Lalezar",sans-serif;color:var(--yel);text-shadow:4px 4px 0 var(--ink);animation:slam .35s both}
+.total em{font-style:normal;font-size:26px}
+
+.menu{position:relative;z-index:2;background:var(--ink);padding:12svh clamp(18px,6vw,90px);border-radius:44px 44px 0 0}
+.menu .eyebrow{transform:rotate(2deg)}.menu h2{text-shadow:4px 4px 0 var(--red)}
+.menu-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:20px}
+.pile{display:grid;place-items:center;direction:ltr}
+.list{display:grid;gap:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:22px;background:#201b19;cursor:pointer;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .25s}
+.row:hover{transform:translateX(-10px) rotate(-1deg);background:#2c2522}
+.row h3{font:400 30px/1.1 "Lalezar",sans-serif}.row p{font-size:14px;opacity:.7;font-weight:400}
+.row b{font:400 34px/1 "Lalezar",sans-serif;color:var(--yel);white-space:nowrap}.row small{font-size:15px}
+.row em{position:absolute;inset-block-start:-12px;inset-inline-end:18px;background:var(--red);padding:1px 12px 3px;border-radius:8px;font:400 16px/1.4 "Lalezar";transform:rotate(-6deg)}
+.hot{position:relative}.eb{display:block}
+
+.order{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:12svh 20px 0;text-align:center;background:linear-gradient(var(--ink),var(--ink) 30px,transparent 30px)}
+.order h2{font:400 clamp(110px,20vw,330px)/.9 "Lalezar",sans-serif;color:var(--yel);text-shadow:8px 8px 0 var(--ink)}
+.order p{font-size:19px}
+.order footer{margin-top:auto;padding-bottom:74px;font-size:13px;font-weight:400}
+
+@media (max-width:820px){
+  .nav nav{display:none}.brand{font-size:28px}
+  .hero{align-items:start;padding:96px 20px 40px}.hero h1 .big{font-size:clamp(96px,29vw,150px);text-shadow:5px 5px 0 var(--ink)}.hero-in{max-width:100%}.hero h1 .sub{font-size:34px;margin-top:10px}
+  .lede{font-size:16px;margin-top:10px}.cta{margin-top:16px}.btn{font-size:21px;padding:13px 26px}
+  .layers{align-items:end;padding:0 20px 70px}.layers-in{text-align:center;margin-inline:auto}.layers h2{font-size:58px}.now p{font-size:16px;margin-inline:auto}.steps{justify-content:center;margin-top:14px;gap:6px}.steps li{font-size:12px;padding:3px 10px}
+  .build{min-height:0;height:210svh;display:block;padding:0}
+  .build-in{position:sticky;top:0;height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 78px}
+  .build h2{font-size:32px;margin-bottom:10px}.build .eyebrow{align-self:flex-start;font-size:16px;margin-bottom:8px}
+  .opts{gap:7px}.opt{padding:8px 10px;gap:8px;font-size:14px;border-radius:12px}.opt i{width:16px;height:16px;border-width:2px;border-radius:5px}.opt b{font-size:11px}
+  .total{margin-top:12px}.total strong{font-size:52px}
+  .menu{padding:9svh 16px;border-radius:30px 30px 0 0}.menu h2{font-size:38px}.menu-in{grid-template-columns:1fr;gap:10px}
+  .row h3{font-size:24px}.row b{font-size:28px}.row{padding:14px 16px}.row:hover{transform:none}
+  .order{padding-top:96px}.order h2{font-size:120px}.btn.xl{font-size:30px;padding:16px 40px}
+}

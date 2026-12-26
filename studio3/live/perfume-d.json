@@ -1,0 +1,5 @@
+{"name": "perfume-d", "url": "/?hq", "w": 1024, "h": 576, "dpr": 1.5, "fps": 60, "dur": 13, "pre": 0.1, "wait": 2600, "settle": 1.5, "desktop": true, "cur0": [0.3, 0.84],
+ "css": ".nav,.mbar{display:none!important}.world-pin{padding-top:0!important}",
+ "scroll": [[0, "sel:#w-athar+0"], [0.6, "sel:#w-athar+0"], [4.6, "sel:#w-athar+280", "sine"], [5.0, "sel:#w-athar+280"], [11, "sel:#w-athar+1150", "sine"], [13, "sel:#w-athar+1150"]],
+ "ptr": [[5.2, 0.34, 0.76], [11.2, 0.3, 0.8]],
+ "taps": [[1.5, "[data-scent=rose]"], [2.7, "[data-scent=oud]", 0.42], [3.9, "[data-scent=amber]", 0.42], [7.6, "[data-scent=rose]", 0.6], [9.4, "[data-scent=oud]", 0.5]]}

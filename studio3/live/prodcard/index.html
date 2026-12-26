@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>elyaweb — studio prop: a product card of the fictional sweets example «كاكاو»</title>
+<!-- Studio prop for the clip «بطاقة منتج من مربع فاضي»: one product card of /demos/sweets/, cut into its layers by
+     clip-studio/tools/snap_parts.cjs (body.solo + .on shows one layer, body.base the empty card). ?p= a product, ?added=1 the button after a tap.
+     The price is only its place (no number). Never shipped. -->
+<link rel="stylesheet" href="/site/demos/_fonts/cairo.css">
+<link rel="stylesheet" href="/site/demos/_fonts/aref-ruqaa.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+body{font:400 15px/1.6 Cairo,sans-serif;color:#2b1a14;padding:40px;width:400px}
+#card{position:relative;width:300px;height:430px;border-radius:30px;background:#fffaf3;box-shadow:inset 0 0 0 1.5px rgba(43,26,20,.08)}
+.p{position:absolute}
+#img{left:16px;right:16px;top:16px;height:226px;border-radius:22px;overflow:hidden}#img img{width:100%;height:100%;object-fit:cover;display:block}
+#fav{top:28px;left:28px;width:40px;height:40px;border-radius:50%;background:rgba(255,250,243,.92);display:grid;place-items:center;color:#e0577a;font-size:20px}
+#name{right:22px;left:22px;top:254px}#name h3{font:700 26px/1.3 "Aref Ruqaa";margin:0}#name small{display:block;color:#8a7465;font-size:13px}
+#price{right:22px;top:326px;height:30px;width:112px;border-radius:15px;background:repeating-linear-gradient(90deg,#efe2cf 0 10px,#f6ecdd 10px 20px);display:grid;place-items:center;color:#8a7465;font-size:12.5px;font-weight:600}
+#btn{right:16px;left:16px;bottom:16px;height:50px;border-radius:25px;background:#e0577a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+body.added #btn{background:#3f7a45}
+body.solo #card{background:transparent;box-shadow:none}body.solo .p{visibility:hidden}body.solo .p.on{visibility:visible}
+body.base .p{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="p" id="img"><img alt=""></div>
+  <div class="p" id="fav">♥</div>
+  <div class="p" id="name"><h3></h3><small></small></div>
+  <div class="p" id="price">مكان السعر</div>
+  <div class="p" id="btn">أضف للسلة</div>
+</div>
+<script>
+const P = {truffle: ['ترافل الهيل', 'truffles', 'علبة هدية بالهيل'], cake: ['كيكة الشوكولاتة', 'cake', 'طبقات وصوص غني'], cup: ['كب كيك التوت', 'cupcake', 'كريمة وتوت طازج'],
+  mac: ['ماكرون مشكل', 'macaron', 'ألوان ونكهات'], cookie: ['كوكيز بقطع الشوكولاتة', 'cookies', 'طري من النص'], donut: ['دونات الألوان', 'donut', 'تغطية ورشّات'],
+  bark: ['بارك الفستق والتمر', 'bark', 'قطع مكسرة باليد'], chunks: ['شوكولاتة داكنة', 'chunks', 'قطع للمحبين']};
+const q = new URLSearchParams(location.search), x = P[q.get('p')] || P.truffle;
+document.querySelector('#img img').src = '/site/demos/sweets/img/' + x[1] + '-s.webp';
+document.querySelector('#name h3').textContent = x[0]; document.querySelector('#name small').textContent = x[2];
+if (q.get('added')) { document.body.classList.add('added'); document.querySelector('#btn').textContent = 'انضافت ✓'; }
+</script>
+</body>
+</html>

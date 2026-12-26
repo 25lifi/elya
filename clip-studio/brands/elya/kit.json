@@ -1,0 +1,153 @@
+{
+ "about": "Élya sound kit: soft and warm, small sounds only, never music. 'sound' = an id of Earshot's kit bank (rendered once; MIT tool, CC0 source recordings); 'file' = Élya's own synthesis in sfx/own/. align: where the take meets the picture.",
+ "roles": {
+  "cut": {
+   "sound": "whoosh_fast/sleeve",
+   "n": 3,
+   "align": "peak",
+   "db": -17
+  },
+  "word": {
+   "sound": "pro_typing_key/soft",
+   "n": 8,
+   "align": "onset",
+   "db": 0
+  },
+  "chip": {
+   "sound": "pro_pop_in/airy",
+   "n": 3,
+   "align": "onset",
+   "db": -14
+  },
+  "step": {
+   "sound": "ui_pop/step",
+   "n": 2,
+   "align": "onset",
+   "db": -13
+  },
+  "click": {
+   "sound": "pro_click/soft",
+   "n": 2,
+   "align": "onset",
+   "db": -7
+  },
+  "tap": {
+   "sound": "pro_tap/finger",
+   "n": 3,
+   "align": "onset",
+   "db": -5
+  },
+  "key": {
+   "sound": "typing_key/laptop",
+   "n": 12,
+   "align": "onset",
+   "db": -12
+  },
+  "key.space": {
+   "sound": "typing_key/thock",
+   "n": 3,
+   "align": "onset",
+   "db": -10
+  },
+  "key.return": {
+   "sound": "typing_key/deep",
+   "n": 2,
+   "align": "onset",
+   "db": -9
+  },
+  "slam": {
+   "sound": "pro_impact/air",
+   "n": 1,
+   "align": "peak",
+   "db": -11
+  },
+  "glint": {
+   "file": "own/glint.wav",
+   "db": -7
+  },
+  "swell": {
+   "file": "own/swell.wav",
+   "db": -3
+  },
+  "seat": {
+   "file": "own/thud.wav",
+   "db": -8
+  },
+  "swish": {
+   "file": "own/swish.wav",
+   "db": 0
+  },
+  "wheel": {
+   "file": "own/wheel.wav",
+   "db": 0
+  },
+  "roll": {
+   "file": "own/roll.wav",
+   "db": 0
+  },
+  "blip": {
+   "file": "own/blip.wav",
+   "db": 0
+  },
+  "sub": {
+   "file": "own/thud.wav",
+   "db": -17
+  },
+  "logo": {
+   "file": "own/shimmer.wav",
+   "db": -6
+  },
+  "url": {
+   "file": "own/blip.wav",
+   "db": -9
+  },
+  "tick": {
+   "file": "own/blip.wav",
+   "db": -15
+  },
+  "rise": {
+   "file": "own/rise.wav",
+   "db": -6
+  },
+  "thud": {
+   "file": "own/thud.wav",
+   "db": -6
+  },
+  "shimmer": {
+   "file": "own/shimmer.wav",
+   "db": -8
+  },
+  "zip": {
+   "file": "own/zip.wav",
+   "db": -4
+  },
+  "stitch": {
+   "file": "own/stitch.wav",
+   "db": -8
+  },
+  "pluck": {
+   "file": "own/pluck.wav",
+   "db": -5
+  },
+  "spark": {
+   "file": "own/spark.wav",
+   "db": -8
+  },
+  "hum": {
+   "file": "own/hum.wav",
+   "db": -20
+  },
+  "door": {
+   "file": "own/door.wav",
+   "db": -5
+  },
+  "whirr": {
+   "file": "own/whirr.wav",
+   "db": -7
+  },
+  "rain": {
+   "file": "own/rain.wav",
+   "db": -12
+  }
+ }
+}

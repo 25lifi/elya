@@ -1,0 +1,4 @@
+{"name": "cafe-today", "url": "/demos/cafe/?hq=1", "w": 390, "h": 844, "dpr": 2, "fps": 60, "dur": 6.6, "pre": 0.1, "wait": 3200, "settle": 1.2, "bar": 58, "scheme0": "light",
+ "css": ".kit-fab{display:none!important}",
+ "scroll": [[0, 1180], [1.4, 1268, "sine"], [3.6, 1268], [4.9, 1450, "sine"], [6.6, 1450]],
+ "swipes": [[3.6, 4.4, 0.6, 0.74, 0.5]]}

@@ -1,0 +1,13 @@
+# «من تحت الرمل»: wind, a word swallowed, the ground shaking, the break, sand pouring off glass, the evening falling, crickets
+DUR = 14.6
+T_SINK, T_SWELL, T_BREAK, T_UP, T_WORD, T_DUSK, T_NIGHT, T_LOGO = 1.15, 1.75, 2.35, 4.75, 7.35, 9.70, 11.55, 11.95
+C = CUES = [[0, 'wind/open', -13, -.3, dict(at='start', cut=9.8, fade=2.5, pan2=.3)], [0, 'boom/wide', -8, 0, dict(cut=1.5, fade=1.0)], [.12, 'whoosh/long', -9, .5, dict(at='peak', pan2=-.4)], [.7, 'whoosh/low', -11, -.4, dict(at='peak', pan2=.2)]]
+C += [[T_SINK + .1 + .11 * k, 'step/snow', -12, .5 - .2 * k, dict(rate=.7, cut=.4, fade=.2)] for k in range(6)] + [[T_SINK + .55, 'slide/panel', -13, 0, dict(at='peak', rate=.6, lp=1800)]]
+C += [[T_SWELL - .2, 'rumble/quake', -3, 0, dict(at='start', cut=3.6, fade=1.6)], [T_BREAK - .02, 'riser/tension', -11, 0, dict(at='end', cut=1.0)], [T_BREAK - .02, 'suck/in', -8, 0, dict(at='end', cut=.6)]]
+C += [[T_BREAK, 'explosion/far', -1, 0, dict(cut=2.6, fade=1.6)], [T_BREAK, 'impact/deep', 0, 0], [T_BREAK, 'break/rock', -7, 0, dict(rate=.8)], [T_BREAK + .06, 'splash/big', -13, 0, dict(rate=.6, lp=3800)]]
+C += [[T_BREAK + .35, 'waves/sand', -7, -.3, dict(at='start', cut=4.6, fade=1.8, hp=900, rate=1.25, pan2=.3)], [T_BREAK + .5, 'pour/drink' if 0 else 'shaker/roll', -17, .3, dict(at='start', cut=1.6, fade=.8, rate=.8)], [T_BREAK + 1.2, 'stone' if 0 else 'slide/panel', -8, 0, dict(at='peak', rate=.5, verb=.3)], [T_BREAK + 1.1, 'whoosh_big/swell', -7, 0, dict(at='peak')]]
+C += [[T_UP - .15, 'slam/title', -5, 0, dict(rate=.8)], [T_UP - .15, 'boom/deep', -2, 0, dict(cut=1.8, fade=1.2)], [T_UP - .05, 'startup/rise', -13, 0, dict(verb=.4)]]
+C += [[5.95, 'whoosh/deep', -7, -.5, dict(at='peak', pan2=.5)], [6.05, 'swipe/glide', -10, 0, dict(at='peak')], [8.55, 'swipe/glide', -10, 0, dict(at='peak', rate=1.08)]]
+C += [[T_WORD + .10 + .075 * k, 'land/dirt', -4, .4 - .2 * k, dict(rate=.85 + .06 * k)] for k in range(5)] + [[T_WORD + .14, 'impact/deep', -6, 0], [T_WORD + .25, 'waves/sand', -13, 0, dict(at='start', cut=1.3, fade=.8, hp=1200, rate=1.4)]]
+C += [[T_DUSK + .8, 'whoosh_big/long' if 0 else 'whoosh/long', -4, .6, dict(at='peak', rate=.75, pan2=-.6)], [T_DUSK + .3, 'downlifter/air_fall', -10, 0, dict(at='start', cut=1.8, fade=.8)], [T_DUSK + .75, 'step/snow', -14, 0, dict(rate=.6, cut=.5, fade=.3)], [T_NIGHT - .5, 'night/crickets', -17, .3, dict(at='start', cut=3.5, fade=.8)]]
+C += [[T_LOGO, 'boom/wide', -1, 0, dict(cut=2.4, fade=1.8)], [T_LOGO, 'power_up/synth', -14, 0, dict(verb=.4)], [T_LOGO, 'switch/light', -4, 0], [T_LOGO + .12, 'shine/sweep', -11, -.6, dict(pan2=.6, verb=.6)], [T_LOGO + .35, 'sparkle/burst', -12, .3, dict(verb=.6)]]

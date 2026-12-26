@@ -1,0 +1,41 @@
+<!--
+title: Élya Studio for TikTok: Privacy Policy & Terms | elyaweb
+title_en: Élya Studio for TikTok: Privacy Policy & Terms | elyaweb
+desc: Privacy policy and terms of service for Élya Studio, the private tool the elyaweb account owner uses to review and post their own videos to TikTok.
+scripts:
+-->
+<section class="phead"><div class="wrap" dir="ltr" lang="en" style="text-align:left">
+  <span class="eyebrow">Élya Studio · TikTok</span>
+  <h1 class="d1">Privacy Policy &amp; Terms of Service</h1>
+  <p class="lead">Élya Studio is a private, single-account tool that lets the owner of the elyaweb TikTok account review, approve and post their own videos through TikTok's official APIs. It is not offered to the public. Last updated: 19 December 2026.</p>
+</div></section>
+<section class="sec tight"><div class="wrap prose" dir="ltr" lang="en" style="max-width:820px;text-align:left">
+<nav class="scroll" aria-label="Sections" style="display:flex;gap:8px;padding-bottom:8px"><a class="chip" href="#privacy">Privacy</a><a class="chip" href="#terms">Terms</a><a class="chip" href="#ar">العربية</a></nav>
+<h2 id="privacy">1. Privacy Policy</h2>
+<h3>What we receive from TikTok</h3>
+<p>When the account owner chooses "Continue with TikTok" and approves the requested permissions, Élya Studio receives only what those permissions allow:</p>
+<ul>
+<li><b>user.info.basic</b>: the account's open ID, display name and avatar, used to show which account is connected and to make sure only the owner can open the dashboard.</li>
+<li><b>video.upload</b> and <b>video.publish</b>: permission to send the owner's own videos to TikTok, either as a draft in the owner's TikTok inbox or as a post, and only after the owner approves each video. Before posting we read the account's creator information (nickname, avatar, allowed privacy levels, interaction settings and maximum video length) so the posting screen follows the owner's TikTok settings.</li>
+<li>Access and refresh tokens issued by TikTok, so scheduled posts can be sent at the time the owner picked.</li>
+</ul>
+<p>We do not request or receive passwords, contacts, messages, location or data about other TikTok users.</p>
+<h3>How the data is used</h3>
+<p>The data is used only to run this tool for the account owner: connect the account, show the review screen, upload and post the videos the owner approved, and show the status of those posts. It is not sold, shared with third parties, used for advertising, or used to train AI models.</p>
+<h3>Where it is stored and for how long</h3>
+<p>The tool runs on Cloudflare Workers. Tokens are encrypted (AES-GCM) before they are stored in Cloudflare Workers KV. The videos waiting for review, the post schedule and a short activity log are stored there too. Data is kept while the account stays connected. When the owner presses "Disconnect and delete data" in the dashboard, access is revoked at TikTok and the tokens, account details and activity log are deleted immediately. The owner's own videos that were waiting for review are deleted too.</p>
+<h3>Your choices</h3>
+<p>The owner can stop all automatic posting at any time with the switch in the dashboard, log out, or remove Élya Studio's access in the TikTok app (Settings and privacy → Security & permissions → Apps and services permissions). To request deletion of stored data, contact us through the WhatsApp link on <a href="/contact">our contact page</a>.</p>
+<p>Data is handled in line with the Personal Data Protection Law of the Kingdom of Saudi Arabia.</p>
+<h2 id="terms">2. Terms of Service</h2>
+<ul>
+<li>Élya Studio is a private tool. Only the TikTok account that connected first (the owner) can use it; every other account is refused.</li>
+<li>Nothing is posted without the owner's approval. For each video the owner reviews the preview, caption and hashtags, chooses who can view it, which interactions to allow, whether to disclose commercial content, and the posting time. Automatic posting only sends videos the owner already approved, and can be turned off at any time.</li>
+<li>The owner is responsible for the videos they post and confirms they have the rights to them. Every post must follow TikTok's Terms of Service, Community Guidelines, <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a> and, where it applies, the <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>.</li>
+<li>The tool uses only TikTok's official APIs. It does not buy or fake views, likes or followers, and it does not automate engagement.</li>
+<li>The tool is provided as is, without any guarantee of reach or results. TikTok may change or limit its APIs at any time.</li>
+<li>These terms may be updated; the date at the top of this page shows the latest version.</li>
+</ul>
+<h2 id="ar" dir="rtl" lang="ar" style="text-align:right">ملخص بالعربي</h2>
+<p dir="rtl" lang="ar" style="text-align:right">Élya Studio أداة خاصة لصاحب حساب elyaweb في تيك توك فقط. تستخدم واجهات تيك توك الرسمية عشان يراجع مقاطعه ويعتمدها وينشرها. تاخذ من تيك توك اسم الحساب وصورته وصلاحية رفع ونشر مقاطع صاحب الحساب بعد موافقته على كل مقطع. الرموز تنحفظ مشفرة على Cloudflare، وما تنباع ولا تنشارك مع أحد. تقدر توقف النشر التلقائي، أو تضغط «فصل الحساب وحذف البيانات» فينحذف كل شي فورًا، أو تلغي الربط من إعدادات تيك توك في أي وقت.</p>
+</div></section>

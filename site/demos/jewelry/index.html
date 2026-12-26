@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ثريّا — مجوهرات</title>
+<meta name="description" content="نموذج تصميم لمتجر مجوهرات راقٍ: مجموعات، تكبير لتفاصيل القطعة، اختيار المعدن والمقاس، النقش، وحجز موعد خاص. من أعمال elyaweb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1420">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/ring-s.webp" as="image">
+<link rel="stylesheet" href="../_kit/kit.css?v=26e1938b">
+<link rel="stylesheet" href="../_fonts/noto-naskh-arabic.css">
+<link rel="stylesheet" href="../_fonts/fraunces.css">
+<link rel="stylesheet" href="../_fonts/tajawal.css">
+<style>
+:root{--ink:#0f1420;--ink2:#171e2e;--gold:#d8b57a;--pearl:#f3efe9;--mute:#8d93a3;--line:rgba(216,181,122,.22);
+  --kit-bg:#f3efe9;--kit-fg:#0f1420;--kit-accent:#0f1420;--kit-accent-fg:#f3efe9;--kit-line:rgba(15,20,32,.12);--kit-font:"Tajawal",sans-serif;--kit-radius:0px}
+body{background:var(--ink);color:var(--pearl);font:300 16.5px/1.85 "Tajawal",sans-serif}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3{margin:0;font-family:"Noto Naskh Arabic",serif;font-weight:400;line-height:1.35}
+p{margin:0}
+.fr{font-family:"Fraunces",serif;font-weight:300;letter-spacing:.24em;font-size:12px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--gold);color:var(--ink);font-weight:500;font-size:15px;transition:background .3s,color .3s}
+.btn:hover{background:var(--pearl)}
+.btn.l{background:transparent;color:var(--pearl);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.l:hover{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+.top{position:sticky;top:0;z-index:50;background:rgba(15,20,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.top nav.d{display:flex;gap:30px;font-size:14.5px;color:#c9ccd4}
+.top nav.d a[aria-current]{color:var(--gold)}
+.logo{text-align:center}
+.logo b{display:block;font:400 30px/1 "Noto Naskh Arabic";color:var(--pearl)}
+.logo small{display:block;margin-top:6px;font:300 10px/1 "Fraunces";letter-spacing:.5em;color:var(--gold)}
+.tl{display:flex;justify-content:flex-end;gap:4px}
+.tl a,.tl button{position:relative;width:44px;height:44px;display:grid;place-items:center;color:#c9ccd4}
+.tl [data-cart-count]{position:absolute;top:5px;inset-inline-end:3px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--ink);font:500 11px/18px Tajawal;text-align:center}
+.mb{display:none}
+.top nav.m{display:none}
+@media (max-width:860px){.top nav.d{display:none}.top .wrap{grid-template-columns:auto 1fr auto}.mb{display:grid}
+ .top nav.m.on{display:grid;position:fixed;inset:78px 0 auto;background:var(--ink);padding:10px 20px 24px;border-bottom:1px solid var(--line);z-index:49}
+ .top nav.m a{padding:14px 0;border-bottom:1px solid var(--line);font:400 22px "Noto Naskh Arabic"}}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 78px - 34px);display:grid;place-items:end center;text-align:center;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);animation:slow 14s ease-out forwards}
+@keyframes slow{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,32,.05) 30%,rgba(15,20,32,.92) 82%)}
+.hero .t{display:grid;gap:18px;justify-items:center;padding:40px 20px 64px}
+.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:1.25;max-width:14ch}
+.hero p{color:#c9ccd4;max-width:42ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.sec{padding-block:clamp(70px,10vw,140px)}
+.sh{display:grid;justify-items:center;text-align:center;gap:12px;margin-bottom:56px}
+.sh h2{font-size:clamp(36px,4.6vw,60px)}
+.sh p{color:var(--mute);max-width:52ch}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden;display:grid;align-items:end}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(15,20,32,.85))}
+.cat span{position:relative;z-index:1;padding:22px;font:400 24px "Noto Naskh Arabic"}
+.cat span small{display:block}
+@media (max-width:860px){.cats{grid-template-columns:1fr 1fr}}
+.pearl{background:var(--pearl);color:var(--ink)}
+.pearl .sh p{color:#5d6272}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 22px}
+.pr{display:grid;gap:12px}
+.pr .im{aspect-ratio:1/1;overflow:hidden;background:#e7e2da}
+.pr .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.pr:hover .im img{transform:scale(1.05)}
+.pr h3{font-size:21px}
+.pr .m{display:flex;justify-content:space-between;color:#5d6272;font-size:15px}
+@media (max-width:860px){.prods{grid-template-columns:1fr 1fr;gap:28px 14px}}
+.story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(30px,6vw,90px)}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .t{display:grid;gap:20px}
+.story h2{font-size:clamp(34px,4vw,54px)}
+.story p{color:#c9ccd4}
+.story dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 0;border-top:1px solid var(--line);padding-top:22px}
+.story dt{font:300 34px "Fraunces";color:var(--gold)}
+.story dd{margin:0;color:var(--mute);font-size:14px}
+@media (max-width:860px){.story{grid-template-columns:1fr}}
+/* collection */
+.ph1{text-align:center;padding-block:clamp(50px,7vw,90px) 30px;display:grid;gap:10px;justify-items:center}
+.ph1 h1{font-size:clamp(46px,6vw,80px)}
+.ph1 p{color:#5d6272}
+.fb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-block:1px solid rgba(15,20,32,.12);padding:12px 0;margin-bottom:40px}
+.fb .g{display:flex;gap:4px;flex-wrap:wrap}
+.fb button{min-height:40px;padding:0 14px;font-size:14.5px;color:#5d6272}
+.fb button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+.fb label{display:flex;align-items:center;gap:10px;font-size:14px;color:#5d6272}
+.fb input[type=range]{accent-color:var(--ink);width:160px}
+/* product */
+.pd{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,70px);padding-block:30px 90px}
+.lens{position:relative;aspect-ratio:1/1;overflow:hidden;background:#e7e2da;cursor:zoom-in}
+.lens img{width:100%;height:100%;object-fit:cover;transition:transform .2s ease-out,filter .4s}
+.lens.z img{transform:scale(2.2)}
+.lens .hint{position:absolute;bottom:14px;inset-inline-start:14px;background:rgba(15,20,32,.7);color:#fff;font-size:12.5px;padding:4px 12px;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.thumbs button{aspect-ratio:1/1;overflow:hidden;opacity:.6}
+.thumbs button[aria-pressed=true]{opacity:1;outline:1px solid var(--ink);outline-offset:2px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pd .t{display:grid;gap:20px;align-content:start}
+.pd h1{font-size:clamp(36px,4vw,54px)}
+.pd .price{font:300 26px "Fraunces"}
+.opt{display:grid;gap:10px}
+.opt>span{font-size:14px;color:#5d6272}
+.ch{display:flex;gap:8px;flex-wrap:wrap}
+.ch label{position:relative}
+.ch input{position:absolute;opacity:0;inset:0}
+.ch span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1px solid rgba(15,20,32,.16);font-size:14.5px;cursor:pointer}
+.ch span i{width:16px;height:16px;border-radius:50%}
+.ch input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ch input:focus-visible+span{outline:2px solid var(--gold)}
+.eng input{width:100%;min-height:50px;border:1px solid rgba(15,20,32,.16);padding:0 14px;background:#fff;font:400 18px "Fraunces";letter-spacing:.1em}
+.eng small{color:#5d6272}
+.u{border-bottom:1px solid;padding-bottom:1px}
+.pd .btn{background:var(--ink);color:var(--pearl)}
+.pd .btn:hover{background:#2a3247}
+.pd .btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pd ul{margin:0;padding:0;list-style:none;border-top:1px solid rgba(15,20,32,.12)}
+.pd li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(15,20,32,.12);font-size:15px}
+.pd li span:first-child{color:#5d6272}
+@media (max-width:860px){.pd{grid-template-columns:1fr}}
+/* appointment */
+.ap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);padding-block:20px 110px}
+.ap img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ap form{display:grid;gap:18px;align-content:start}
+.f{display:grid;gap:6px}
+.f span{font-size:14px;color:#5d6272}
+.f input,.f select,.f textarea{min-height:50px;border:1px solid rgba(15,20,32,.16);padding:0 14px;background:#fff;font-size:16px}
+.f textarea{padding:12px 14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.ap{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 16px}
+th,td{padding:9px;border-bottom:1px solid rgba(15,20,32,.12);text-align:center}
+th{font-weight:400;color:#5d6272}
+footer{border-top:1px solid var(--line);padding:60px 0 90px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 10px;font:400 13px "Fraunces";letter-spacing:.2em;color:var(--gold)}
+footer a{display:block;padding:3px 0;color:#c9ccd4}
+footer .logo{text-align:start}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top" data-kit-hide><div class="wrap">
+  <button class="mb" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+  <nav class="d" aria-label="القائمة"><a href="#/c">المجموعات</a><a href="#/c/خواتم">الخواتم</a><a href="#/visit">موعد خاص</a></nav>
+  <a class="logo" href="#/" aria-label="ثريا، الرئيسية"><b>ثريّا</b><small>THURAYA</small></a>
+  <div class="tl"><a href="#/visit" aria-label="حجز موعد"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a><button type="button" data-cart-open aria-label="الحقيبة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/></svg><span data-cart-count hidden>0</span></button></div>
+  <nav class="m" id="mnav" aria-label="قائمة الجوال"><a href="#/">الرئيسية</a><a href="#/c">المجموعات</a><a href="#/c/خواتم">الخواتم</a><a href="#/visit">موعد خاص</a></nav>
+</div></header>
+
+<main>
+<section data-view="home">
+  <div class="hero" data-shot="2800">
+    <picture><source media="(max-width:760px)" srcset="img/ring-s.webp"><img src="img/ring.webp" alt="خاتم ألماس على قاعدة سوداء" width="1600" height="1067" fetchpriority="high"></picture>
+    <div class="t">
+      <span class="fr" data-k>HAUTE JOAILLERIE · JEDDAH</span>
+      <h1 data-k style="--d:.1s">قطع تُصاغ لتبقى بعدك</h1>
+      <p data-k style="--d:.2s">ذهب عيار ١٨ وألماس مختار بشهادة، يُصاغ يدويًا في مشغلنا بجدة. كل قطعة تأتي بشهادتها ورقمها الخاص.</p>
+      <div class="row" data-k style="--d:.3s"><a class="btn" href="#/c">اكتشف المجموعات</a><a class="btn l" href="#/visit">احجز موعدًا خاصًا</a></div>
+    </div>
+  </div>
+
+  <div class="wrap sec" data-shot>
+    <div class="sh" data-k><span class="fr">COLLECTIONS</span><h2>المجموعات</h2></div>
+    <div class="cats">
+      <a class="cat" href="#/c/خواتم" data-k><img src="img/ring-s.webp" alt="" loading="lazy" width="760" height="507"><span>الخواتم<small class="fr">RINGS</small></span></a>
+      <a class="cat" href="#/c/قلائد" data-k style="--d:.06s"><img src="img/necklace-s.webp" alt="" loading="lazy" width="760" height="1140"><span>القلائد<small class="fr">NECKLACES</small></span></a>
+      <a class="cat" href="#/c/أقراط" data-k style="--d:.12s"><img src="img/earrings-s.webp" alt="" loading="lazy" width="760" height="1140"><span>الأقراط<small class="fr">EARRINGS</small></span></a>
+      <a class="cat" href="#/c/أساور" data-k style="--d:.18s"><img src="img/bracelet-s.webp" alt="" loading="lazy" width="760" height="507"><span>الأساور<small class="fr">BRACELETS</small></span></a>
+    </div>
+  </div>
+
+  <div class="pearl sec" data-shot><div class="wrap">
+    <div class="sh" data-k><span class="fr" style="color:#9a7a45">SIGNATURE PIECES</span><h2>قطع مختارة</h2><p>اضغط على أي قطعة لتشوف تفاصيلها عن قرب.</p></div>
+    <div class="prods" id="sig"></div>
+  </div></div>
+
+  <div class="wrap sec" data-shot><div class="story">
+    <img src="img/gold.webp" alt="قطع ذهب صغيرة على سطح أبيض" loading="lazy" width="1600" height="2400" data-k>
+    <div class="t" data-k style="--d:.1s">
+      <span class="fr">THE ATELIER</span>
+      <h2>صياغة يدوية، قطعة بقطعة</h2>
+      <p>كل قطعة تمر على أربعة أيدٍ في المشغل: الرسم، الصب، التركيب، والتلميع. القطعة الواحدة تأخذ من أسبوعين إلى شهر.</p>
+      <p>نستخدم ذهبًا معاد تدويره، وألماسًا مختارًا بشهادة من مختبرات معتمدة.</p>
+      <dl><div><dt>18K</dt><dd>عيار الذهب</dd></div><div><dt>4</dt><dd>مراحل صياغة</dd></div><div><dt>∞</dt><dd>تنظيف مجاني مدى الحياة</dd></div></dl>
+    </div>
+  </div></div>
+</section>
+
+<section data-view="c" data-title="المجموعات" class="pearl">
+  <div class="wrap ph1"><span class="fr" style="color:#9a7a45">THE COLLECTION</span><h1 id="ct">كل القطع</h1><p>الأسعار شاملة الضريبة، والشحن مؤمَّن ومجاني داخل المملكة.</p></div>
+  <div class="wrap">
+    <div class="fb"><div class="g" id="cf" role="group" aria-label="النوع"></div><label>حتى <b id="pv"></b><input type="range" id="pr" min="2000" max="30000" step="500" value="30000" aria-label="أعلى سعر"></label></div>
+    <div class="prods" id="list" data-shot="3000"></div>
+  </div>
+  <div style="height:110px"></div>
+</section>
+
+<section data-view="p" data-title="القطعة" class="pearl"><div class="wrap" id="pd"></div></section>
+
+<section data-view="visit" data-title="موعد خاص" class="pearl">
+  <div class="wrap ph1"><span class="fr" style="color:#9a7a45">PRIVATE APPOINTMENT</span><h1>موعد خاص في المعرض</h1><p>جلسة لمدة ساعة مع مستشارة المجوهرات، في صالة خاصة.</p></div>
+  <div class="wrap ap">
+    <img src="img/pearls.webp" alt="عقد لؤلؤ داخل علبة" loading="lazy" width="1600" height="1067" data-k>
+    <form data-demo="visit" data-k style="--d:.1s">
+      <div class="g2">
+        <label class="f"><span>سبب الزيارة</span><select name="why" required><option value="">اختر</option><option>خاتم خطوبة</option><option>هدية</option><option>تصميم قطعة خاصة</option><option>تنظيف أو تعديل</option></select></label>
+        <label class="f"><span>التاريخ</span><input type="date" name="d" required></label>
+        <label class="f"><span>الوقت</span><select name="t"><option>٤:٠٠ م</option><option>٥:٣٠ م</option><option>٧:٠٠ م</option><option>٨:٣٠ م</option></select></label>
+        <label class="f"><span>الميزانية التقريبية</span><select name="b"><option>أقل من ٥,٠٠٠</option><option>٥,٠٠٠ – ١٥,٠٠٠</option><option>أكثر من ١٥,٠٠٠</option></select></label>
+        <label class="f"><span>الاسم</span><input name="n" required autocomplete="off"></label>
+        <label class="f"><span>الجوال</span><input name="p" required inputmode="tel" pattern="05[0-9]{8}" placeholder="05xxxxxxxx" autocomplete="off"></label>
+      </div>
+      <label class="f"><span>تفاصيل تساعدنا نجهز لك</span><textarea name="m" rows="3" placeholder="مثلًا: أبحث عن خاتم ذهب أبيض بحجر بيضاوي"></textarea></label>
+      <div><button class="btn" type="submit" style="background:var(--ink);color:var(--pearl)">احجز الموعد</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#/"><b>ثريّا</b><small>THURAYA</small></a><p style="margin-top:16px;color:var(--mute)">علامة مجوهرات خيالية ضمن نماذج تصميم elyaweb.</p></div>
+  <div><h4>SHOP</h4><a href="#/c/خواتم">الخواتم</a><a href="#/c/قلائد">القلائد</a><a href="#/c/أقراط">الأقراط</a><a href="#/c/أساور">الأساور</a></div>
+  <div><h4>SERVICE</h4><a href="#/visit">موعد خاص</a><a href="#/visit">تنظيف القطع</a></div>
+</div></footer>
+
+<script>window.KIT={id:'jewelry',name:'ثريّا',tag:'متجر مجوهرات: مجموعات، تكبير التفاصيل، موعد خاص',cartTitle:'الحقيبة',checkout:'إتمام الشراء',tour:['#/','#/c','#/p/halo','#/visit']};</script>
+<script src="../_kit/kit.js?v=3bbbe128"></script>
+<script>
+(() => {
+const D = document, $ = s => D.querySelector(s), ar = n => n.toLocaleString('ar-SA');
+const P = [
+ {id:'halo',n:'خاتم هالة',t:'خواتم',img:'ring',p:18500,d:'ألماس دائري ١ قيراط محاط بهالة من ٢٤ ألماسة صغيرة، على حلقة مرصعة.',stone:'ألماس ١.٠٠ قيراط، نقاوة VS1، لون G',w:'٣.٨ غ'},
+ {id:'pearl',n:'عقد لؤلؤ الخليج',t:'قلائد',img:'pearls',p:12800,d:'لؤلؤ طبيعي من الخليج بقياس ٧ مم، مع قفل ذهب أبيض مرصع.',stone:'لؤلؤ طبيعي ٧ مم',w:'٢٢ غ'},
+ {id:'moon',n:'قلادة هلال',t:'قلائد',img:'necklace',p:4200,d:'هلال ذهب ناعم على سلسلة رفيعة، مع حجر أكوامارين صغير.',stone:'أكوامارين ٠.٣ قيراط',w:'٢.١ غ'},
+ {id:'leaf',n:'أقراط ورقة',t:'أقراط',img:'earrings',p:9600,d:'ياقوت أزرق بيضاوي محاط بالألماس، بتصميم مستوحى من الأوراق.',stone:'ياقوت أزرق ١.٢ قيراط ×٢',w:'٥.٤ غ'},
+ {id:'lace',n:'سوار دانتيل',t:'أساور',img:'bracelet',p:7400,d:'سوار ذهب وردي مشغول بنقوش تشبه الدانتيل.',stone:'بدون أحجار',w:'١٤ غ'},
+ {id:'drop',n:'أقراط قطرة',t:'أقراط',img:'gold',p:2900,d:'قطرتان من الذهب المطفي، خفيفة للاستخدام اليومي.',stone:'بدون أحجار',w:'٣.٢ غ'},
+];
+const metals = [['ذهب أصفر','#d8b57a','none'],['ذهب أبيض','#d9dbe0','grayscale(.85) brightness(1.05)'],['ذهب وردي','#d9a08b','sepia(.35) hue-rotate(-12deg) saturate(1.2)']];
+const card = x => `<a class="pr" href="#/p/${x.id}" data-k><div class="im"><img src="img/${x.img}-s.webp" alt="${x.n}" loading="lazy" width="760" height="760"></div><h3>${x.n}</h3><div class="m"><span>${x.t}</span><span>${ar(x.p)} ر.س</span></div></a>`;
+$('#sig').innerHTML = P.slice(0,3).map(card).join('');
+let ty = 'الكل';
+function list(t){
+  if (t) ty = t;
+  $('#ct').textContent = ty === 'الكل' ? 'كل القطع' : ty;
+  $('#cf').innerHTML = ['الكل','خواتم','قلائد','أقراط','أساور'].map(x => `<button type="button" aria-pressed="${x===ty}">${x}</button>`).join('');
+  const mx = +$('#pr').value; $('#pv').textContent = ar(mx) + ' ر.س';
+  const L = P.filter(x => (ty === 'الكل' || x.t === ty) && x.p <= mx);
+  $('#list').innerHTML = L.length ? L.map(card).join('') : `<p style="grid-column:1/-1;text-align:center;color:#5d6272">ما فيه قطع بهذا السعر. جرّب ترفع الحد.</p>`; Kit.reveal();
+}
+$('#cf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) list(b.textContent); });
+$('#pr').addEventListener('input', () => list());
+function product(id){
+  const x = P.find(y => y.id === id) || P[0];
+  const alts = [x.img, ...P.filter(y => y.img !== x.img).map(y => y.img)].slice(0,4);
+  $('#pd').innerHTML = `<p style="padding-top:24px;font-size:14px;color:#5d6272"><a class="u" href="#/c/${x.t}">${x.t}</a> / ${x.n}</p><div class="pd">
+   <div><div class="lens" id="lens" tabindex="0" aria-label="صورة القطعة، اضغط للتكبير"><img id="li" src="img/${x.img}.webp" alt="${x.n}" width="1600" height="1600"><span class="hint">مرّر أو اضغط للتكبير</span></div>
+   <div class="thumbs">${alts.map((a,i) => `<button type="button" data-i="${a}" aria-pressed="${i===0}" aria-label="صورة ${i+1}"><img src="img/${a}-s.webp" alt="" width="200" height="200"></button>`).join('')}</div></div>
+   <div class="t"><span class="fr" style="color:#9a7a45">${x.t === 'خواتم' ? 'RING' : x.t === 'قلائد' ? 'NECKLACE' : x.t === 'أقراط' ? 'EARRINGS' : 'BRACELET'}</span><h1>${x.n}</h1><span class="price">${ar(x.p)} ر.س</span><p style="color:#5d6272">${x.d}</p>
+   <form id="pf" style="display:grid;gap:18px">
+     <div class="opt"><span>المعدن</span><div class="ch">${metals.map((m,i) => `<label><input type="radio" name="m" value="${i}" ${i===0?'checked':''}><span><i style="background:${m[1]}"></i>${m[0]}</span></label>`).join('')}</div></div>
+     ${x.t === 'خواتم' ? `<div class="opt"><span style="display:flex;justify-content:space-between">مقاس الخاتم <button type="button" class="u" id="rs">كيف أعرف مقاسي؟</button></span><div class="ch">${[48,50,52,54,56,58].map((s,i) => `<label><input type="radio" name="s" value="${s}" ${i===2?'checked':''}><span>${ar(s)}</span></label>`).join('')}</div></div>
+     <label class="opt eng"><span>نقش داخلي (مجاني، حتى ١٢ حرف)</span><input name="e" maxlength="12" placeholder="مثال: 14.02.2027" dir="ltr"><small id="ec">٠ / ١٢</small></label>` : ''}
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">أضف للحقيبة</button><a class="btn l" href="#/visit">جرّبها في المعرض</a></div>
+   </form>
+   <ul><li><span>الأحجار</span><span>${x.stone}</span></li><li><span>الوزن</span><span>${x.w}</span></li><li><span>الشهادة</span><span>مرفقة مع القطعة</span></li><li><span>التوصيل</span><span>٣–٥ أيام، مؤمَّن</span></li></ul>
+   </div></div>`;
+  const lens = $('#lens'), li = $('#li');
+  lens.addEventListener('mousemove', e => { const r = lens.getBoundingClientRect(); li.style.transformOrigin = `${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; lens.classList.add('z'); });
+  lens.addEventListener('mouseleave', () => lens.classList.remove('z'));
+  lens.addEventListener('click', () => lens.classList.toggle('z'));
+  lens.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lens.classList.toggle('z'); } });
+  D.querySelectorAll('.thumbs button').forEach(b => b.addEventListener('click', () => { li.src = `img/${b.dataset.i}.webp`; D.querySelectorAll('.thumbs button').forEach(y => y.setAttribute('aria-pressed', y === b)); }));
+  const f = $('#pf');
+  f.addEventListener('change', e => { if (e.target.name === 'm') li.style.filter = metals[e.target.value][2]; });
+  const ei = f.querySelector('[name=e]'); if (ei) ei.addEventListener('input', () => $('#ec').textContent = `${ar(ei.value.length)} / ١٢`);
+  f.addEventListener('submit', e => { e.preventDefault(); const fd = new FormData(f); const v = [metals[fd.get('m')][0], fd.get('s') ? `مقاس ${ar(+fd.get('s'))}` : '', fd.get('e') ? `نقش: ${fd.get('e')}` : ''].filter(Boolean).join(' · '); Kit.cart.add({n:x.n, v, p:x.p, img:`img/${x.img}-s.webp`}); });
+  const rs = $('#rs'); if (rs) rs.addEventListener('click', () => Kit.modal(`<h3>دليل مقاسات الخواتم</h3><p>قِس محيط إصبعك بخيط أو شريط ورقي بالمليمتر، وقارن بالجدول. إذا كنت بين مقاسين اختر الأكبر.</p><table><thead><tr><th>المقاس</th><th>المحيط (مم)</th><th>القطر (مم)</th></tr></thead><tbody>${[[48,48,15.3],[50,50,15.9],[52,52,16.5],[54,54,17.2],[56,56,17.8],[58,58,18.5]].map(r => `<tr><td>${ar(r[0])}</td><td>${ar(r[1])}</td><td>${ar(r[2])}</td></tr>`).join('')}</tbody></table><p>تغيير المقاس مجاني خلال ٣٠ يومًا من الاستلام.</p><button class="kit-btn" type="button" data-close>فهمت</button>`, {label:'دليل المقاسات'}));
+}
+const dIn = D.querySelector('[name=d]'); const t = new Date(); t.setDate(t.getDate()+1); dIn.min = t.toISOString().slice(0,10); dIn.value = dIn.min;
+KIT.forms = { visit(f, fd){ Kit.modal(`<h3>تم حجز موعدك مبدئيًا</h3><p>${fd.get('why')}، يوم ${new Date(fd.get('d')).toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'})} الساعة ${fd.get('t')}. في الموقع الحقيقي تتصل فيك المستشارة لتأكيد الموعد. (نموذج تصميم، لم يُرسل شيء)</p><button class="kit-btn" type="button" data-close>تمام</button>`); } };
+const mb = $('.mb'), mn = $('#mnav');
+mb.addEventListener('click', () => { const o = !mn.classList.contains('on'); mn.classList.toggle('on', o); mb.setAttribute('aria-expanded', o); });
+Kit.on('route', (v, p) => { mn.classList.remove('on'); mb.setAttribute('aria-expanded', false); if (v === 'c') list(p[0] || 'الكل'); if (v === 'p') product(p[0]); });
+})();
+</script>
+</body>
+</html>

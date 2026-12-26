@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Al;src:local('Alexandria');font-weight:100 900}
+@font-face{font-family:Rakkas;src:url(fonts/rakkas-arabic-400-normal.woff2)}@font-face{font-family:Aref;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2)}@font-face{font-family:Messiri;src:url(fonts/el-messiri-arabic-400-normal.woff2)}@font-face{font-family:Kufi;src:url(fonts/reem-kufi-arabic-600-normal.woff2)}@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:Al,Alexandria;color:#f8f6f1;position:relative}
+.full{position:absolute;inset:0;overflow:hidden}.abs{position:absolute}
+.ln{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.2}
+.W{position:absolute;inset:0;overflow:hidden;display:none}.W>img,.W>canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.w{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.1;will-change:transform}
+#stage{isolation:isolate}
+#W-lux .s{mix-blend-mode:screen;opacity:0}
+</style><body>
+<div id="stage" class="full"></div>
+<canvas id="burn" class="abs" width="540" height="960" style="left:0;top:0;width:1080px;height:1920px;display:none"></canvas>
+<svg id="rings" class="abs" style="left:0;top:0;display:none" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="line" class="abs" style="top:0;width:6px;height:1920px;background:linear-gradient(#fff6de,#f2cf93 50%,#fff6de);box-shadow:0 0 34px 8px rgba(255,214,140,.75);display:none"></div>
+<div id="A" class="full"></div>
+<div id="F" class="full"><img id="logo" class="abs" src="img/logo.svg" style="width:760px;left:160px;top:700px"><div class="ln" id="f1" style="top:960px;font-size:80px;font-weight:300"></div></div>
+<div id="flash" class="full"></div>
+<script src="../mbase.js"></script><script src="film.js"></script></body></html>
