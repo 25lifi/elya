@@ -1,0 +1,4 @@
+// The shop's pages alone, without the room: node page_test.cjs OUT 2.0,4.8,…
+const { chromium } = require('playwright'), path = require('path');
+(async () => { const [out, ts] = process.argv.slice(2), b = await chromium.launch({ args: ['--allow-file-access-from-files', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 900, height: 1200 } }); p.on('pageerror', (e) => console.log(e.message.slice(0, 400)));
+  await p.addInitScript('window.PR=2/3'); await p.goto('file://' + path.join(__dirname, 'index.html') + '#pages'); await p.waitForFunction('window.PAGES', null, { timeout: 20000 }); for (const t of ts.split(',').map(Number)) { const u = await p.evaluate((t) => window.PAGES(t), t); for (const [k, d] of Object.entries(u)) if (d) require('fs').writeFileSync(`${out}/${k}-${t.toFixed(2)}.jpg`, Buffer.from(d.split(',')[1], 'base64')); } await b.close(); })();
