@@ -11,7 +11,7 @@
 | `src/pages` | صفحات الموقع الأصلية (منها تنبني ملفات `site/*.html`) |
 | `site` | مجلد النشر: الخطوط والصور والسكربتات والنماذج |
 | `demos3d` | مصدر النماذج ثلاثية الأبعاد وحركة الموقع (React و three.js) |
-| `clip-studio/films` | مصادر المقاطع `m01` إلى `m13`، وأدوات التصوير والمونتاج والفحص |
+| `clip-studio/films` | مصادر المقاطع `m01` إلى `m15` (و `m14` متوقف قبل المعاينة)، وأدوات التصوير والمونتاج والفحص |
 | `clip-studio/brands/elya` | المشاهد والمؤثرات الصوتية الخاصة بإيليا |
 | `marketing/ads-src` | قوالب الإعلانات القابلة للتعديل |
 | `studio3` و `motion` | أدوات المقاطع القديمة |
@@ -39,12 +39,13 @@ bash clip-studio/films/look3.sh  m05 438 mrec.cjs      # معاينة 720p
 bash clip-studio/films/final3.sh m05 876 mrec.cjs 2    # نسخة نهائية 1080×1920 و 60 فريم
 ```
 
-- المقاطع من `m06` إلى `m13` تحتاج `bundle.sh` قبل التصوير، و `m07` يحتاج `prep.py` قبله، و `m08` و `m09` يحتاجون `shoot.cjs` ثم `prep.py`.
+- المقاطع من `m06` إلى `m15` تحتاج `bundle.sh` قبل التصوير، و `m07` يحتاج `prep.py` قبله، و `m08` و `m09` يحتاجون `shoot.cjs` ثم `prep.py`.
 - جدار الطوب في `m09` من Poly Haven برخصة CC0، ينزل عن طريق `clip-studio/tools/get_tex.py red_brick_03`.
 - السيارة في `m10` هي «Car Concept» من Eric Chadwick، والحقوق لـ Darmstadt Graphics Group GmbH برخصة CC BY 4.0، من مستودع Khronos `glTF-Sample-Assets`. الشعارات واللوحة مشالة منها. `prep.py` يجهّزها للمشهد، و `ev.py` يصنع صوت محركها من سرعتها بالمشهد. سطر الحقوق لازم يكون بوصف المقطع عند النشر.
 - الحذاء في `m11` هو «Materials Variants Shoe» من Shopify برخصة CC BY 4.0، من نفس المستودع. تغيّر حجمه وألوانه ونعله، والكتابة والعلامة اللي عليه مشالة. `prep.py` يجهّزه، و `events.cjs` ثم `ev.py` يصنعون صوت الزجاج من القطع نفسها. سطر الحقوق لازم يكون بوصف المقطع عند النشر. خامات الخرسانة من Poly Haven برخصة CC0.
 - المقهى في `m12` من صورة إضاءة «Comfy Cafe»، والخشب «Wood Table 001»، وكلها من Poly Haven برخصة CC0. `prep.py` يجهّزها من الملف `comfy_cafe_2k.hdr`. القهوة والحليب والثلج والكوب مرسومة بالكود.
 - الورد والباقة والكمبيوتر والبتلات في `m13` مرسومة كلها بالكود (`flower.js` و `bouquet.js` و `petals.js`). ملمس الجدار والطاولة «Plastered Wall 04» من Poly Haven برخصة CC0، ينزل عن طريق `get_tex.py plastered_wall_04` ويجهّزه `prep.py`.
+- الخاتم والحرير والغرفة واللابتوب والجوال في `m15` مبنية بالكود وتترندر بـ Blender: `cloth.py` للقماش، و `keys_tex.py` لحروف الكيبورد، و `name_tex.py` للنقش بخط Aref Ruqaa (رخصة OFL)، و `ring.py` للخاتم، و `room.py` للغرفة، ثم `prep.py`. النبتة والمزهرية والنظارة من Poly Haven برخصة CC0، تنزل عن طريق `get_props.py`. الناتج كله في `media` وما ينحفظ هنا.
 - الأدوات مكتوبة على المسارات `/home/user/elya` و `/home/user/clip-studio`.
 - ملفات القواعد `brand-rules.json` و `brand.json` محلية وما تنحفظ هنا، وفحص النصوص يحتاجها.
 
