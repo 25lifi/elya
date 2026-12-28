@@ -22,6 +22,8 @@ clip-studio/films/m0[6-9]/scene.js
 clip-studio/films/m1[0-9]/scene.js
 clip-studio/films/m0[7-9]/img.js
 clip-studio/films/m1[0-9]/img.js
+clip-studio/films/m10/car.js
+clip-studio/films/m10/tex.js
 docs/test-results.json
 tools/.build/
 
@@ -34,6 +36,7 @@ tools/.build/
 !motion/public/sfx/*.wav
 motion/public/sfx/elyaweb-original-*.wav
 !clip-studio/brands/elya/sfx/own/*.wav
+clip-studio/brands/elya/sfx/own/m10car.wav
 *.log
 out/
 motion/public/rec/
@@ -67,3 +70,7 @@ studio3/voice.json
 /content-studio/
 /backups/
 /deliverables/
+clip-studio/films/m11/shoe.js
+clip-studio/films/m11/violet.js
+clip-studio/films/m11/tex.js
+clip-studio/brands/elya/sfx/own/m11glass.wav

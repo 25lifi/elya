@@ -1,0 +1,3 @@
+// the moments of the film that make a sound → events.json, for ev.py and m11.cues.py
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:.2});await p.addInitScript('window.PR=.2');await p.goto('file://'+__dirname+'/index.html');await p.waitForFunction('window.ready===1',null,{timeout:60000});
+const v=await p.evaluate(()=>EV());require('fs').writeFileSync(require('path').join(__dirname,'events.json'),JSON.stringify(v));await b.close()})()
