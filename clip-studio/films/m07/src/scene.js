@@ -150,7 +150,7 @@ $('#A').innerHTML = W0('w1', 'موقعك', 176, 210, 800, '#fff', 60) + W0('w2',
 $('#f1').innerHTML = [...'إيليا تعطيه نبض'.split(' ')].map((s) => `<span style="display:inline-block;margin:0 .13em">${s}</span>`).join('');
 const hit = (e, k, from = 1.7, blur = 26) => { const q = eo5(k); e.style.transform = `scale(${mix(from, 1, q).toFixed(4)})`; e.style.filter = k < 1 ? `blur(${((1 - q) * blur).toFixed(2)}px)` : 'none'; e.style.opacity = cl(k * 4).toFixed(3); };
 
-const calm = (t) => t < T.flat ? 6 : t < T.charge ? (t < T.dead + .5 ? 9 : 2) : t < T.shock ? 4 : t < T.shock + .7 ? 11 : t < T.b1 ? 5 : t < T.gather ? 6 : t < T.h1 ? 12 : t < T.h1 + .3 ? 8 : t > T.close ? 14 : 4;
+const calm = (t) => t < T.flat ? 6 : t < T.charge ? (t < T.dead + .5 ? 9 : 2) : t < T.shock ? 4 : t < T.shock + .7 ? 22 : t < T.b1 ? 5 : t < T.gather ? 6 : t < T.h1 ? 12 : t < T.h1 + .3 ? 8 : t > T.close ? 14 : 4;
 window.count = PAGES.length; window.subs = (t) => t > T.logo ? 3 : Math.max(calm(t), Math.min(24, Math.ceil((window.MOVE && window.ready === 1 ? MOVE(t) : 0) / 7)));
 window.render = (t) => {
   show($('#gl'), t < T.logo); if (t < T.logo) scene3(t);
