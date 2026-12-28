@@ -1,0 +1,12 @@
+// Curves through moments (no overshoot), small canvas helpers, rounded shapes, light strips for an environment.
+import * as THREE from 'three';
+export const pch = (K) => { const n = K.length, x = K.map((k) => k[0]), D = K[0].length - 1, m = [...Array(D)].map((_, d) => { const y = K.map((k) => k[d + 1]), h = [], s = []; for (let i = 0; i < n - 1; i++) { h.push(x[i + 1] - x[i]); s.push((y[i + 1] - y[i]) / h[i]); } const g = [0]; for (let i = 1; i < n - 1; i++) g.push(s[i - 1] * s[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / s[i - 1] + (h[i] + 2 * h[i - 1]) / s[i])); g.push(0); return { y, g }; });
+  return (t) => { let i = 0; while (i < n - 2 && t >= x[i + 1]) i++; const h = x[i + 1] - x[i], u = cl((t - x[i]) / h), a = 1 - u; return m.map(({ y, g }) => y[i] * (1 + 2 * u) * a * a + h * g[i] * u * a * a + y[i + 1] * u * u * (3 - 2 * u) - h * g[i + 1] * a * u * u); }; };
+export const C = (c, i = 1) => new THREE.Color(c).multiplyScalar(i), V3 = THREE.Vector3;
+export const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+export const tex = (c, s = true) => { const t = new THREE.CanvasTexture(c); if (s) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+export const rr = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2, q = Math.PI / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -q, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, q); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, q, q * 2); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, q * 2, q * 3); return s; };
+export const face = (w, h, r) => { const g = new THREE.ShapeGeometry(rr(w, h, r), 20), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5); return g; };
+export const slab = (w, d, r, h, bv) => { const g = new THREE.ExtrudeGeometry(rr(w - bv * 2, d - bv * 2, r), { depth: h - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 5, curveSegments: 24 }); g.rotateX(-Math.PI / 2); g.translate(0, bv, 0); return g; };
+export const strip = (es, c, i, p, a, b, look = [0, 0, 0]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(a, b), new THREE.MeshBasicMaterial({ color: C(c, i), side: 2 })); m.position.set(...p); m.lookAt(...look); es.add(m); return m; };
+export const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
