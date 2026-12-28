@@ -27,5 +27,8 @@ for t, p in ((T['inR'], -.2), (T['inL'], .2)): CUES += [[t - .17, 'whoosh/soft',
 CUES += [[T['lid'] - .04, 'whoosh_big/thump_airy', -8, .1, dict(at='peak', cut=.6, fade=.2)], [T['lid'], 'book/shut', 0, 0, dict(rate=.72)], [T['lid'], 'cupboard/shut', -5, 0, dict(rate=.8)], [T['lid'], 'boom/heavy', -3, 0, dict(cut=1.9, fade=1.4)], [T['lid'], 'cut_hit/punch', -4, 0, {}]]
 # up over the lid, the name, the line
 CUES += [[11.55, 'whoosh_big/swell', -10, -.2, dict(at='peak', pan2=.2)], [11.95, 'own/swell', -12, 0, dict(at='start')], [12.0, 'own/glint', -11, .2, {}], [12.32, 'own/shimmer', -17, -.1, {}], [12.56, 'cut_hit/sub', -10, 0, {}], [12.56, 'bass_drum/orchestral', -9, 0, dict(cut=1.7, fade=1.4)]]
+# and something inside the box still wants out
+for t, d in ((T['n1'], -3), (T['n2'], 0)): CUES += [[t, 'knock/hollow', -2 + d, 0, dict(rate=.55)], [t, 'cupboard/shut', -6 + d, 0, dict(rate=.75)], [t, 'boom/short', -2 + d, 0, {}], [t, 'ball/kick', -7 + d, 0, dict(rate=.75)]]
+CUES += [[T['n1'] + .20, 'book/shut', -10, 0, dict(rate=.9, cut=.3, fade=.2)], [T['n2'] + .30, 'book/shut', -4, .05, dict(rate=.78)], [T['n2'] + .48, 'bag/drop', -13, .05, dict(rate=1.1, cut=.25, fade=.15)]]
 for c in CUES:
     if c[1].startswith(('boom', 'cut_hit', 'kick', 'bass_drum', 'impact')): c[4].setdefault('hp', 42)
