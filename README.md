@@ -37,6 +37,7 @@ npm run serve                     # http://localhost:8080
 ```bash
 bash clip-studio/films/look3.sh  m05 438 mrec.cjs      # معاينة 720p
 bash clip-studio/films/final3.sh m05 876 mrec.cjs 2    # نسخة نهائية 1080×1920 و 60 فريم
+bash clip-studio/films/final4.sh m15 912 mrec3.cjs 4   # نفس الشي على جزء جزء (ثانيتين)، إذا المساحة قليلة
 ```
 
 - المقاطع من `m06` إلى `m16` تحتاج `bundle.sh` قبل التصوير، و `m07` يحتاج `prep.py` قبله، و `m08` و `m09` يحتاجون `shoot.cjs` ثم `prep.py`.
