@@ -7,4 +7,4 @@ window.CAPS = [
   [T.edit, 10.62, 'تعدّل *مرة وحدة*', 96],
   [10.86, 12.2, 'وتتغيّر *كلها*', 96],
   [T.one, 99, 'موقع واحد *لكل الشاشات*', 78]];
-window.T = T; window.SCRIM = t => .35;
+window.T = T; window.SCRIM = t => t > 12.4 ? .2 : .35; window.DIM = t => t > 12.4 ? .5 : 1;

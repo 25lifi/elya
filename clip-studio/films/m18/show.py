@@ -109,7 +109,7 @@ def blocks():
         o = tile(f'd-{k}', 'D', k, F['D'], bk); DD = sz('D'); eds(o, 'D', k)
         def fd(t): M, d, u = f3.at(t); return HID if u < half else pose(M, d, DD) if u < 1 else pose(*home('D', t), DD)
         put(o, fd)
-    G, ls = lib.logo('brand', 8.2, 1.3, .07, [gold('brand', rough=.24, emit='#e0a04a', emit_power=.38)]); a = T['logo']
+    G, ls = lib.logo('brand', 8.2, 1.3, .07, [gold('brand', rough=.24, emit='#f6b04e', emit_power=.8)]); a = T['logo']
     put_ = [Matrix.Translation((0, 26, 27.5 + 14.5 * out3((t - a + .25) / .95))) for t in TT]; bake_mats(G, put_)
 
 def light():
