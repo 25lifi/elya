@@ -23,7 +23,7 @@ def flaps():
     F = at(X, up_, d[:, 4]).reshape(n, k, 2); B = at(X, dn, d[:, 5]).reshape(n, k, 2); uv = np.zeros((n, len(one), 2)); uv[:, :k] = F; uv[:, k:2 * k] = B[:, ::-1]; me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv.ravel())
     for nm, v in (('t0', d[:, 2]), ('tp', d[:, 3]), ('tn', d[:, 6]), ('hz', hz), ('hx', hx)): me.attributes.new(nm, 'FLOAT', 'POINT').data.foreach_set('value', np.repeat(v, V).astype(np.float32))
     for nm, v in (('lr', lr), ('ld', ld), ('lx', lx)): me.attributes.new(nm, 'FLOAT', 'POINT').data.foreach_set('value', v.astype(np.float32))
-    m = mat('flap', rough=.36, coat=.18, coat_rough=.16, spec=.35); nt = NT(m.node_tree); b = bsdf(m); im = nt.n('TexImage', _image=sheet(), _extension='EXTEND', _interpolation='Cubic'); c = im.outputs[0]; nt.link(nt.mix(.12, c, (0, 0, 0, 1)), b.inputs['Base Color']); nt.link(c, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .36
+    m = mat('flap', rough=.36, coat=.18, coat_rough=.16, spec=.35); nt = NT(m.node_tree); b = bsdf(m); im = nt.n('TexImage', _image=sheet(), _extension='EXTEND', _interpolation='Cubic'); c = im.outputs[0]; nt.link(nt.mix(.30, c, (0, 0, 0, 1)), b.inputs['Base Color']); nt.link(c, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .36
     o = add('flaps', me, [m, mat('edge', '#0b0a09', rough=.6)]); mo = o.modifiers.new('fall', 'NODES'); mo.node_group = fall()
 def sheet():
     f = HERE + '/media/ui/sheet.png'
@@ -80,7 +80,7 @@ def light():
 
 def shot():
     # from, to, aim at both ends, azimuth, elevation, distance
-    ST = [(0., .30, (3.4, 0, 15.6), (2.6, 0, 15.7), 47, 41, -4, -3, 5.0, 7.5), (1.55, 2.45, (0, 0, 17.4), (0, 0, 17.5), 13, 9, -3, -2, 50, 48), (3.35, 4.75, (0, 0, 18.0), (0, 0, 18.1), -10, -15, -3, -4, 48, 45.5), (5.15, 5.95, (-.1, 0, 17.0), (0, 0, 17.2), 0, -1, 0, 0, 37, 37.4), (6.75, 7.55, (0, 0, 18.0), (0, 0, 18.0), 8, 12, -3, -3, 47, 45.5), (8.0, 9.75, (0, 0, 13.4), (0, 0, 12.8), 12, 3, 0, 2, 39, 36.5), (10.55, 11.75, (0, 0, 18.0), (0, 0, 18.0), -14, -9, -4, -3, 47, 46), (12.9, 14.8, (0, 0, 17.8), (0, 0, 17.7), 5, 0, -2, -1, 51, 48.5)]
+    ST = [(0., .30, (3.4, 0, 15.6), (2.6, 0, 15.7), 47, 41, -4, -3, 5.0, 7.5), (1.55, 2.45, (0, 0, 17.4), (0, 0, 17.5), 13, 9, -3, -2, 50, 48), (3.35, 4.75, (0, 0, 18.6), (0, 0, 18.6), -10, -15, -3, -4, 48, 45.5), (5.15, 5.95, (-.1, 0, 17.0), (0, 0, 17.2), 0, -1, 0, 0, 37, 37.4), (6.75, 7.50, (0, 0, 18.5), (0, 0, 18.5), 8, 12, -3, -3, 47, 45.5), (7.98, 8.72, (1.7, 0, 11.4), (1.4, 0, 11.3), 15, 11, 2, 3, 27, 26.), (9.12, 9.80, (0, 0, 12.6), (0, 0, 12.5), 3, 0, 1, 1, 37.5, 36.5), (10.55, 11.75, (0, 0, 18.5), (0, 0, 18.5), -14, -9, -4, -3, 47, 46), (12.9, 14.8, (0, 0, 17.8), (0, 0, 17.7), 5, 0, -2, -1, 51, 48.5)]
     def at(S, t): a, b, p0, p1, z0, z1, e0, e1, d0, d1 = S; u = max(-.3, min(1.3, (t - a) / (b - a))); return [*Vector(p0).lerp(Vector(p1), u), lerp(z0, z1, u), lerp(e0, e1, u), lerp(d0, d1, u)]
     V = []
     for t in TT:

@@ -14,7 +14,7 @@ def turn(to, land, n, mask=None, via=(BLANK, SOON, NIGHT, DUSK, EN), gap=GAP):
             k = int(n[r, c]); seq = [int(rnd.choice(via)) for _ in range(k - 1)] + [to]; a = now[r, c]
             for i, p in enumerate(seq): ev[r][c].append((land[r, c] - FD - (k - 1 - i) * gap * (1 + .5 * (i == k - 1)), a, p)); a = p
             now[r, c] = to
-turn(SOON, .42 + .024 * (COLS - X) + .006 * Y + J(.22), 6 + J(6), via=(BLANK, BLANK, BLANK, NIGHT, EN, DUSK))
+turn(SOON, .42 + .024 * (COLS - X) + .006 * Y + J(.22), 9 + J(7), via=(BLANK, BLANK, BLANK, NIGHT, EN, DUSK))
 for t in (1.55, 1.84, 2.02, 2.24): one = np.zeros((ROWS, COLS), bool); one[15:18, 14:16] = J(1)[15:18, 14:16] < .7; turn(BLANK, np.full((ROWS, COLS), t) + J(.05), np.ones((ROWS, COLS)), one); turn(SOON, np.full((ROWS, COLS), t + .10) + J(.03), np.ones((ROWS, COLS)), one)      # a few places that would like to go on
 turn(NIGHT, T['live'] + .22 + .030 * far(16, 19) + J(.20), 3 + J(3.99))
 turn(DUSK, T['pic'] + .16 + .026 * far(29, 22) + J(.14), 1 + J(2.6), diff(NIGHT, DUSK), via=(BLANK, NIGHT, DUSK))
