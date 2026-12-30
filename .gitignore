@@ -32,7 +32,6 @@ clip-studio/films/m17/media
 clip-studio/films/m18/media
 clip-studio/films/m19/media
 clip-studio/films/m20/media
-clip-studio/brands/elya/sfx/own/m20flaps.wav
 docs/test-results.json
 tools/.build/
 
@@ -83,4 +82,5 @@ clip-studio/films/m11/shoe.js
 clip-studio/films/m11/violet.js
 clip-studio/films/m11/tex.js
 clip-studio/brands/elya/sfx/own/m11glass.wav
+clip-studio/brands/elya/sfx/own/m20flaps.wav
 MUJOCO_LOG.TXT
