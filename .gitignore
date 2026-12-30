@@ -30,6 +30,7 @@ clip-studio/films/m15/media
 clip-studio/films/m16/media
 clip-studio/films/m17/media
 clip-studio/films/m18/media
+clip-studio/films/m19/media
 docs/test-results.json
 tools/.build/
 
@@ -80,3 +81,4 @@ clip-studio/films/m11/shoe.js
 clip-studio/films/m11/violet.js
 clip-studio/films/m11/tex.js
 clip-studio/brands/elya/sfx/own/m11glass.wav
+MUJOCO_LOG.TXT
