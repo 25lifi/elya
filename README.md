@@ -11,7 +11,7 @@
 | `src/pages` | صفحات الموقع الأصلية (منها تنبني ملفات `site/*.html`) |
 | `site` | مجلد النشر: الخطوط والصور والسكربتات والنماذج |
 | `demos3d` | مصدر النماذج ثلاثية الأبعاد وحركة الموقع (React و three.js) |
-| `clip-studio/films` | مصادر المقاطع `m01` إلى `m16` (و `m14` متوقف قبل المعاينة)، وأدوات التصوير والمونتاج والفحص |
+| `clip-studio/films` | مصادر المقاطع `m01` إلى `m18` (و `m14` متوقف قبل المعاينة)، وأدوات التصوير والمونتاج والفحص |
 | `clip-studio/brands/elya` | المشاهد والمؤثرات الصوتية الخاصة بإيليا |
 | `marketing/ads-src` | قوالب الإعلانات القابلة للتعديل |
 | `studio3` و `motion` | أدوات المقاطع القديمة |
@@ -48,6 +48,15 @@ bash clip-studio/films/final4.sh m15 912 mrec3.cjs 4   # نفس الشي على 
 - الورد والباقة والكمبيوتر والبتلات في `m13` مرسومة كلها بالكود (`flower.js` و `bouquet.js` و `petals.js`). ملمس الجدار والطاولة «Plastered Wall 04» من Poly Haven برخصة CC0، ينزل عن طريق `get_tex.py plastered_wall_04` ويجهّزه `prep.py`.
 - الخاتم والحرير والغرفة واللابتوب والجوال في `m15` مبنية بالكود وتترندر بـ Blender: `cloth.py` للقماش، و `keys_tex.py` لحروف الكيبورد، و `name_tex.py` للنقش بخط Aref Ruqaa (رخصة OFL)، و `ring.py` للخاتم، و `room.py` للغرفة، ثم `prep.py`. النبتة والمزهرية والنظارة من Poly Haven برخصة CC0، تنزل عن طريق `get_props.py`. الناتج كله في `media` وما ينحفظ هنا.
 - البيت والطاولة والتابلت والمجسّم الأبيض في `m16` مبنية بالكود وتترندر بـ Blender: `villa.py` للبيت (الشمس والجدار والكاميرا دوال من وقت المقطع)، و `villa_prev.sh` لصور المعاينة، و `plan_tex.py` للمخطط، و `room.py` مع `plates.sh` و `plates_c.sh` لضوء الغرفة (السماء واللمبة والشاشة والشمس كل واحد لحاله)، ثم `prep.py` و `bundle.sh`. الشجرة والمزهريات والكرسي والخامات من Poly Haven (رخصة CC0) وتنزل بـ `m15/get_props.py` و `get_tex.py`.
+- `m17` و `m18` عن المواقع ومميزاتها، والمشهد كله مجسّم في Blender (`show.py`). أول شي `node pages.cjs media/ui` يرسم صفحات الموقع، وفي `m17` بعدها `icons.py` للأيقونات. ثم `take.sh` يصوّر، و `over.cjs` يرسم الكلام المكتوب (`words.js`)، و `finish.py` يجمع الصورة والكلام والصوت. موقع «صنعة» وموقع «طين» خياليين، وصور «طين» من بيت `m16` نفسه. خامة الطاولة والإضاءة من Poly Haven برخصة CC0.
+
+```bash
+cd clip-studio/films
+bash take.sh m17 prev 720 12 2 924 --prev      # معاينة 720p بـ 30 فريم، ولو وقف يكمل من مكانه
+node m17/over.cjs m17/media/words 720 30 462
+python m17/finish.py m17/media/prev m17/media/words out.mp4 30 462 m17.wav
+```
+
 - الأدوات مكتوبة على المسارات `/home/user/elya` و `/home/user/clip-studio`.
 - ملفات القواعد `brand-rules.json` و `brand.json` محلية وما تنحفظ هنا، وفحص النصوص يحتاجها.
 

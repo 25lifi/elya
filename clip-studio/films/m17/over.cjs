@@ -1,0 +1,5 @@
+// the written words as transparent pictures: node over.cjs OUTDIR WIDTH FPS FRAMES [--only=a,b]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), film = (process.argv.find(a => a.startsWith('--film=')) || '').slice(7); const [out, W, fps, n] = process.argv.slice(2); const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+(async () => { fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +W / 1080 }); await p.goto('file://' + path.resolve(film || __dirname, 'index.html')); await p.evaluate(() => Promise.all([300, 700].map(w => document.fonts.load(w + ' 90px Alexandria')))); await p.waitForTimeout(300);
+  const L = only ? only.split(',').map(Number) : [...Array(+n).keys()];
+  for (const i of L) { const t = (i + .5) / +fps; await p.evaluate(t => window.render(t), t); await p.screenshot({ path: `${out}/o${String(i).padStart(5, '0')}.png`, omitBackground: true, clip: { x: 0, y: 0, width: 1080, height: 648 } }); } await b.close(); console.log(L.length, 'pictures of words'); })();
