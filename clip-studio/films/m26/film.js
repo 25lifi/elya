@@ -8,4 +8,4 @@ window.CAPS = [
   [T.order, 13.10, 'وتطلب *بضغطة*', 104],
   [T.sent, 15.65, 'ويوصلك *كل شي*', 104],
   [T.logo, 99, 'موقع *يجاوب عنك*', 104, 'elyaweb']];
-window.T = T; window.SCRIM = t => .34; window.DIM = t => .85;
+window.T = T; window.SCRIM = t => t > 11.5 && t < 13.2 ? .04 : .34; window.DIM = t => .85;
