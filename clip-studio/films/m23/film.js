@@ -1,5 +1,5 @@
 // m23 «ليش كل المواقع تتشابه؟»: the written words over the 3D take (show.py)
-const T = { ask: .10, ruby: 2.62, silk: 5.55, drop: 8.45, end: 12.30 };
+const T = { ask: .10, ruby: 2.62, silk: 5.55, drop: 8.45, logo: 11.75, end: 12.30 };
 window.CAPS = [
   [T.ask, 2.06, 'ليش كل المواقع *تتشابه؟*', 82],
   [T.ruby, 4.88, '*ألوان* من منتجك', 104],
