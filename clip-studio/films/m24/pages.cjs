@@ -1,0 +1,14 @@
+// m24: what is painted on the wall behind (84 × 112 units each): the number, plain paper, red rays, the found colour's name, the studio. node pages.cjs OUTDIR
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const out = path.resolve(process.argv[2] || 'media/art');
+const face = (n, f) => `@font-face{font-family:'${n}';src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, '../m23/fonts', f + '-normal.woff2')).toString('base64')})}`;
+const css = face('Rk', 'rakkas-arabic-400') + `*{margin:0;padding:0}body{overflow:hidden;font-family:Alexandria}`; const W = 1800, H = 2400, cx = W / 2, cy = H / 2;
+const svg = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;background:${bg}">${b}</svg>`;
+// one word, row after row: full, then only its outline
+const rows = (t, f, w, size, dy, sh, full, line, bg, n, extra = '') => { let s = ''; for (let j = -9; j <= 9; j++) { const y = cy + j * dy + size * .3, x = cx + (j % 2 ? sh : 0), o = j % 2; s += `<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-size="${size}" font-weight="${w}" ${extra} ${o ? `fill="${bg}" stroke="${line}" stroke-width="9" paint-order="stroke"` : `fill="${full}"`}>${(t + ' ').repeat(n).trim()}</text>`; } return s; };
+const num = rows('500', 'Alexandria', 900, 236, 192, 215, '#e0cda8', '#cdb688', '#f1e6d0', 7);
+const wedge = (n, R, f, c = cy) => { let s = ''; for (let k = 0; k < n; k++) { const a = (k - .5) * 2 * Math.PI / n, b = (k + .5) * 2 * Math.PI / n; s += `<path d="M${cx} ${c}L${cx + R * Math.cos(a)} ${c + R * Math.sin(a)}L${cx + R * Math.cos(b)} ${c + R * Math.sin(b)}Z" fill="${f(k)}"/>`; } return s; };
+let red = wedge(48, 1700, k => k % 2 ? '#e8193a' : '#c50a28'); for (const [r, o] of [[330, .5], [300, .5]]) red += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ff3a55" opacity="${o}"/>`;
+const pink = rows('عنّابي', 'Rk', 400, 214, 212, 190, '#ec97a2', '#ec97a2', '#f5adb5', 7, 'direction="rtl"');
+let ely = `<defs><radialGradient id="g" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#6a2fa8"/><stop offset=".4" stop-color="#3a1258"/><stop offset="1" stop-color="#14041c"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`;
+const P = { w0: svg('#f1e6d0', num), w1: svg('#f7f0e3', ''), w2: svg('#c50a28', red), w3: svg('#f5adb5', pink), w4: svg('#14041c', ely) };
+(async () => { fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H } }); for (const k in P) { await p.setContent(`<style>${css}</style>${P[k]}`); await p.evaluate(() => Promise.all([document.fonts.load('40px Rk', 'عنّابي'), document.fonts.load('900 40px Alexandria')])); await p.waitForTimeout(150); await p.screenshot({ path: `${out}/${k}.jpg`, type: 'jpeg', quality: 93 }); } await b.close(); console.log(Object.keys(P).join(' ')); })();
