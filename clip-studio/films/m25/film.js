@@ -1,5 +1,5 @@
 // m25 «هَشّ»: the written words over the laptop in the dark room (room.py --play). They say the spoken sentence in two or three words, never another thing
-const T = { ask: .10, but: 3.10, close: 5.15, layers: 8.45, press: 11.4, sent: 13.75, logo: 16.0, end: 19 };
+const T = { ask: .10, but: 3.10, close: 5.15, layers: 8.45, press: 11.6, sent: 13.75, logo: 16.0, end: 19 };
 window.CAPS = [
   [T.ask, 2.75, 'عميلك ما يقدر *يذوق*', 88],
   [T.but, 4.85, 'بس يقدر *يشتهي*', 104],
@@ -8,4 +8,4 @@ window.CAPS = [
   [T.press, 13.42, 'يعجبه؟ *يضغط*', 104],
   [T.sent, 15.45, 'وطلبه *يوصلك*', 104],
   [T.logo, 99, 'موقع *يفتح النفس*', 100, 'elyaweb']];
-window.T = T; window.SCRIM = t => .3; window.DIM = t => .85;
+window.T = T; const near = t => (t >= 5.05 && t < 7.95) || (t >= 11.25 && t < 13.6); window.SCRIM = t => near(t) ? 0 : .3; window.DIM = t => near(t) ? 0 : .8; window.INK = n => n == 2 || n == 4 ? '#3a1606' : '';      // on the cream page the words are brown, with nothing dark behind them
