@@ -32,5 +32,5 @@ for k in range(2):
     add([r + .42 * k, 'underwater/deep', -14, -.15, F(at='start', cut=.26, fade=.06, rate=1.6, lp=420, warm=3.)])
 add([r + 1.5, 'whoosh/low', -14, .3, F(at='peak', rate=.8)], [T['logo'] - .12, 'cutlery/plate', -14, .3, F(rate=.9, verb=.15)]); hit(T['logo'], -3., .9); pack([T['logo'], L + '01-impacts/impact-01-logo-hit-sweet', -9, 0, F()])
 # the room itself, very low: no hole of pure silence anywhere
-add([0, 'room_tone/quiet', -17, 0, dict(at='start', cut=19., fade=1.2)], [.2, 'night/crickets', -31, .3, dict(at='start', cut=18.6, fade=1.5, lp=5200)])
+add([0, 'room_tone/quiet', -21, 0, dict(at='start', cut=19., fade=1.2)], [.2, 'night/crickets', -31, .3, dict(at='start', cut=18.6, fade=1.5, lp=5200)])
 for t, p in ((9.95, -.4), (10.42, .5), (10.80, -.2)): add([t, 'drip/bubble', -20, p, dict(rate=.62)])
