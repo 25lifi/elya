@@ -463,6 +463,7 @@ def run(build, dur, samples=4, look='Khronos PBR Neutral', contrast='None', expo
     rw = int(arg('--width', 1080)); r.resolution_x, r.resolution_y, r.resolution_percentage = rw, int(arg('--height', round(rw * 16 / 9))), int(arg('--scale', 100)); r.use_persistent_data = True; r.film_transparent = '--alpha' in sys.argv; r.dither_intensity = 1.0; r.filter_size = 1.3; r.threads_mode = 'FIXED' if arg('--threads') else 'AUTO'
     if arg('--threads'): r.threads = int(arg('--threads'))
     if '--noblur' in sys.argv: r.use_motion_blur = False
+    if arg('--border'): r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = [float(x) for x in arg('--border').split(',')]; r.use_border = True; r.use_crop_to_border = False      # only this part is drawn, the rest stays empty
     vs = sc.view_settings; vs.view_transform = arg('--view', look); vs.look = arg('--look', contrast) if arg('--look', contrast) == 'None' or not vs.view_transform.startswith('AgX') else 'AgX - ' + arg('--look', contrast); vs.exposure = float(arg('--exposure', exposure))
     im = r.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGBA' if '--alpha' in sys.argv else 'RGB'; im.color_depth = '8'; im.compression = 40; out = arg('--out'); os.makedirs(out, exist_ok=True)
     if arg('--save'): bpy.ops.wm.save_as_mainfile(filepath=arg('--save'))

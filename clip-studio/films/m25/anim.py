@@ -8,7 +8,8 @@ def on(f): bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_cha
 
 # ── the cake ───────────────────────────────────────────────────────────────────
 def run_of(t): u = clamp((t - T['land']) / (T['run'] - T['land'])); return .05 + .95 * (1 - (1 - u) ** 1.7)
-def open_of(t): u = clamp((t - T['open']) / (T['opened'] - T['open'])); return 0. if u <= 0 else 1 + math.exp(-5.2 * u) * (-math.cos(5.6 * u)) * (1 - u ** 3)
+def open_of(t):
+    u = clamp((t - T['open']) / (T['opened'] - T['open'])); x = 0. if u <= 0 else 1 + math.exp(-5.2 * u) * (-math.cos(5.6 * u)) * (1 - u ** 3); v = clamp((t - T['shut']) / .55); return x * (1 - v * v * (3 - 2 * v)) if v < 1 else .035 * math.exp(-9 * (t - T['shut'] - .55)) * abs(math.sin(15 * (t - T['shut'] - .55)))
 def cake_pose(t):
     x = open_of(t); S['G'].set(run_of(t), t, smooth((t - T['land']) / .15) * (1 - smooth((t - T['stop'] - .12) / .25)))
     for i, (q, z) in enumerate(zip(S['L'], gaps(x))):
@@ -26,7 +27,7 @@ def cake_pose(t):
 def cake_scene():
     bpy.context.scene.world = None; M = mats(); C.XX = 1.; top, G, L, tp = cake(M, 0., .1); S.update(top=top, G=G, L=L); S['st'] = stream(M, TOP + .24, TOP + 9.); S['nuts'] = [(o, tuple(o.location), tuple(o.rotation_euler)) for o in tp.children if o.name.startswith('nut')]; S['leaf'] = [o for o in tp.children if o.name.startswith('leaf')]; crumbs(M); S['cr'] = D.objects['crumbs']
     f = add('floor', D.meshes.new('floor'), []); f.data.from_pydata([(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [], [(0, 1, 2, 3)]); f.is_shadow_catcher = True; light()
-    d = 46.; k = lambda t, zc, hgt, el: [t, 0, -d * math.cos(rad(el)), zc + d * math.sin(rad(el)), 0, 0, zc, 36 / hgt * d]; camera([k(0, 4.35, 12.9, 15), k(T['open'] - .1, 4.35, 12.9, 15), k(T['opened'], 6.0, 15., 11), k(8.5, 6.0, 15., 11)], 8.5, blur=.1, fstop=.6, focus=[[0, 0, -3, 4.]], shutter=0); on(cake_pose)
+    d = 46.; k = lambda t, zc, hgt, el: [t, 0, -d * math.cos(rad(el)), zc + d * math.sin(rad(el)), 0, 0, zc, 36 / hgt * d]; camera([k(0, 4.35, 12.9, 15), k(T['open'] - .1, 4.35, 12.9, 15), k(T['opened'], 6.0, 15., 11), k(T['shut'] - .05, 6.0, 15., 11), k(T['shut'] + .6, 4.35, 12.9, 15), k(14., 4.35, 12.9, 15)], 14., blur=.1, fstop=.6, focus=[[0, 0, -3, 4.]], shutter=0); on(cake_pose)
 
 # ── the curtain ────────────────────────────────────────────────────────────────
 CW, CH, NX, NY = 17.6, 11.6, 700, 460; X = np.linspace(-CW / 2, CW / 2, NX); Y = np.linspace(CH / 2, -CH / 2, NY)
@@ -44,4 +45,4 @@ def curtain_pose(t):
 def curtain_scene():
     bpy.context.scene.world = None; S['cu'] = add('cu', D.meshes.new('cu'), [caramel_mat(col='#7c3404')]); world('#ffcf9e', .20); area('key', (-12, -16, 14), (9, 9), 9000, (0, 0, 0), '#fff0dc', glossy=False); area('low', (10, -14, -8), (8, 8), 2600, (0, 0, 0), '#ffd0a0', glossy=False)
     panel('p1', (-7, -13, 9), (2.4, 9), 7., (0, 0, 1), '#fff4e4', .6); panel('p2', (9, -14, 5), (1.4, 12), 8., (0, 0, 0), '#ffe6c4', .6); panel('p3', (0, -12, 15), (16, 2.2), 6., (0, 0, 2), '#fff6ea', .6); panel('p4', (0, -14, -11), (18, 1.4), 4., (0, 0, -2), '#ffd9ac', .6); panel('p5', (-13, -9, -2), (1.6, 10), 5., (0, 0, 0), '#ffe2bd', .6); camera([[0, 0, -60, 0, 0, 0, 0, 36 / 10. * 60]], .1, shutter=0); on(curtain_pose)
-if __name__ == '__main__': run(dict(cake=cake_scene, curtain=curtain_scene)[PASS], 8.5, samples=14, bounces=6)
+if __name__ == '__main__': run(dict(cake=cake_scene, curtain=curtain_scene)[PASS], 14., samples=14, bounces=6)
