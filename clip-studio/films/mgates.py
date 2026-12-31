@@ -7,7 +7,7 @@ import numpy as np
 from core import checks, sound
 from core.brand import Brand
 n, mp4 = sys.argv[1:3]; W, H, F = (list(map(int, sys.argv[3:6])) + [1080, 1920, 60][len(sys.argv) - 3:]) if len(sys.argv) > 3 else (1080, 1920, 60)
-wav = f'{ROOT}/out/films/{n}.wav'; dur = round(float(runpy.run_path(f'{ROOT}/films/{n}.cues.py')['DUR']), 3); js = open(next(p for p in (f'{ROOT}/films/{n}/film.js', f'{ROOT}/films/{n}/src/scene.js') if os.path.exists(p))).read() + open(f'{ROOT}/films/{n}/index.html').read()
+wav = f'{ROOT}/out/films/' + ('clashi/' if os.environ.get('KIT') == 'clashi' else '') + f'{n}.wav'; dur = round(float(runpy.run_path(f'{ROOT}/films/{n}.cues.py')['DUR']), 3); js = open(next(p for p in (f'{ROOT}/films/{n}/film.js', f'{ROOT}/films/{n}/src/scene.js') if os.path.exists(p))).read() + open(f'{ROOT}/films/{n}/index.html').read()
 def av():
     import soundfile as sf
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vn', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, dtype=np.float32); b, sr = sf.read(wav, always_2d=True, dtype='float32'); b = b.mean(1); m = min(len(a), len(b)); L = 1 << int(np.ceil(np.log2(2 * m)))

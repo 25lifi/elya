@@ -1,7 +1,7 @@
 """A film's sound, from its cue sheet films/fNN.cues.py (CUES = [[time, sound, dB, pan -1..1, {opts}]…], DUR): real effects, never music.
   sound   an id of Earshot's catalogue (`.venv/bin/earshot sounds`, MIT, CC0 recordings) or "own/<name>" (our synthesis in brands/elya/sfx/own)
   opts    at: 'onset' (default) | 'peak' | 'end' | 'start' (which moment of the sound sits on the time) · rate: speed and pitch · cut: seconds kept · fade: seconds of tail
-          lp / hp: filter Hz · verb: 0..1 room · pan2: pan at the end (it travels)
+          warm: overtones for deep hits (small speakers) · lp / hp: filter Hz · verb: 0..1 room · pan2: pan at the end (it travels)
   voice   [[time, file]…]: laid over, the effects step back under it
 Usage: .venv/bin/python films/mix.py f01 out.wav   → prints loudness and the measured time of every cue"""
 import hashlib, importlib.util, json, os, subprocess, sys
@@ -13,12 +13,12 @@ ROOT = '/home/user/clip-studio'; CACHE = os.path.join(ROOT, 'films/sfx'); os.mak
 
 
 def fetch(ids):
-    need = [i for i in ids if not i.startswith('own/') and not os.path.exists(os.path.join(CACHE, i.replace('/', '-') + '.wav'))]
+    need = [i for i in ids if not i.startswith(('own/', 'c/')) and not os.path.exists(os.path.join(CACHE, i.replace('/', '-') + '.wav'))]
     if need:
         sp = os.path.join(CACHE, f'_spec{os.getpid()}.json'); json.dump({'format': 'wav', 'sounds': [{'name': i.replace('/', '-').split('#')[0] + ('#' + i.split('#')[1] if '#' in i else ''), 'sound': i.split('#')[0], **({'seed': int(i.split('#')[1])} if '#' in i else {})} for i in need]}, open(sp, 'w'))
         r = subprocess.run([os.path.join(ROOT, '.venv/bin/earshot'), 'make', '--spec', sp, '-o', CACHE], capture_output=True, text=True)
         if r.returncode: raise SystemExit((r.stdout + r.stderr)[-1500:])
-    return {i: _read(os.path.join(ROOT, 'brands/elya/sfx', i + '.wav') if i.startswith('own/') else os.path.join(CACHE, i.replace('/', '-') + '.wav')) for i in ids}
+    return {i: _read(os.path.join(ROOT, 'assets/clashi', i[2:] + '.wav') if i.startswith('c/') else os.path.join(ROOT, 'brands/elya/sfx', i + '.wav') if i.startswith('own/') else os.path.join(CACHE, i.replace('/', '-') + '.wav')) for i in ids}
 
 
 def room(n=int(1.6 * SR), seed=4):
@@ -28,10 +28,13 @@ def room(n=int(1.6 * SR), seed=4):
 def render(name, out, voice=None):
     global LUFS
     sp = importlib.util.spec_from_file_location('c', os.path.join(ROOT, 'films', name + '.cues.py')); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); LUFS = getattr(m, 'LUFS', -14.0)      # a film may ask for more air between its hits
-    cues = [list(c) + [0, 0, {}][len(c) - 2:] if len(c) < 5 else list(c) for c in m.CUES]; bank = fetch(sorted({c[1] for c in cues})); n = int(m.DUR * SR); bed = np.zeros((n + 4 * SR, 2)); wet = np.zeros_like(bed); log = []
+    cues = [list(c) + [0, 0, {}][len(c) - 2:] if len(c) < 5 else list(c) for c in m.CUES]
+    if os.environ.get('KIT') == 'clashi': sys.path.insert(0, os.path.join(ROOT, 'films')); from swap import swap; cues = swap(cues, name) + [list(c) for c in getattr(m, 'PACK', [])]
+    bank = fetch(sorted({c[1] for c in cues})); n = int(m.DUR * SR); bed = np.zeros((n + 4 * SR, 2)); wet = np.zeros_like(bed); log = []
     for t, s, db, pan, o in cues:
         x = bank[s].copy(); x /= np.abs(x).max() or 1
         if o.get('rate', 1) != 1: r = o['rate']; k = np.arange(0, len(x) - 1, r); x = np.stack([np.interp(k, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+        if o.get('warm'): k = o['warm']; y = np.tanh(k * x) / np.tanh(k); x = .5 * x + .5 * y; x /= np.abs(x).max() or 1
         for k, kind in (('lp', 'low'), ('hp', 'high')):
             if o.get(k): x = sosfilt(butter(2, o[k], kind, fs=SR, output='sos'), x, axis=0)
         on, pk = _points(x); a = o.get('at', 'onset'); sync = {'onset': on, 'peak': pk, 'start': 0, 'end': len(x) - 1}[a]
