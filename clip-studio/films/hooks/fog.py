@@ -76,7 +76,8 @@ for k in range(N):
             if swept[min(h - 1, int(y)), min(w - 1, int(x))] > .5: cv2.circle(bd, (int(x), int(y)), int(round(r)), 1., -1, cv2.LINE_AA)
         bd *= 1 - .75 * dry
     dr = cv2.GaussianBlur(np.maximum(hb * (1 - sw), bd), (0, 0), 2.0); Hm = (Hm + 1.15 * dr).astype(np.float32); gx, gy = cv2.Sobel(Hm, cv2.CV_32F, 1, 0, ksize=3) / 4, cv2.Sobel(Hm, cv2.CV_32F, 0, 1, ksize=3) / 4
-    src = page if t < T['out'] else bare; see = cv2.remap(src, xx - 95 * gx, yy - 95 * gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); spec = np.clip(-(gx * .5 + gy * .85) * 9 - .25, 0, 1) ** 2; dark = np.clip((gx * .5 + gy * .85) * 3.2, 0, .5)
+    v = np.float32(np.clip((t - T['out'] - .13) / .17, 0, 1)); src = page * (1 - v) + bare * v      # the picture of the fruit stays until the real one has pushed through it
+    see = cv2.remap(src, xx - 95 * gx, yy - 95 * gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); spec = np.clip(-(gx * .5 + gy * .85) * 9 - .25, 0, 1) ** 2; dark = np.clip((gx * .5 + gy * .85) * 3.2, 0, .5)
     C = C.astype(np.float32); m_ = np.clip(sw + dry, 0, 1)[..., None]; see = see * m_ + glow * (1 - m_); x = fog0 * (1 - C[..., None]) + see * (1.04 * C[..., None]); x = x * (1 - dark[..., None] * (1 - .3 * C[..., None])) + spec[..., None] * np.array([.80, .84, .86], np.float32) * .55; x = np.clip(x, 0, 1)
     light.append([k, *[float(v) for v in (x[::8, ::8, ::-1] ** 2.2).mean((0, 1))]])
     f_ = lambda n: f'{O}s{n:04d}.jpg'; cv2.imwrite(f_(2 * k + 1), (x * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93]); cv2.imwrite(f_(2 * k + 2), (x * 255 + .5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
