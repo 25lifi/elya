@@ -52,6 +52,7 @@ def build_C():
 def build_D():
     room(); out_()
     hand([[T['D'] - .1, -7.5, -46., 20., -.6, 4., 8.6, 36.], [T['out'] + .2, -6.5, -48., 20., -.4, 1., 8.4, 36.], [T['land'] + .7, -5., -54., 19.5, -.6, -6., 10.4, 36.], [T['end'], -2.4, -56., 19., -.6, -6., 11.6, 36.]], T['end'], blur=.16, sway=.14, tilt=.28, jolt=[[T['land'], .5]], fstop=.09, focus=[[0, 0, 12.5, 10.], [T['out'] + .2, 0, 12., 9.], [T['land'] + .1, 0, -17., 3.]], shutter=.5, roll=[[T['D'], 1.5], [T['end'], -1.5]], seed=5)
+KEY = float(os.environ.get('KEY', 18000))
 def out_():
     """The croissant comes through the glass and lands on a plate in front; the sun reaches the desk."""
     px, py = -2.4, -19.; pl = mat('plate', '#8d8176', rough=.34, coat=.5, coat_rough=.12, bump=[1.1, .2]); lathe('plate', [(0, .55), (6.6, .55), (7.2, .62), (8.9, 1.15), (9.25, 1.3), (9.3, 1.22), (9.0, .95), (7.4, .32), (6.0, 0), (0, 0)], pl, 160, (px, py, 0)); bpy.context.view_layer.update(); lid = D.objects['lap-lid']; ML = lid.matrix_world.copy(); N = (ML.to_3x3() @ Vector((0, 0, -1))).normalized(); H = W * .66; k = W * .955 / 1600; c0 = ML @ Vector((-(800 - 420) * k, -H / 2 - (500 - 690) * k, 0)); r = croissant(15.5); h = r['h']; hold = empty('hold'); r.parent = hold; r.location = (0, 0, -h / 2); t0, tl = T['out'], T['land']; Q0 = Euler((rad(52), rad(-14), 0)).to_quaternion(); Q1 = Euler((rad(4), rad(-2), rad(-24))).to_quaternion(); rest = Vector((px, py, .55 + h / 2 - .25)); M = []
@@ -71,6 +72,8 @@ def out_():
     X_ = dr.cross(Vector((0, 0, 1))).normalized(); Y_ = X_.cross(dr).normalized(); q = Matrix((X_, Y_, -dr)).transposed().to_quaternion(); o0 = Vector((px, py + 6, 2)) - dr * 120
     for cx, cy, w, h_ in ((-62, 0, 90, 200), (62, 0, 90, 200), (0, 60, 60, 96), (0, -60, 60, 100), (0, 0, 2.2, 40), (0, 2, 40, 1.8)): b = rbox('bar', (w, h_, 1), 0, 1, wall_, o0 + X_ * cx + Y_ * cy); b.rotation_euler = q.to_euler(); b.visible_camera = b.visible_glossy = b.visible_diffuse = b.visible_transmission = False; bs.append(b)
     fl = area('fill', (-26, -58, 34), (20, 20), 1, (px, py, 3), '#ffe0bc', glossy=True); bake(fl.data, 'energy', 9000 + 9000 * s)
+    # the same brightness as its picture on the page while it comes out: a soft light on the croissant alone, gone when it has landed
+    bun = D.collections.new('bun'); [bun.objects.link(x) for x in D.objects if x.parent == r and x.type == 'MESH']; kl = area('bunlight', (-20, -46, 26), (18, 18), 1, tuple(c0), '#ffe2b8', glossy=False); kl.light_linking.receiver_collection = bun; bake(kl.data, 'energy', KEY * np.array([1. - smooth((t - tl + .30) / .75) for t in ts]))
 def build_sim_(): room_(); build_sim()
 def room_(): bpy.context.scene.world = None; world('#131a2a', .05); lap(still=UI + 'k0.png', turn=6)
 if __name__ == '__main__':
