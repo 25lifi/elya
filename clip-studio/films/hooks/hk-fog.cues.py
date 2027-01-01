@@ -6,9 +6,9 @@ def hit(t, g=0., r=1.): add([t, 'impact/deep', -4 + g, 0, F(at='start', cut=1.1,
 hit(.0, -6, .8)
 pack([0., G + 'cinematic-tension-drones/tension-drone-043', -15, 0, F(at='start', cut=3.3, fade=.10)], [0., G + 'horror-drones/horror-drone-001', -20, .1, F(at='start', cut=3.3, fade=.10)])
 # the finger: each letter its own squeak, right to left
-for t, d, r, p in ((.02, .20, 1.05, .25), (.24, .26, .92, .18), (.52, .22, 1.12, .05), (.76, .30, .86, -.1), (1.34, .24, 1.0, .35), (1.60, .20, 1.16, .2), (1.84, .30, .90, .05), (2.16, .24, 1.08, -.1), (2.42, .32, .84, -.25)):
+for t, d, r, p in ((.0, .22, .95, .1), (.26, .24, 1.10, -.05), (.54, .26, .86, -.15), (1.06, .26, 1.0, .35), (1.34, .22, 1.16, .2), (1.60, .30, .90, .05), (1.94, .26, 1.08, -.1), (2.24, .34, .84, -.25)):
     add([t, 'marker/whiteboard', -9, p, F(at='start', cut=d, fade=.06, rate=r * 1.25, hp=700, pan2=p - .1)], [t, 'hands/rub', -15, p, F(at='start', cut=d, fade=.08, rate=.8, lp=2600)])
-for t, p in ((.98, .1), (1.5, .3), (2.55, 0.), (3.0, -.3)): pack([t, L + '09-bubbles/bubble-08-water-drop-plink', -16, p, F(rate=.9 + .1 * p)])
+for t, p in ((.88, .0), (1.5, .3), (2.66, 0.), (3.02, -.3)): pack([t, L + '09-bubbles/bubble-08-water-drop-plink', -16, p, F(rate=.9 + .1 * p)])
 add([2.95, 'impact/suck', -12, 0, F(at='end', cut=.4)])
 # the wipe: a whole palm, twice across
 add([3.34, 'wipers/sweep', -4, .4, F(at='start', cut=.62, fade=.14, rate=1.3, pan2=-.4)], [3.34, 'hands/rub', -5, .4, F(at='start', cut=.60, fade=.15, rate=.9, pan2=-.4)], [3.46, 'whoosh/heavy', -8, .3, F(at='peak', rate=.95, pan2=-.4)], [3.66, 'swish/fast', -8, -.3, F(at='peak', rate=.8, pan2=.3)], [3.98, 'kick/deep', -8, 0, F(cut=.4, fade=.25)])
